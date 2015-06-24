@@ -4,35 +4,65 @@ This is a work in progress.
 
 ==============================================================
 ***Table of Contents***
+
 &nbsp;&nbsp;***Guide to Setting Up VPN Just for Torrenting on Windows - Part 1***
+
 &nbsp;&nbsp;&nbsp;&nbsp;***Purpose and Goals***
+
 ***IP Interfaces and Routing Table***
+
 ***Installing OpenVPN***
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*IP Interfaces Before Install*
+
 *Routing Table Before Install*
+
 *IP Interfaces with VPN Down*
+
 *Routing Table with VPN Down*
+
 &nbsp;&nbsp;&nbsp;&nbsp;***Configuring OpenVPN to Access Servers***
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*IP Interfaces with VPN Up*
+
 *Routing Table with VPN Up*
+
 *Comparison of Routing Table with VPN Up Versus Down*
+
 &nbsp;&nbsp;&nbsp;&nbsp;***Setting Up Port Forwarding***
+
 ***A Very Active Copyright Free Torrent to Test With***
+
 ***Checking That the VPN Is Working***
+
 &nbsp;&nbsp;***Guide to Setting Up VPN Just for Torrenting on Windows - Part 2***
+
 &nbsp;&nbsp;&nbsp;&nbsp;***Routing Table Functionality***
+
 ***Advanced Set Up for Windows XP***
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;***Set Up for Windows XP Firewall***
+
 ***Routing Table Change to Block Outgoing Native Traffic***
+
 &nbsp;&nbsp;&nbsp;&nbsp;***Advanced Set Up for Windows Vista and Windows 7***
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;***Set Up for Windows Firewall with Advanced Security***
-[indent=4]*Rules for Incoming Connections*
-*Rules for Outgoing Connections*
-*Specifying the Properties for a Firewall Rule*
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Rules for Incoming Connections*
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Rules for Outgoing Connections*
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Specifying the Properties for a Firewall Rule*
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;***Set Up for Torrent Clients***
-[indent=4]*Setting IP Interface for uTorrent*
-*Setting IP Interface for Vuze*
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Setting IP Interface for uTorrent*
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Setting IP Interface for Vuze*
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;***Routing Table Changes to Restore Native Gateway***
+
 ==============================================================
 
 ***Guide to Setting Up VPN Just for Torrenting on Windows - Part 1***
