@@ -83,7 +83,8 @@ Before you install it, use the "ipconfig/all" and "route print" commands at a Wi
 
 *IP Interfaces Before Install*
 
-`C:\Documents and Settings\user>ipconfig /all
+`
+C:\Documents and Settings\user>ipconfig /all
 
 Windows IP Configuration
 
