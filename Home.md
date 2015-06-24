@@ -1,5 +1,3 @@
-This is a work in progress.
-==============================================================
 ***Table of Contents***
 
 &nbsp;&nbsp;***Guide to Setting Up VPN Just for Torrenting on Windows - Part 1***
