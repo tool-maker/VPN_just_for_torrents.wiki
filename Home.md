@@ -4,41 +4,41 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;***Purpose and Goals***
 
-***IP Interfaces and Routing Table***
+&nbsp;&nbsp;&nbsp;&nbsp;***IP Interfaces and Routing Table***
 
-***Installing OpenVPN***
+&nbsp;&nbsp;&nbsp;&nbsp;***Installing OpenVPN***
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*IP Interfaces Before Install*
 
-*Routing Table Before Install*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Routing Table Before Install*
 
-*IP Interfaces with VPN Down*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*IP Interfaces with VPN Down*
 
-*Routing Table with VPN Down*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Routing Table with VPN Down*
 
 &nbsp;&nbsp;&nbsp;&nbsp;***Configuring OpenVPN to Access Servers***
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*IP Interfaces with VPN Up*
 
-*Routing Table with VPN Up*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Routing Table with VPN Up*
 
-*Comparison of Routing Table with VPN Up Versus Down*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Comparison of Routing Table with VPN Up Versus Down*
 
 &nbsp;&nbsp;&nbsp;&nbsp;***Setting Up Port Forwarding***
 
-***A Very Active Copyright Free Torrent to Test With***
+&nbsp;&nbsp;&nbsp;&nbsp;***A Very Active Copyright Free Torrent to Test With***
 
-***Checking That the VPN Is Working***
+&nbsp;&nbsp;&nbsp;&nbsp;***Checking That the VPN Is Working***
 
 &nbsp;&nbsp;***Guide to Setting Up VPN Just for Torrenting on Windows - Part 2***
 
 &nbsp;&nbsp;&nbsp;&nbsp;***Routing Table Functionality***
 
-***Advanced Set Up for Windows XP***
+&nbsp;&nbsp;&nbsp;&nbsp;***Advanced Set Up for Windows XP***
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;***Set Up for Windows XP Firewall***
 
-***Routing Table Change to Block Outgoing Native Traffic***
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;***Routing Table Change to Block Outgoing Native Traffic***
 
 &nbsp;&nbsp;&nbsp;&nbsp;***Advanced Set Up for Windows Vista and Windows 7***
 
