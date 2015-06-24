@@ -3,39 +3,39 @@ Welcome to the VPN_just_for_torrents wiki!
 This is a work in progress.
 
 ==============================================================
-****Table of Contents****
-[indent=1][size=4]***Guide to Setting Up VPN Just for Torrenting on Windows - Part 1***[/size][/indent]
-[indent=2]***Purpose and Goals***
+***Table of Contents***
+&nbsp;&nbsp;***Guide to Setting Up VPN Just for Torrenting on Windows - Part 1***
+&nbsp;&nbsp;&nbsp;&nbsp;***Purpose and Goals***
 ***IP Interfaces and Routing Table***
-***Installing OpenVPN***[/indent]
-[indent=3]*IP Interfaces Before Install*
+***Installing OpenVPN***
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*IP Interfaces Before Install*
 *Routing Table Before Install*
 *IP Interfaces with VPN Down*
-*Routing Table with VPN Down*[/indent]
-[indent=2]***Configuring OpenVPN to Access Servers***[/indent]
-[indent=3]*IP Interfaces with VPN Up*
+*Routing Table with VPN Down*
+&nbsp;&nbsp;&nbsp;&nbsp;***Configuring OpenVPN to Access Servers***
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*IP Interfaces with VPN Up*
 *Routing Table with VPN Up*
-*Comparison of Routing Table with VPN Up Versus Down*[/indent]
-[indent=2]***Setting Up Port Forwarding***
+*Comparison of Routing Table with VPN Up Versus Down*
+&nbsp;&nbsp;&nbsp;&nbsp;***Setting Up Port Forwarding***
 ***A Very Active Copyright Free Torrent to Test With***
-***Checking That the VPN Is Working***[/indent]
-[indent=1][size=4]***Guide to Setting Up VPN Just for Torrenting on Windows - Part 2***[/size][/indent]
-[indent=2]***Routing Table Functionality***
-***Advanced Set Up for Windows XP***[/indent]
-[indent=3]***Set Up for Windows XP Firewall***
-***Routing Table Change to Block Outgoing Native Traffic***[/indent]
-[indent=2]***Advanced Set Up for Windows Vista and Windows 7***[/indent]
-[indent=3]***Set Up for Windows Firewall with Advanced Security***[/indent]
+***Checking That the VPN Is Working***
+&nbsp;&nbsp;***Guide to Setting Up VPN Just for Torrenting on Windows - Part 2***
+&nbsp;&nbsp;&nbsp;&nbsp;***Routing Table Functionality***
+***Advanced Set Up for Windows XP***
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;***Set Up for Windows XP Firewall***
+***Routing Table Change to Block Outgoing Native Traffic***
+&nbsp;&nbsp;&nbsp;&nbsp;***Advanced Set Up for Windows Vista and Windows 7***
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;***Set Up for Windows Firewall with Advanced Security***
 [indent=4]*Rules for Incoming Connections*
 *Rules for Outgoing Connections*
-*Specifying the Properties for a Firewall Rule*[/indent]
-[indent=3]***Set Up for Torrent Clients***[/indent]
+*Specifying the Properties for a Firewall Rule*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;***Set Up for Torrent Clients***
 [indent=4]*Setting IP Interface for uTorrent*
-*Setting IP Interface for Vuze*[/indent]
-[indent=3]***Routing Table Changes to Restore Native Gateway***[/indent]
+*Setting IP Interface for Vuze*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;***Routing Table Changes to Restore Native Gateway***
 ==============================================================
 
-[size=4]***Guide to Setting Up VPN Just for Torrenting on Windows - Part 1***[/size]
+***Guide to Setting Up VPN Just for Torrenting on Windows - Part 1***
 
 ***Purpose and Goals***
 
@@ -457,7 +457,7 @@ This is a summary taken from the link above:
 	
 	CLOSED       - Server received ACK from client and connection is closed.
 
-[size=4]***Guide to Setting Up VPN Just for Torrenting on Windows - Part 2***[/size]
+***Guide to Setting Up VPN Just for Torrenting on Windows - Part 2***
 
 ***Routing Table Functionality***
 
