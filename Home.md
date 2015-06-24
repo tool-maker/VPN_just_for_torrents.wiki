@@ -82,8 +82,10 @@ If you have a the 64-bit version of Windows then get the 64-bit version of OpenV
 Before you install it, use the "ipconfig/all" and "route print" commands at a Windows command prompt. You will get something similar to this:
 
 *IP Interfaces Before Install*
-`C:\Documents and Settings\user>ipconfig /all`
-'Windows IP Configuration
+
+`C:\Documents and Settings\user>ipconfig /all
+
+Windows IP Configuration
 
         Host Name . . . . . . . . . . . . : xp
         Primary Dns Suffix  . . . . . . . :
