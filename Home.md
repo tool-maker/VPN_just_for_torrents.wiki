@@ -3,7 +3,7 @@ Welcome to the VPN_just_for_torrents wiki!
 This is a work in progress.
 
 ==============================================================
-[size=4]***Table of Contents***[/size]
+****Table of Contents****
 [indent=1][size=4]***Guide to Setting Up VPN Just for Torrenting on Windows - Part 1***[/size][/indent]
 [indent=2]***Purpose and Goals***
 ***IP Interfaces and Routing Table***
@@ -64,8 +64,6 @@ Although I am using Windows 7, I have tried setting up a similar scheme to mine 
 I describe the results below. For examples, I use the earliest version of Windows possible, since the examples are often simpler that way, and you should be able to adapt the information to a later release easily.
 
 I try to make minimal assumptions about the readers background, in the hope that this will be useful to non-technical readers. To this end, I try to explain the role of IP interfaces and the routing table in networking and how to obtain important information about these.
-
-[i]**All screenshots can be enlarged by clicking on them individually.**[/i]
 
 ***IP Interfaces and Routing Table***
 
