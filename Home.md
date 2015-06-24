@@ -574,14 +574,14 @@ Using this approach, you have to define the rules based on the ports rather than
 
 *In order to ensure that outgoing traffic will not go out over the native interface*, one can make a change to the routing table which will guarantee that no traffic of any sort (except the encrypted VPN traffic itself) will be able to find its way to the native interface. Refer to the section "Routing Table Functionality" above. If the VPN goes down, the "128.0.0.0" entries that override the default gateway will be removed by the OpenVPN client. *If the "0.0.0.0" entry is removed, then there will be no default gateway and nothing will be able to find its way out to the internet*.
 
-A variation of this approach is discussed here:
+Once the VPN is running, you can just remove the "0.0.0.0" entry from the routing table using this command at a command prompt:
 
-[http://cranthetrader.blogspot.ca/2011/10/dont-allow-non-vpn-traffic.html](http://cranthetrader.blogspot.ca/2011/10/dont-allow-non-vpn-traffic.html)
-
-But it seems to me that the procedure described on that page is far more complicated than necessary. Once the VPN is running, you can just remove the "0.0.0.0" entry from the routing table using this command at a command prompt:
 	route delete 0.0.0.0 192.168.1.254
+
 If you want to stop the VPN and use the native interface again, then after shutting down the VPN, restore the default gateway entry for the native interface using this command at a command prompt:
+
 	route add 0.0.0.0 mask 0.0.0.0 192.168.1.254
+
 Note that "192.168.1.254" above must be replaced with the gateway for your native interface. If you lose track of this, it is part of the information displayed for interfaces by "ipconfig /all" (see the examples above).
 
 For convenience, you could create two ".bat" files each with one of these commands. I suggest that you place a "pause" command at the end so that the windows that opens to run the command does not disappear before you can see if it worked.
