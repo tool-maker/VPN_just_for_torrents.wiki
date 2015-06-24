@@ -1,5 +1,3 @@
-Welcome to the VPN_just_for_torrents wiki!
-
 This is a work in progress.
 
 ==============================================================
