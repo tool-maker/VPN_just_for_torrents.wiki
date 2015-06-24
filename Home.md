@@ -82,6 +82,7 @@ If you have a the 64-bit version of Windows then get the 64-bit version of OpenV
 Before you install it, use the "ipconfig/all" and "route print" commands at a Windows command prompt. You will get something similar to this:
 
 *IP Interfaces Before Install*
+
 	C:\Documents and Settings\user>ipconfig /all
 	
 	Windows IP Configuration
@@ -107,7 +108,9 @@ Before you install it, use the "ipconfig/all" and "route print" commands at a Wi
 	                                            75.153.176.1
 	        Lease Obtained. . . . . . . . . . : Wednesday, March 06, 2013 2:05:50 PM
 	        Lease Expires . . . . . . . . . . : Thursday, March 07, 2013 2:05:50 PM
+
 *Routing Table Before Install*
+
 	C:\Documents and Settings\user>route print
 	===========================================================================
 	Interface List
@@ -128,6 +131,7 @@ Before you install it, use the "ipconfig/all" and "route print" commands at a Wi
 	===========================================================================
 	Persistent Routes:
 	  None
+
 Install it.
 
 You may get an "unsigned driver" warning message for the TAP driver that OpenVPN uses to create an IP interface in Windows (saying it could destabilize your system). For Windows XP it looks like this:
@@ -139,6 +143,7 @@ You may get an "unsigned driver" warning message for the TAP driver that OpenVPN
 At this point, again use the "ipconfig/all" and "route print" commands at a Windows command prompt. You will get something similar to this:
 
 *IP Interfaces with VPN Down*
+
 	C:\Documents and Settings\user>ipconfig /all
 	
 	Windows IP Configuration
@@ -170,7 +175,9 @@ At this point, again use the "ipconfig/all" and "route print" commands at a Wind
 	        Media State . . . . . . . . . . . : Media disconnected
 	        Description . . . . . . . . . . . : TAP-Windows Adapter V9
 	        Physical Address. . . . . . . . . : 00-FF-42-5E-D2-9E
+
 *Routing Table with VPN Down*
+
 	C:\Documents and Settings\user>route print
 	===========================================================================
 	Interface List
@@ -193,6 +200,7 @@ At this point, again use the "ipconfig/all" and "route print" commands at a Wind
 	===========================================================================
 	Persistent Routes:
 	  None
+
 Compare these results to what we had before the install. In the sample above, a new IP interface called "Local Area Connection 4" has been created by the install.
 
 ***Configuring OpenVPN to Access Servers***
@@ -200,6 +208,7 @@ Compare these results to what we had before the install. In the sample above, a 
 Then to get the VPN set up initially, at AirVPN go to "Client Area/Config Generator". The page says "OpenVPN Configuration Generator ". Press the "Invert" button to select all of the servers (why not?). Then select "UDP" under "Protocol" and then "443" under "Port". Agree to the terms of service and press the "Generate" button.
 
 This will have created a file called "air.zip". Save it somewhere. Unzip this into a folder. Let's say it is called "AirVPN". It will contain files like this:
+
 	C:\Program Files\OpenVPN\config\AirVPN>dir
 	 Volume in drive C is Acer
 	 Volume Serial Number is 00B1-714F
@@ -239,6 +248,7 @@ This will have created a file called "air.zip". Save it somewhere. Unzip this in
 	20/02/2013  09:07 PM             8,943 AirVPN US Vega - UDP 443.ovpn
 	              29 File(s)        259,370 bytes
 	               2 Dir(s)  244,540,530,688 bytes free
+
 Move the "AirVPN" folder to "C:\Program Files\OpenVPN\config". You will be prompted for administrator privilege.
 
 The OpenVPN install will have created a desktop icon for the OpenVPN GUI.
@@ -264,6 +274,7 @@ There is a page at AirVPN that gives info on how loaded each server is which can
 Now once more use the "ipconfig/all" and "route print" commands at a Windows command prompt. You will get something similar to this:
 
 *IP Interfaces with VPN Up*
+
 	C:\Documents and Settings\user>ipconfig /all
 	
 	Windows IP Configuration
@@ -304,7 +315,9 @@ Now once more use the "ipconfig/all" and "route print" commands at a Windows com
 	        DNS Servers . . . . . . . . . . . : 10.4.0.1
 	        Lease Obtained. . . . . . . . . . : Wednesday, March 06, 2013 2:31:50 PM
 	        Lease Expires . . . . . . . . . . : Thursday, March 06, 2014 2:31:50 PM
+
 *Routing Table with VPN Up*
+
 	C:\Documents and Settings\user>route print
 	===========================================================================
 	Interface List
@@ -335,6 +348,7 @@ Now once more use the "ipconfig/all" and "route print" commands at a Windows com
 	===========================================================================
 	Persistent Routes:
 	  None
+
 The "Local Area Connection 4" interface has been configured with an IP address and other configuration information added to it. Also, the routing table has several new entries added to it involving the "Local Area Connection 4" interface. We will examine the details of these differences and comment on the information content of these listings in what follows. You can use a "diff' program such as Winmerge to make the additions and changes to the routing table easier to pick out:
 
 *Comparison of Routing Table with VPN Up Versus Down*
@@ -424,6 +438,7 @@ It can be helpful to sort the items in this display in various orders by clickin
 [http://support.microsoft.com/kb/137984](http://support.microsoft.com/kb/137984)
 
 This is a summary taken from the link above:
+
 	SYN_SEND     - Indicates active open.
 	
 	SYN_RECEIVED - Server just received SYN from the client.
@@ -465,6 +480,7 @@ The values shown as 4 numbers separated by periods are 32 bit strings, divided u
 "Netmask" will be all ones on the left and all zeros to the right of that. What matters with it is just how many 1-s are on the left. If the "Netmask" has only 4 1-s on the left, then only the left-most 4 bits of the packet destination and "Network Destination" are compared for a match. A packet destination may have several routing table entries that match by this criteria. The one that will be used is the one for which the "Netmask" had the most 1-s. If that does not resolve it, the lowest "Metric" is then checked.
 
 The entry with the "0.0.0.0." Netmask is called the "default" gateway:
+
 	...
 	Network Destination        Netmask          Gateway       Interface  Metric
 	...
@@ -472,11 +488,13 @@ The entry with the "0.0.0.0." Netmask is called the "default" gateway:
 	...
 	Default Gateway:     192.168.1.254
 	...
+
 This "0.0.0.0" entry will match anything, since no bits have to be compared. So if no more specific entry is found that is where a packet will go.
 
 Now look at the screen shot above labelled "Comparison of Routing Table with VPN Up Versus Down".
 
 The extra lines when the VPN is up were added by the OpenVPN client. Note these two extra lines in particular:
+
 	...
 	Network Destination        Netmask          Gateway       Interface  Metric
 	...
@@ -486,6 +504,7 @@ The extra lines when the VPN is up were added by the OpenVPN client. Note these 
 	...
 	Default Gateway:       10.4.50.141
 	...
+
 These entries with "128.0.0.0" prevent the "0.0.0.0" from ever being used, because one of these will match any address, and they are more specific (one 1 bit on the left of the Netmask rather than no bits at all). This makes the VPN gateway (10.4.50.141) the new "default gateway".
 
 The other additional entries serve various purposes which are not relevant to our discussion below.
@@ -561,6 +580,7 @@ To set up the blocking of both incoming and outgoing connections in the way we n
 ![](http://imageshack.us/a/img577/9548/vistafirewalladvancedst.jpg)
 
 Once you are into ""Windows Firewall with Advanced Security"" you can configure rules for both incoming and outgoing connections at a level of detail much greater than you could for Windows XP. In order to do this we will need to determine an appropriate subnet definition for the native interface and the VPN interface. This can be obtained from examining output from the "ipconfig /all" and "route print" commands:
+
 	C:\Users\user>ipconfig /all
 	
 	Windows IP Configuration
@@ -704,6 +724,7 @@ Once you are into ""Windows Firewall with Advanced Security"" you can configure 
 	===========================================================================
 	Persistent Routes:
 	  None
+
 Examining the "ipconfig /all" output we see that:
 
 * the VPN interface ("Local Area Connection 3") has IP address 10.4.50.142 and provides a path to the gateway 10.4.50.141
@@ -786,19 +807,23 @@ One might think then that we just need to delete the two entries with net mask "
 We will do what the VPN client did - add more routing table entries. Our entries will have a subnet prefix length of 2 bits (new mask 192.0.0.0). In order cover the full IP address space we need 4 entries (see the pattern?). To this end, create two ".bat" files. Files ending in .bat are expected by Windows to contain "scripts" that run the same commands that you can run at the Windows Command Prompt. Create two files as follows -
 
 "*VPN_gateway_suspend.bat*" containing:
+
 	@set GATEWAY=192.168.1.254
 	route add 0.0.0.0 mask 192.0.0.0 %GATEWAY%
 	route add 64.0.0.0 mask 192.0.0.0 %GATEWAY%
 	route add 128.0.0.0 mask 192.0.0.0 %GATEWAY%
 	route add 192.0.0.0 mask 192.0.0.0 %GATEWAY%
 	@pause
+
 "*VPN_gateway_restore.bat*" containing:
+
 	@set GATEWAY=192.168.1.254
 	route delete 0.0.0.0 mask 192.0.0.0 %GATEWAY%
 	route delete 64.0.0.0 mask 192.0.0.0 %GATEWAY%
 	route delete 128.0.0.0 mask 192.0.0.0 %GATEWAY%
 	route delete 192.0.0.0 mask 192.0.0.0 %GATEWAY%
 	@pause
+
 I put my files into the folder "C:\bat\VPN". The route commands to add and delete entries require administrator privilege. So to run the .bat files directly you have to right mouse-click on them and select "Run as administrator". As a convenience, I create short cuts to these .bat files and set "Run as administrator" in their "Advanced Properties":
 
 ![](http://imageshack.us/a/img694/2775/vistarouteneedsadmin.jpg)
