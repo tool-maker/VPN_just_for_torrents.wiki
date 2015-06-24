@@ -83,8 +83,7 @@ Before you install it, use the "ipconfig/all" and "route print" commands at a Wi
 
 *IP Interfaces Before Install*
 
-`
-C:\Documents and Settings\user>ipconfig /all
+<code>C:\Documents and Settings\user>ipconfig /all
 
 Windows IP Configuration
 
@@ -108,7 +107,8 @@ Ethernet adapter Local Area Connection:
         DNS Servers . . . . . . . . . . . : 192.168.1.254
                                             75.153.176.1
         Lease Obtained. . . . . . . . . . : Wednesday, March 06, 2013 2:05:50 PM
-        Lease Expires . . . . . . . . . . : Thursday, March 07, 2013 2:05:50 PM`
+        Lease Expires . . . . . . . . . . : Thursday, March 07, 2013 2:05:50 PM</code>
+
 *Routing Table Before Install*
 `C:\Documents and Settings\user>route print
 ===========================================================================
