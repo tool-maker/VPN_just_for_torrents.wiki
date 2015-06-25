@@ -26,13 +26,13 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;***Setting Up Port Forwarding***
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;***A Very Active Copyright Free Torrent to Test With***
+&nbsp;&nbsp;&nbsp;&nbsp;***A Very Active Copyright Free Torrent to Test With***
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;***Checking That the VPN Is Working***
+&nbsp;&nbsp;&nbsp;&nbsp;***Checking That the VPN Is Working***
 
 &nbsp;&nbsp;***Guide to Setting Up VPN Just for Torrenting on Windows - Part 2***
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;***Routing Table Functionality***
+&nbsp;&nbsp;&nbsp;&nbsp;***Routing Table Functionality***
 
 &nbsp;&nbsp;&nbsp;&nbsp;***Advanced Set Up for Windows XP***
 
