@@ -68,9 +68,10 @@ This guide is about setting up a VPN service on Windows using AirVPN.
 
 The goal here is to use the VPN only for torrent clients and the normal gateway for all other activities. This way my normal activities are not impacted by:
 
-* reduced effective bandwidth[/*]
-* detectable delays in response while browsing due to increased latency ("latency" is the time it takes for a packet to transit)[/*]
-* security panics by sites I use that worry about security when my apparent location in the world changes[/*]
+* reduced effective bandwidth
+* detectable delays in response while browsing due to increased latency ("latency" is the time it takes for a packet to transit)
+* security panics by sites I use that worry about security when my apparent location in the world changes
+* sites I browse regularly that will block (and potentially ban) me if I browse them using a VPN
 
 I am using Windows 7. But this guide also discusses XP and Vista. Details are provided below. Here is a summary of what I do on Windows 7.
 
