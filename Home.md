@@ -160,7 +160,7 @@ Install it.
 
 You may get an "unsigned driver" warning message for the TAP driver that OpenVPN uses to create an IP interface in Windows (saying it could destabilize your system). For Windows XP it looks like this:
 
-![](http://imageshack.us/a/img28/5455/openvpnwarning.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/openvpnwarning.jpg)
 
 *Ignore the warning*. It works fine on Windows XP (or Vista, Windows 7 or Windows 8).
 
@@ -281,17 +281,17 @@ Stop your torrent clients.
 
 Start up the OpenVPN GUI. On Vista or Windows 7 it will require administrator privilege. The following error messages may be symptom if it is not running privileged:
 
-![](http://imageshack.us/a/img692/6809/openvpnneedsadminls.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/openvpnneedsadminls.jpg)
 
-![](http://imageshack.us/a/img825/1260/openvpnneedsadmin2.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/imagesopenvpnneedsadmin2.jpg)
 
 Either always right-mouse click and "Run as administrator", or alter the desktop icon for the OpenVPN GUI to always run as administrator:
 
-![](http://imageshack.us/a/img812/87/openvpnasadmin.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/openvpnasadmin.jpg)
 
 The icon for the OpenVPN GUI will be in the system tray. Right-mouse click on it and select a server. On Windows XP the menu looks like this:
 
-![](http://imageshack.us/a/img545/9627/openvpnmenu.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/openvpnmenu.jpg)
 
 There is a page at AirVPN that gives info on how loaded each server is which cane be helpful when selecting a server to use. When the window showing the log closes and the message saying the VPN is up comes up.
 
@@ -377,7 +377,7 @@ The "Local Area Connection 4" interface has been configured with an IP address a
 
 *Comparison of Routing Table with VPN Up Versus Down*
 
-![](http://imageshack.us/a/img202/3725/routediff.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/routediff.jpg)
 
 Now use your browser to go to:
 
@@ -409,17 +409,17 @@ UPnP support in the router allows a program running on your PC to tell your rout
 
 For uTorrent, do "Options/Preferences", then select "Connection" and paste in (or type) the port number AirVPN generated for you. Then click "OK".
 
-![](http://imageshack.us/a/img35/4350/utorrentport.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/utorrentport.jpg)
 
 For Vuze do "Tools/Options", then "Connections" and paste in (or type) the port number AirVPN generated for you. The click "Save".
 
-![](http://imageshack.us/a/img708/3686/vuzeport.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/vuzeport.jpg)
 
 Also for Vuze, to turn off UPnP and NAT-PMP use "Tools/Options/Plugins/UPnP" and "Tools/Options/Plugins/UPnP/NAT-PMP":
 
-![](http://imageshack.us/a/img541/8784/vuzeupnp.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/vuzeupnp.jpg)
 
-![](http://imageshack.us/a/img819/9546/vuzenatpmp.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/vuzenatpmp.jpg)
 
 Now go back to the AirVPN port forwarding page and click the "Check" button for the port. When this competes the "Status" icon should turn green.
 
@@ -453,7 +453,7 @@ Using Process Explorer you will also be *able to see if any connections are bein
 
 This is an example of what you can see with Process Explorer:
 
-![](http://imageshack.us/a/img89/3451/peipt.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/peipt.jpg)
 
 In the example above, Vuze is listening for connections on port 63676, so the "ESTABLISHED" connections to that port are from incoming connections.
 
@@ -549,13 +549,13 @@ With some other firewall that works on XP you may still be able to do this. Ther
 
 If you have a router, you may not have had Windows firewall enabled, relying on your router to provide the firewall. However you should have Windows firewall enabled at least for the VPN interface, with an exception for your torrent client. The following screen shots illustrate how to do this:
 
-![](http://imageshack.us/a/img33/4927/xpfirewallstart.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/xpfirewallstart.jpg)
 
-![](http://imageshack.us/a/img15/245/xpfirewallon.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/xpfirewallon.jpg)
 
-![](http://imageshack.us/a/img109/1835/xpfirewallexceptions.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/xpfirewallexceptions.jpg)
 
-![](http://imageshack.us/a/img20/6525/xpfirewalladvanced.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/xpfirewalladvanced.jpg)
 
 This will allow incoming connections for torrent clients from the native interface too. But you should be able to configure your router so that no incoming connections are forwarded from the internet to your PC. You will have to poke around in its GUI/HTTP interface. Besides turning off any explicit port forwarding in your router, you need to consider UPnP:
 
@@ -567,7 +567,7 @@ So you may want to go further and disable UPnP in your router. However you may b
 
 If you do want to block incoming torrent connections only on the native interface, then *do not enable the exceptions for the clients on the "Exceptions" tab* as shown above, but instead go to "Advanced Settings" from the "Advanced" tab and provide exception rules only for the VPN interface, as shown below:
 
-![](http://imageshack.us/a/img829/1009/xpfirewalladvancedsetti.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/xpfirewalladvancedsetti.jpg)
 
 Using this approach, you have to define the rules based on the ports rather than the programs, and you will need a TCP and a UDP rule for each port.
 
@@ -601,7 +601,7 @@ But there is a saving grace. Fortunately Vuze has an option that prevents it usi
 
 To set up the blocking of both incoming and outgoing connections in the way we need, you have to use "Windows Firewall with Advanced Security", which is separate from "Windows Firewall" in the Windows Start menu. You have to first get into "Administrative Tools". The following screen shot shows how to get into "Windows Firewall with Advanced Security":
 
-![](http://imageshack.us/a/img577/9548/vistafirewalladvancedst.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/vistafirewalladvancedst.jpg)
 
 Once you are into ""Windows Firewall with Advanced Security"" you can configure rules for both incoming and outgoing connections at a level of detail much greater than you could for Windows XP. In order to do this we will need to determine an appropriate subnet definition for the native interface and the VPN interface. This can be obtained from examining output from the "ipconfig /all" and "route print" commands:
 
@@ -773,25 +773,25 @@ The following screen shots show the summary window:
 
 *Rules for Incoming Connections*
 
-![](http://imageshack.us/a/img11/3559/vistafirewalladvancedin.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/vistafirewalladvancedin.jpg)
 
 *Rules for Outgoing Connections*
 
-![](http://imageshack.us/a/img849/4231/vistafirewalladvancedou.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/vistafirewalladvancedou.jpg)
 
 The following screen shots illustrate how to set the properties of firewall rules:
 
 *Specifying the Properties for a Firewall Rule*
 
-![](http://imageshack.us/a/img443/3642/vistafirewalladvancedge.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/vistafirewalladvancedge.jpg)
 
-![](http://imageshack.us/a/img818/410/vistafirewalladvancedpr.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/vistafirewalladvancedpr.jpg)
 
-![](http://imageshack.us/a/img252/410/vistafirewalladvancedpr.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/vistafirewalladvancedpr.jpg)
 
-![](http://imageshack.us/a/img163/410/vistafirewalladvancedpr.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/vistafirewalladvancedpr.jpg)
 
-![](http://imageshack.us/a/img856/410/vistafirewalladvancedpr.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/vistafirewalladvancedpr.jpg)
 
 Installing (or perhaps running the first time) uTorrent will have created *Inbound rules* named "Torrent (TCP-In)" and "Torrent (UDP-In)". Installing (or perhaps running the first time) Vuze will have create a rule named "Azureus / Vuze" for each of TCP and UDP. We want to change these so that they allow incoming connections only from the VPN. In the screen shot above for Incoming connections you will see that the "Local IP address" property has been set to "10.4.0.0/16". Although I do not recall changing anything else, make whatever other changes you need to ensure that the rules you create are as in the example above. You could if you prefer disable the original rules and create new ones.
 
@@ -805,7 +805,7 @@ The following screen shot illustrates setting the IP interface for uTorrent:
 
 *Setting IP Interface for uTorrent*
 
-![](http://imageshack.us/a/img546/2440/utorrentsetip.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/utorrentsetip.jpg)
 
 From the menu in uTorrent select "Options/Preferences" and then select "Advanced". You need to set the "net.bind.ip" and "net.outgoing.ip" to the IP address of the VPN interface. Unfortunately for uTorrent one has to specify the IP address, unlike Vuze (see below).
 
@@ -818,7 +818,7 @@ The following screen shot illustrates setting the IP interface for Vuze:
 
 *Setting IP Interface for Vuze*
 
-![](http://imageshack.us/a/img835/2020/vuzesetip.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/vuzesetip.jpg)
 
 From the menu in Vuze select "Options" and then select "Connection/Advanced Network Settings". First ensure that the check box labelled "Enforce IP bindings even when interfaces are not available, ..." (at the bottom of the page) is enabled. Next fill in the text box labelled "Bind to local IP address or interface". You could fill in the actual IP address of the VPN interface as we did for uTorrent. But it is better to scan the list of interfaces further down the page for the one for the VPN interface. In the sample screen shot you will see that the VPN address "10.4.50.142" goes with the interface "eth5[0]". So I have copied and pasted that into the text box instead. By using the interface name rather than the IP address, I avoid having to change the Vuze set up if the address of my VPN interface changes (when I switch OpenVPN servers for example).
  
@@ -850,6 +850,6 @@ We will do what the VPN client did - add more routing table entries. Our entries
 
 I put my files into the folder "C:\bat\VPN". The route commands to add and delete entries require administrator privilege. So to run the .bat files directly you have to right mouse-click on them and select "Run as administrator". As a convenience, I create short cuts to these .bat files and set "Run as administrator" in their "Advanced Properties":
 
-![](http://imageshack.us/a/img694/2775/vistarouteneedsadmin.jpg)
+![](https://github.com/tool-maker/VPN_just_for_torrents/blob/master/images/vistarouteneedsadmin.jpg)
 
 To be sure these scripts and short cuts are working for you, use the "route print" command in a Windows Command Prompt window.
