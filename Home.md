@@ -31,8 +31,8 @@
 ######&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Checking That the VPN Is Working#
 
 #####&nbsp;&nbsp;&nbsp;&nbsp;Guide to Setting Up VPN Just for Torrenting on Windows - Part 2#
-
-######&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Routing Table Functionality#
+######
+#######&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Routing Table Functionality#
 
 ######&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Advanced Set Up for Windows XP#
 
