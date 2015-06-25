@@ -1,6 +1,6 @@
-##Table of Contents#
+###Table of Contents#
 
-###&nbsp;&nbsp;Guide to Setting Up VPN Just for Torrenting on Windows - Part 1#
+####&nbsp;&nbsp;Guide to Setting Up VPN Just for Torrenting on Windows - Part 1#
 
 ####&nbsp;&nbsp;&nbsp;&nbsp;Purpose and Goals#
 
@@ -30,7 +30,7 @@
 
 ####&nbsp;&nbsp;&nbsp;&nbsp;Checking That the VPN Is Working#
 
-###&nbsp;&nbsp;Guide to Setting Up VPN Just for Torrenting on Windows - Part 2#
+####&nbsp;&nbsp;Guide to Setting Up VPN Just for Torrenting on Windows - Part 2#
 
 #####&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Routing Table Functionality#
 
