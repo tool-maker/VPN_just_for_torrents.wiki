@@ -2,17 +2,17 @@
 
 ####&nbsp;&nbsp;Guide to Setting Up VPN Just for Torrenting on Windows - Part 1#
 
-&nbsp;&nbsp;&nbsp;&nbsp;#####Purpose and Goals#
+#####&nbsp;&nbsp;&nbsp;&nbsp;Purpose and Goals#
 
-&nbsp;&nbsp;&nbsp;&nbsp;#####IP Interfaces and Routing Table#
+#####&nbsp;&nbsp;&nbsp;&nbsp;IP Interfaces and Routing Table#
 
-&nbsp;&nbsp;&nbsp;&nbsp;#####Installing OpenVPN#
+#####&nbsp;&nbsp;&nbsp;&nbsp;Installing OpenVPN#
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;######IP Interfaces Before Install#
+######&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IP Interfaces Before Install#
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;######Routing Table Before Install#
+######&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Routing Table Before Install#
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;######IP Interfaces with VPN Down#
+######&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IP Interfaces with VPN Down#
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;######Routing Table with VPN Down#
 
