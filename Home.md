@@ -8,21 +8,21 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Installing OpenVPN**
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*IP Interfaces Before Install
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IP Interfaces Before Install
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Routing Table Before Install
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Routing Table Before Install
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*IP Interfaces with VPN Down
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IP Interfaces with VPN Down
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Routing Table with VPN Down
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Routing Table with VPN Down
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Configuring OpenVPN to Access Servers**
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*IP Interfaces with VPN Up
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IP Interfaces with VPN Up
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Routing Table with VPN Up
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Routing Table with VPN Up
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Comparison of Routing Table with VPN Up Versus Down
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Comparison of Routing Table with VPN Up Versus Down
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Setting Up Port Forwarding**
 
@@ -44,17 +44,17 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Set Up for Windows Firewall with Advanced Security**
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Rules for Incoming Connections
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Rules for Incoming Connections
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Rules for Outgoing Connections
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Rules for Outgoing Connections
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Specifying the Properties for a Firewall Rule
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Specifying the Properties for a Firewall Rule
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Set Up for Torrent Clients**
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Setting IP Interface for uTorrent
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Setting IP Interface for uTorrent
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Setting IP Interface for Vuze
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Setting IP Interface for Vuze
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Routing Table Changes to Restore Native Gateway**
 
