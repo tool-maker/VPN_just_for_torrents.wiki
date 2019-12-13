@@ -2,9 +2,40 @@ When you start a VPN on a remote Linux server your SSH connection drops, and you
 
 The problem is that the default gateway gets changed by the VPN, by adding routing table entries that hide the original gateway's routing table entries, and that breaks your current SSH connection unless you set up appropriate routes before you start the VPN.
 
-As a quick and dirty way to sustain the SSH connection, add a routing table entry to direct traffic to your SSH client over the original gateway. To see the address you connected from you can do do "``echo $SSH_CLIENT``". SSH connections from anywhere else will still fail.
+***
 
-For a more general purpose solution, here are two scripts I have in my "``~/bin``" folder on my remote servers. They ensure that when a connection to the real IP interface is made, even if it is not the default gateway interface anymore, response packets for the connection go back on the real interface again. They determine the IP address and name of the original gateway interface for you. They show the IPTABLES entries that they have been installed for troubleshooting.
+**As a quick and dirty way** to sustain the SSH connection, add a routing table entry to direct traffic to your SSH client over the original gateway. To see the address you connected from you can do:
+```
+echo $SSH_CLIENT
+
+```
+To see the address and name of the current default gateway you can do:
+```
+ip route show default
+
+```
+and:
+```
+ip -6 route show default
+
+```
+Then to add the routing table entry:
+```
+sudo ip route add $SSH_CLIENT via $GW dev $DEV
+
+```
+or
+```
+sudo ip -6 route add $SSH_CLIENT via $GW dev $DEV
+
+```
+There, "``$GW``" and "``$DEV``" would be the address and name of the original default gateway.
+
+SSH connections from anywhere else will still fail.
+
+***
+
+**For a more general purpose solution**, here are two scripts I have in my "``~/bin``" folder on my remote servers. They ensure that when a connection to the real IP interface is made, even if it is not the default gateway interface anymore, response packets for the connection go back on the real interface again. They determine the IP address and name of the original gateway interface for you. They show the IPTABLES entries that they have been installed for troubleshooting.
 
 You need to make these files executable:
 
