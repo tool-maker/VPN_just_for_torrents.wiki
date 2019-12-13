@@ -21,15 +21,15 @@ ip -6 route show default
 ```
 Then to add the routing table entry:
 ```
-sudo ip route add $SSH_CLIENT via $GW dev $DEV
+sudo ip route add $FROM via $GW dev $DEV
 
 ```
 or
 ```
-sudo ip -6 route add $SSH_CLIENT via $GW dev $DEV
+sudo ip -6 route add $FROM via $GW dev $DEV
 
 ```
-There, "``$GW``" and "``$DEV``" would be the address and name of the original default gateway.
+There, "``$FROM``" would be the address you connected from while "``$GW``" and "``$DEV``" would be the address and name of the original default gateway. Use either IPv4 or IPv6 syntax depending on how you connected over SSH.
 
 SSH connections from anywhere else will still fail.
 
