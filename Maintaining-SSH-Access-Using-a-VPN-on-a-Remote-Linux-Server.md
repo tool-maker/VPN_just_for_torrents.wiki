@@ -51,7 +51,10 @@ ls -l  ~/bin
 ===> native_if_return_on:
 
 ```
-cat <<EOF | tee ~/bin/native_if_return_on
+nano ~/bin/native_if_return_on
+
+```
+```
 #!/bin/bash
 
 echo ====== parsing for IPv4 ...
@@ -128,15 +131,16 @@ echo ====== listing IPv6 ...
 sudo ip6tables -t mangle -L -v
 ip -6 rule show
 ip -6 route list table 3412
-EOF
-cat ~/bin/native_if_return_on
 
 ```
 
 ===> native_if_return_off:
 
 ```
-cat <<EOF | tee ~/bin/native_if_return_off
+nano ~/bin/native_if_return_off
+
+```
+```
 #!/bin/bash
 
 echo ====== parsing for IPv4 ...
@@ -191,7 +195,5 @@ echo ====== listing IPv6 ...
 sudo ip6tables -t mangle -L -v
 ip -6 rule show
 ip -6 route list table 3412
-EOF
-cat ~/bin/native_if_return_off
 
 ```
