@@ -1,4 +1,4 @@
-[Guide to Setting Up VPN Just for Torrenting on Windows](https://github.com/tool-maker/VPN_just_for_torrents/wiki/VPN-Just-for-Torrenting-on-Windows)
+[Guide to Setting Up VPN Just for Torrenting on Windows](https://github.com/tool-maker/VPN_just_for_torrents/wiki/Guide-to-Setting-Up-VPN-Just-for-Torrenting-on-Windows)
 
 <u>**Table of Contents**</u>
 
