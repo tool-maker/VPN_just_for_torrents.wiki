@@ -11,6 +11,7 @@ You need to make these files executable:
 ```
 chmod uog+x ~/bin/native_if_return_on
 chmod uog+x ~/bin/native_if_return_off
+
 ```
 ===> native_if_return_on:
 
@@ -91,6 +92,7 @@ echo ====== listing IPv6 ...
 sudo ip6tables -t mangle -L -v
 ip -6 rule show
 ip -6 route list table 3412
+
 ```
 
 ===> native_if_return_off:
@@ -150,4 +152,5 @@ echo ====== listing IPv6 ...
 sudo ip6tables -t mangle -L -v
 ip -6 rule show
 ip -6 route list table 3412
+
 ```
