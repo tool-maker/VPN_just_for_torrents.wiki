@@ -175,4 +175,4 @@ curl --interface fc00:44:1::2 icanhazip.com
 curl -4 icanhazip.com
 curl -6 icanhazip.com
 ```
-These scripts will allow you to have more than one VPN interface at the same time. The second argument to ``openvpn_run`` is and index number, which defaults to ``1``.
+These scripts will allow you to have more than one VPN interface at the same time. The second argument to ``openvpn_run`` is an index number, which defaults to ``1``.
