@@ -5,3 +5,7 @@ The guide that used to occupy this page (linked to from the AirVPN forum) has be
 ***
 
 [Maintaining SSH Access Using a VPN on a Remote Linux Server](https://github.com/tool-maker/VPN_just_for_torrents/wiki/Maintaining-SSH-Access-Using-a-VPN-on-a-Remote-Linux-Server)
+
+***
+
+[Running OpenVPN on Linux without VPN as Default Gateway](https://github.com/tool-maker/VPN_just_for_torrents/wiki/Running-OpenVPN-on-Linux-without-VPN-as-Default-Gateway)
