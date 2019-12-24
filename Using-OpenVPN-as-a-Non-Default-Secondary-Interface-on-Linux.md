@@ -1,14 +1,8 @@
-When you start a VPN on a remote Linux server your SSH connection drops, and you cannot connect to your server over SSH.
+You may not want to a VPN as the default gateway. You may wish to use only certain programs over the VPN. In order to do this you need to suppress the VPN from becoming the default gateway and set up routing to allow "**source address routing**". Then **the client programs meant to use the VPN must be bound to the VPN interface IP address**. The client program has to provide this capabilty. Certainly torrent clients like transmission, rtorrent and deluge provide this.
 
-The problem is that the default gateway gets changed by the VPN, by adding routing table entries that hide the original gateway's routing table entries, and that breaks your current SSH connection. To prevent this see:
+A nuisance with this is that using a paid VPN service, the IP address of the VPN interface will change when you change servers. Or may even be randomly assigned each time you connect. So you have to change the client's configuration for each connection. The sample scripts below use IPTABLES to create the illusion of a fixed IP address for the VPN interface so that you can do the client program's configuration once.
 
-https://github.com/tool-maker/VPN_just_for_torrents/wiki/Maintaining-SSH-Access-Using-a-VPN-on-a-Remote-Linux-Server
-
-But you may not want to have the VPN as the default gateway. You may wish to use only certain programs over the VPN, In order to do this you need to suppress the VPN from becoming the default gateay and set up routing stuff to allow "**source address routing^^". Then **the client programs meant to use the VPN must be bound to the VPN interface IP address**. The client program has to provide this capabilty. Certainly torrent clients like transmission, rtorrent and deluge provide this.
-
-A nuisance with this is that using a paid VPN service, the IP address of the VPN interface will change when you change servers. Or may even be randomly assigned each time you connect. So you have to change the config after each connection. The sample scripts here use IPTABLES to create the illusion of a fixed IP address for the VPN interface so that you can do the client programs configuration once.
-
-For torrenting you will want VPN provider that forwards incoming ports. Most do not. But there are several that do this very well. Note that some VPN providers assign forwarded ports dynamically. So again you have to change the client program's configuration. You may want to avoid these.
+For torrenting you will want a VPN provider that forwards incoming ports. Most do not. But there are several that do this very well. Note that some VPN providers assign forwarded ports dynamically. So again you have to change the client program's configuration. You may want to avoid these.
 
 Here are the scripts:
 
@@ -159,7 +153,7 @@ echo setting up DNAT for IPV6 gateway address alias ...
 
 echo ===
 ```
-To try these, load these two scripts to a folder. Put a config file from you VPN provider there too. It should look something like this:
+To try these, load these two scripts to a folder and make them executable. Put a config file from your VPN provider there too. It should look something like this:
 ```
 :~/tester$ ls -l
 total 24
@@ -181,3 +175,4 @@ curl --interface fc00:44:1::2 icanhazip.com
 curl -4 icanhazip.com
 curl -6 icanhazip.com
 ```
+These scripts will allow you to have more than one VPN interface at the same time. The second argument to ``openvpn_run`` is and index number, which defaults to ``1``.
