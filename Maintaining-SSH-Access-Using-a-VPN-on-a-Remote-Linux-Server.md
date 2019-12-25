@@ -4,38 +4,7 @@ The problem is that the default gateway gets changed by the VPN, by adding routi
 
 ***
 
-**As a quick and dirty way** to sustain the SSH connection, add a routing table entry to direct traffic to your SSH client over the original gateway. To see the address you connected from you can do:
-```
-echo $SSH_CLIENT
-
-```
-To see the address and name of the current default gateway you can do:
-```
-ip route show default
-
-```
-and:
-```
-ip -6 route show default
-
-```
-Then to add the routing table entry:
-```
-sudo ip route add $FROM via $GW dev $DEV
-
-```
-or
-```
-sudo ip -6 route add $FROM via $GW dev $DEV
-
-```
-There, "``$FROM``" would be the address you connected from while "``$GW``" and "``$DEV``" would be the address and name of the original default gateway. Use either IPv4 or IPv6 syntax depending on how you connected over SSH.
-
-SSH connections from anywhere else will still fail.
-
-***
-
-**For a more general purpose solution**, here are two scripts I have in my "``~/bin``" folder on my remote servers. They ensure that when a connection to the real IP interface is made, even if it is not the default gateway interface anymore, response packets for the connection go back on the real interface again. They determine the IP address and name of the original gateway interface for you. They show the IPTABLES entries that they have installed for troubleshooting.
+**For a general purpose solution**, here are two scripts I have in my "``~/bin``" folder on my remote servers. They ensure that when a connection to the real IP interface is made, even if it is not the default gateway interface anymore, response packets for the connection go back on the real interface again. They determine the IP address and name of the original gateway interface for you. They show the IPTABLES entries that they have installed for troubleshooting.
 
 You need to make these files executable:
 
@@ -59,9 +28,12 @@ nano ~/bin/native_if_return_on
 
 echo ====== parsing for IPv4 ...
 
-# determine address and name of gateway interface
-ROUTE=`ip route show table main | grep default -`
+# determine address and name of IPv4 gateway interface
+ROUTE=`ip route show default`
 echo ROUTE=$ROUTE
+
+if [ "$ROUTE" != "" ]; then
+
 TOK=($ROUTE)
 GW=${TOK[2]}
 echo GW=$GW
@@ -93,14 +65,16 @@ sudo iptables -t mangle -L -v
 ip rule show
 ip route list table 3412
 
-# no IPv6
-#exit
+fi # IPv4
 
 echo ====== parsing for IPv6 ...
 
-# determine address and name of gateway interface
-ROUTE=`ip -6 route show table main | grep default -`
+# determine address and name of IPv6 gateway interface
+ROUTE=`ip -6 route show default`
 echo ROUTE=$ROUTE
+
+if [ "$ROUTE" != "" ]; then
+
 TOK=($ROUTE)
 GW=${TOK[2]}
 echo GW=$GW
@@ -132,6 +106,8 @@ sudo ip6tables -t mangle -L -v
 ip -6 rule show
 ip -6 route list table 3412
 
+fi # IPv6
+
 ```
 
 ===> native_if_return_off:
@@ -145,9 +121,12 @@ nano ~/bin/native_if_return_off
 
 echo ====== parsing for IPv4 ...
 
-# determine address and name of gateway interface
-ROUTE=`ip route show table main | grep default -`
+# determine address and name of IPv4 gateway interface
+ROUTE=`ip route show default`
 echo ROUTE=$ROUTE
+
+if [ "$ROUTE" != "" ]; then
+
 TOK=($ROUTE)
 IF=${TOK[4]}
 echo IF=$IF
@@ -168,14 +147,16 @@ sudo iptables -t mangle -L -v
 ip rule show
 ip route list table 3412
 
-# no IPv6
-#exit
+fi # IPv4
 
 echo ====== parsing for IPv6 ...
 
-# determine address and name of gateway interface
-ROUTE=`ip -6 route show table main | grep default -`
+# determine address and name of IPv6 gateway interface
+ROUTE=`ip -6 route show default`
 echo ROUTE=$ROUTE
+
+if [ "$ROUTE" != "" ]; then
+
 TOK=($ROUTE)
 IF=${TOK[4]}
 echo IF=$IF
@@ -196,4 +177,36 @@ sudo ip6tables -t mangle -L -v
 ip -6 rule show
 ip -6 route list table 3412
 
+fi # IPv6
+
 ```
+***
+
+**As a quick and dirty way** to sustain the SSH connection, add a routing table entry to direct traffic to your SSH client over the original gateway. To see the address you connected from you can do:
+```
+echo $SSH_CLIENT
+
+```
+To see the address and name of the current default gateway you can do:
+```
+ip route show default
+
+```
+and:
+```
+ip -6 route show default
+
+```
+Then to add the routing table entry:
+```
+sudo ip route add $FROM via $GW dev $DEV
+
+```
+or
+```
+sudo ip -6 route add $FROM via $GW dev $DEV
+
+```
+There, "``$FROM``" would be the address you connected from while "``$GW``" and "``$DEV``" would be the address and name of the original default gateway. Use either IPv4 or IPv6 syntax depending on how you connected over SSH.
+
+SSH connections from anywhere else will still fail.
