@@ -201,11 +201,11 @@ echo ===
 fi # as up script
 
 ```
-The script will allow you to have more than one VPN interface at the same time.
+The script will allow you to have more than one VPN interface at the same time, so long as two interface do not try to use the same IP address alias (see below).
 
 Without the second argument to ``openvpn_run``, no address alias is set up. Use the script without the second argument when you know what the VPN IP interface address will always be.
 
-The second argument to ``openvpn_run`` is an index number, which defaults to ``0``. This argument indicates that an address alias wanted, and the value of this index number should be used as part of the alias address. The IPv4 alias address will be ``10.44.index.2`` and the IPv6 alias address will be ``fc00:44:index::2``. Change the script if you need something else.
+The second argument to ``openvpn_run`` is an index number. This argument indicates that an address alias is wanted. The value of this index number will be used as part of the alias address. The IPv4 alias address will be ``10.44.index.2`` and the IPv6 alias address will be ``fc00:44:index::2``. Change the script if you need something else.
 
 You can also add additional arguments to ``openvpn`` by setting the ``OPENVPN_EXE_PARM`` environment variable before calling the script.
 
