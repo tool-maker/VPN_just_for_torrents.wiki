@@ -1,6 +1,12 @@
-** This is a work in progress**
+**This is a work in progress**
 
-These are the scripts I use to suppress the VPN from becoming the default gateway, while allowing for "source address routing" in which my torrent client (Transmission) or ``squid`` (from ``Cygwin``) are bound to the VPN IP address.
+You may not want to have a VPN as the default gateway. You may wish to use only certain programs over the VPN. In order to do this you need to suppress the VPN from becoming the default gateway and set up routing to allow "**source address routing**". Then **the client programs meant to use the VPN must be bound to the VPN interface IP address**. The client program has to provide this capabilty. Certainly torrent clients like uTorrent, qBittorrent, transmission, deluge and Vuze provide this.
+
+Below is the script I use to suppress the VPN from becoming the default gateway, while allowing for source address routing. I normally run "``VPN_gateway_hide.bat``" **before** starting the VPN. The script works because of the way Windows handles source address routing. If the program is bound to a source IP address, that IP address is used as the source IP address for connections sourced from that socket and the adapter associated with that source IP is used as the source interface. The route table is searched but **<u>only for routes that can be reached from that source interface</u>**.
+
+Below there there is also a script "``VPN_gateway_show.bat``" to restore the VPN to being the default gateway.
+
+Here are the scripts:
 
 ===> ``VPN_gateway_hide.bat``:
 
