@@ -15,17 +15,19 @@ if [ "$script_type" != up ] || [ "$dev" == "" ]; then
 
 # not called as openvpn "up" script
 
-IDX=$2
-if [ "$IDX" == "" ]; then IDX=1; fi
+ALIAS_IDX=$2
+#if [ "$ALIAS_IDX" == "" ]; then ALIAS_IDX=0; fi
+
+ALIAS_IDX_SET=
+if [ "$ALIAS_IDX" != "" ]; then ALIAS_IDX_SET="--setenv ALIAS_IDX $ALIAS_IDX"; fi
+
 sudo openvpn \
   --config "$1" \
-  --setenv CLIENT_IDX $IDX\
-  --route-noexec\
+  --route-noexec \
   --script-security 2 \
   --up $0 \
+  $ALIAS_IDX_SET \
   $OPENVPN_EXE_PARM
-
-exit
 
 else
 
@@ -39,12 +41,14 @@ echo ============= environment ...
 env
 echo .. environment =============
 
-ALIAS_V4=10.44.${CLIENT_IDX}.2
-ALIAS_V6=fc00:44:${CLIENT_IDX}::2
-ALIAS_GW_V4=10.44.${CLIENT_IDX}.1
-ALIAS_GW_V6=fc00:44:${CLIENT_IDX}::1
+TABLE=4421${dev#tun}
 
-TABLE=4421${CLIENT_IDX}
+# address aliases if needed
+# not used unless ALIAS_IDX is set
+ALIAS_V4=10.44.${ALIAS_IDX}.2
+ALIAS_GW_V4=10.44.${ALIAS_IDX}.1
+ALIAS_V6=fc00:44:${ALIAS_IDX}::2
+ALIAS_GW_V6=fc00:44:${ALIAS_IDX}::1
 
 if    [ "$route_vpn_gateway" != "" ] \
    && [ "$ifconfig_local"    != "" ]; then
@@ -52,44 +56,52 @@ if    [ "$route_vpn_gateway" != "" ] \
 # set up IPv4
 
 echo ===
-echo using $ALIAS_V4 as IPv4 address alias ...
-
-echo ===
-echo adding IPv4 device address ...
-/sbin/ip -4 address add $ALIAS_V4 dev $dev
-/sbin/ip address show dev $dev
-
-echo ===
 echo adding IPV4 rules and routes as table $TABLE ...
 /sbin/ip -4 rule del table $TABLE
+/sbin/ip -4 rule del from $ifconfig_local
 /sbin/ip -4 rule add from $ifconfig_local table $TABLE
-/sbin/ip -4 rule add from $ALIAS_V4 table $TABLE
 /sbin/ip -4 route add default via $route_vpn_gateway dev $dev table $TABLE
 /sbin/ip -4 rule list
 /sbin/ip -4 route list table $TABLE
 
+if [ "$ALIAS_IDX" != "" ]; then
+
+# set up IPv4 address alias
+
+echo ===
+echo using $ALIAS_V4 as IPv4 address alias ...
+echo using $ALIAS_GW_V4 as IPv4 gateway address alias ...
+
+echo ===
+echo adding IPv4 device address for alias ...
+/sbin/ip -4 address add $ALIAS_V4 dev $dev
+/sbin/ip address show dev $dev
+
+echo ===
+echo adding IPV4 route for IPV4 address alias to table $TABLE ...
+/sbin/ip -4 rule del from $ALIAS_V4
+/sbin/ip -4 rule add from $ALIAS_V4 table $TABLE
+/sbin/ip -4 route list table $TABLE
+
 echo ===
 echo setting up SNAT for IPV4 address alias ...
-/sbin/iptables -t nat -D POSTROUTING -j POSTROUTING_${CLIENT_IDX}
-/sbin/iptables -t nat -F POSTROUTING_${CLIENT_IDX}
-/sbin/iptables -t nat -X POSTROUTING_${CLIENT_IDX}
-/sbin/iptables -t nat -N POSTROUTING_${CLIENT_IDX}
-/sbin/iptables -t nat -I POSTROUTING -j POSTROUTING_${CLIENT_IDX}
-/sbin/iptables -t nat -I POSTROUTING_${CLIENT_IDX} -s $ALIAS_V4 -o $dev -j SNAT --to-source $ifconfig_local
+/sbin/iptables -t nat -D POSTROUTING -j POSTROUTING_${ALIAS_IDX}
+/sbin/iptables -t nat -F POSTROUTING_${ALIAS_IDX}
+/sbin/iptables -t nat -X POSTROUTING_${ALIAS_IDX}
+/sbin/iptables -t nat -N POSTROUTING_${ALIAS_IDX}
+/sbin/iptables -t nat -I POSTROUTING -j POSTROUTING_${ALIAS_IDX}
+/sbin/iptables -t nat -I POSTROUTING_${ALIAS_IDX} -s $ALIAS_V4 -o $dev -j SNAT --to-source $ifconfig_local
 /sbin/iptables -t nat -nvL
 
 echo ===
 echo setting up DNAT for IPV4 address alias ...
-/sbin/iptables -t nat -D PREROUTING -j PREROUTING_${CLIENT_IDX}
-/sbin/iptables -t nat -F PREROUTING_${CLIENT_IDX}
-/sbin/iptables -t nat -X PREROUTING_${CLIENT_IDX}
-/sbin/iptables -t nat -N PREROUTING_${CLIENT_IDX}
-/sbin/iptables -t nat -A PREROUTING -j PREROUTING_${CLIENT_IDX}
-/sbin/iptables -t nat -A PREROUTING_${CLIENT_IDX} -i $dev -j DNAT --to-destination $ALIAS_V4
+/sbin/iptables -t nat -D PREROUTING -j PREROUTING_${ALIAS_IDX}
+/sbin/iptables -t nat -F PREROUTING_${ALIAS_IDX}
+/sbin/iptables -t nat -X PREROUTING_${ALIAS_IDX}
+/sbin/iptables -t nat -N PREROUTING_${ALIAS_IDX}
+/sbin/iptables -t nat -A PREROUTING -j PREROUTING_${ALIAS_IDX}
+/sbin/iptables -t nat -A PREROUTING_${ALIAS_IDX} -i $dev -j DNAT --to-destination $ALIAS_V4
 /sbin/iptables -t nat -nvL
-
-echo ===
-echo using $ALIAS_GW_V4 as IPv4 gateway address alias ...
 
 echo ===
 echo adding ip route for IPV4 gateway address alias ...
@@ -99,13 +111,15 @@ echo adding ip route for IPV4 gateway address alias ...
 
 echo ===
 echo setting up DNAT for IPV4 gateway address alias ...
-/sbin/iptables -t nat -D OUTPUT -j OUTPUT_${CLIENT_IDX}
-/sbin/iptables -t nat -F OUTPUT_${CLIENT_IDX}
-/sbin/iptables -t nat -X OUTPUT_${CLIENT_IDX}
-/sbin/iptables -t nat -N OUTPUT_${CLIENT_IDX}
-/sbin/iptables -t nat -A OUTPUT -j OUTPUT_${CLIENT_IDX}
-/sbin/iptables -t nat -A OUTPUT_${CLIENT_IDX} -d $ALIAS_GW_V4 -j DNAT --to-destination $route_vpn_gateway
+/sbin/iptables -t nat -D OUTPUT -j OUTPUT_${ALIAS_IDX}
+/sbin/iptables -t nat -F OUTPUT_${ALIAS_IDX}
+/sbin/iptables -t nat -X OUTPUT_${ALIAS_IDX}
+/sbin/iptables -t nat -N OUTPUT_${ALIAS_IDX}
+/sbin/iptables -t nat -A OUTPUT -j OUTPUT_${ALIAS_IDX}
+/sbin/iptables -t nat -A OUTPUT_${ALIAS_IDX} -d $ALIAS_GW_V4 -j DNAT --to-destination $route_vpn_gateway
 /sbin/iptables -t nat -nvL
+
+fi # IPv4 address alias
 
 fi # IPv4
 
@@ -115,44 +129,52 @@ if    [ "$ifconfig_ipv6_remote" != "" ] \
 # set up IPv6
 
 echo ===
-echo using $ALIAS_V6 as IPv6 address alias ...
-
-echo ===
-echo adding IPv6 device addresses ...
-/sbin/ip -6 address add $ALIAS_V6 dev $dev
-/sbin/ip address show dev $dev
-
-echo ===
 echo adding IPV6 rules and routes as table $TABLE ...
 /sbin/ip -6 rule del table $TABLE
+/sbin/ip -6 rule del from $ifconfig_ipv6_local
 /sbin/ip -6 rule add from $ifconfig_ipv6_local table $TABLE
-/sbin/ip -6 rule add from $ALIAS_V6 table $TABLE
 /sbin/ip -6 route add default via fe80::8 dev $dev table $TABLE
 /sbin/ip -6 rule list
 /sbin/ip -6 route list table $TABLE
 
+if [ "$ALIAS_IDX" != "" ]; then
+
+# set up IPv6 address alias
+
+echo ===
+echo using $ALIAS_V6 as IPv6 address alias ...
+echo using $ALIAS_GW_V6 as IPv6 gateway address alias ...
+
+echo ===
+echo adding IPv6 device address for alias ...
+/sbin/ip -6 address add $ALIAS_V6 dev $dev
+/sbin/ip address show dev $dev
+
+echo ===
+echo adding IPV6 route for address alias to table $TABLE ...
+/sbin/ip -6 rule del from $ALIAS_V6
+/sbin/ip -6 rule add from $ALIAS_V6 table $TABLE
+/sbin/ip -6 route list table $TABLE
+
 echo ===
 echo setting up SNAT for IPV6 address alias ...
-/sbin/ip6tables -t nat -D POSTROUTING -j POSTROUTING_${CLIENT_IDX}
-/sbin/ip6tables -t nat -F POSTROUTING_${CLIENT_IDX}
-/sbin/ip6tables -t nat -X POSTROUTING_${CLIENT_IDX}
-/sbin/ip6tables -t nat -N POSTROUTING_${CLIENT_IDX}
-/sbin/ip6tables -t nat -I POSTROUTING -j POSTROUTING_${CLIENT_IDX}
-/sbin/ip6tables -t nat -I POSTROUTING_${CLIENT_IDX} -s $ALIAS_V6 -o $dev -j SNAT --to-source $ifconfig_ipv6_local
+/sbin/ip6tables -t nat -D POSTROUTING -j POSTROUTING_${ALIAS_IDX}
+/sbin/ip6tables -t nat -F POSTROUTING_${ALIAS_IDX}
+/sbin/ip6tables -t nat -X POSTROUTING_${ALIAS_IDX}
+/sbin/ip6tables -t nat -N POSTROUTING_${ALIAS_IDX}
+/sbin/ip6tables -t nat -I POSTROUTING -j POSTROUTING_${ALIAS_IDX}
+/sbin/ip6tables -t nat -I POSTROUTING_${ALIAS_IDX} -s $ALIAS_V6 -o $dev -j SNAT --to-source $ifconfig_ipv6_local
 /sbin/ip6tables -t nat -nvL
 
 echo ===
 echo setting up DNAT for IPV6 address alias ...
-/sbin/ip6tables -t nat -D PREROUTING -j PREROUTING_${CLIENT_IDX}
-/sbin/ip6tables -t nat -F PREROUTING_${CLIENT_IDX}
-/sbin/ip6tables -t nat -X PREROUTING_${CLIENT_IDX}
-/sbin/ip6tables -t nat -N PREROUTING_${CLIENT_IDX}
-/sbin/ip6tables -t nat -A PREROUTING -j PREROUTING_${CLIENT_IDX}
-/sbin/ip6tables -t nat -A PREROUTING_${CLIENT_IDX} -i $dev -j DNAT --to-destination $ALIAS_V6
+/sbin/ip6tables -t nat -D PREROUTING -j PREROUTING_${ALIAS_IDX}
+/sbin/ip6tables -t nat -F PREROUTING_${ALIAS_IDX}
+/sbin/ip6tables -t nat -X PREROUTING_${ALIAS_IDX}
+/sbin/ip6tables -t nat -N PREROUTING_${ALIAS_IDX}
+/sbin/ip6tables -t nat -A PREROUTING -j PREROUTING_${ALIAS_IDX}
+/sbin/ip6tables -t nat -A PREROUTING_${ALIAS_IDX} -i $dev -j DNAT --to-destination $ALIAS_V6
 /sbin/ip6tables -t nat -nvL
-
-echo ===
-echo using $ALIAS_GW_V6 as IPv6 gateway address alias ...
 
 echo ===
 echo adding ip route for IPV6 gateway address alias ...
@@ -162,13 +184,15 @@ echo adding ip route for IPV6 gateway address alias ...
 
 echo ===
 echo setting up DNAT for IPV6 gateway address alias ...
-/sbin/ip6tables -t nat -D OUTPUT -j OUTPUT_${CLIENT_IDX}
-/sbin/ip6tables -t nat -F OUTPUT_${CLIENT_IDX}
-/sbin/ip6tables -t nat -X OUTPUT_${CLIENT_IDX}
-/sbin/ip6tables -t nat -N OUTPUT_${CLIENT_IDX}
-/sbin/ip6tables -t nat -A OUTPUT -j OUTPUT_${CLIENT_IDX}
-/sbin/ip6tables -t nat -A OUTPUT_${CLIENT_IDX} -d $ALIAS_GW_V6 -j DNAT --to-destination $ifconfig_ipv6_remote
+/sbin/ip6tables -t nat -D OUTPUT -j OUTPUT_${ALIAS_IDX}
+/sbin/ip6tables -t nat -F OUTPUT_${ALIAS_IDX}
+/sbin/ip6tables -t nat -X OUTPUT_${ALIAS_IDX}
+/sbin/ip6tables -t nat -N OUTPUT_${ALIAS_IDX}
+/sbin/ip6tables -t nat -A OUTPUT -j OUTPUT_${ALIAS_IDX}
+/sbin/ip6tables -t nat -A OUTPUT_${ALIAS_IDX} -d $ALIAS_GW_V6 -j DNAT --to-destination $ifconfig_ipv6_remote
 /sbin/ip6tables -t nat -nvL
+
+fi # IPv6 address alias
 
 fi # IPv6
 
@@ -177,6 +201,14 @@ echo ===
 fi # as up script
 
 ```
+The script will allow you to have more than one VPN interface at the same time.
+
+Without the second argument to ``openvpn_run``, no address alias is set up. Use the script without the second argument when you know what the VPN IP interface address will always be.
+
+The second argument to ``openvpn_run`` is an index number, which defaults to ``0``. This argument indicates that an address alias wanted, and the value of this index number should be used as part of the alias address. The IPv4 alias address will be ``10.44.index.2`` and the IPv6 alias address will be ``fc00:44:index::2``. Change the script if you need something else.
+
+You can also add additional arguments to ``openvpn`` by setting the ``OPENVPN_EXE_PARM`` environment variable before calling the script.
+
 To try this, load the script to a folder and make it executable. Put a config file from your VPN provider there too. It should look something like this:
 ```
 :~/tester$ ls -l
@@ -187,7 +219,7 @@ total 20
 Then you can run the VPN like this:
 ```
 pushd ~/tester
-./openvpn_run AirVPN_GB-Manchester_Orbitar_UDP-443.ovpn
+./openvpn_run AirVPN_GB-Manchester_Orbitar_UDP-443.ovpn 0
 
 ```
 While it is running you can use ``curl`` in another SSH session to test this. For example:
@@ -197,10 +229,11 @@ ip -4 rule show
 ip -4 route show
 ip -6 rule show
 ip -6 route show
-curl --interface 10.44.1.2 icanhazip.com
-curl --interface fc00:44:1::2 icanhazip.com
+
+curl -4 --interface 10.44.0.2 icanhazip.com
 curl -4 icanhazip.com
+
+curl -6 --interface fc00:44:0::2 icanhazip.com
 curl -6 icanhazip.com
 
 ```
-The script will allow you to have more than one VPN interface at the same time. The second argument to ``openvpn_run`` is an index number, which defaults to ``1``. You can also add additional arguments to ``openvpn`` by setting the ``OPENVPN_EXE_PARM`` environment variable before calling the script.
