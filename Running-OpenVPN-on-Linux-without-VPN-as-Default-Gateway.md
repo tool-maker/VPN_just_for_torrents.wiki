@@ -201,7 +201,7 @@ echo ===
 fi # as up script
 
 ```
-The script will allow you to have more than one VPN interface at the same time, so long as two interface do not try to use the same IP address alias (see below).
+The script will allow you to have more than one VPN interface at the same time, so long as two interfaces do not try to use the same IP address alias (see below).
 
 Without the second argument to ``openvpn_run``, no address alias is set up. Use the script without the second argument when you know what the VPN IP interface address will always be.
 
