@@ -4,9 +4,23 @@ A nuisance with this is that using a paid VPN service, the IP address of the VPN
 
 For torrenting you will want a VPN provider that forwards incoming ports. Most do not. But there are several that do this very well. Note that some VPN providers assign forwarded ports dynamically. So again you have to change the client program's configuration. You may want to avoid these.
 
-Here is the script:
+Here is a script I have in my  "``~/bin``" folder on my remote servers.
 
+You need to make the file executable:
+
+```
+mkdir -p ~/bin
+touch ~/bin/openvpn_exe
+chmod uog+x ~/bin/openvpn_exe
+ls -l  ~/bin
+
+```
 ===> openvpn_exe:
+
+```
+nano ~/bin/openvpn_exe
+
+```
 
 ```
 #!/bin/bash
@@ -205,21 +219,13 @@ The script will allow you to have more than one VPN interface at the same time, 
 
 Without the second argument to ``openvpn_exe``, no address alias is set up. Use the script without the second argument when you know what the VPN IP interface address will always be.
 
-The second argument to ``openvpn_run`` is an index number. This argument indicates that an address alias is wanted. The value of this index number will be used as part of the alias address. The IPv4 alias address will be ``10.44.index.2`` and the IPv6 alias address will be ``fc00:44:index::2``. Change the script if you need something else.
+The second argument to ``openvpn_exe`` is an index number. This argument indicates that an address alias is wanted. The value of this index number will be used as part of the alias address. The IPv4 alias address will be ``10.44.index.2`` and the IPv6 alias address will be ``fc00:44:index::2``. Change the script if you need something else.
 
 You can also add additional arguments to ``openvpn`` by setting the ``OPENVPN_EXE_PARM`` environment variable before calling the script.
 
-To try this, load the script to a folder and make it executable. Put a config file from your VPN provider there too. It should look something like this:
+To try this, get an OpenVPN configuration file from your VPN provider. Then you can run the VPN like this:
 ```
-:~/tester$ ls -l
-total 20
--rw-r--r-- 1 user user 9170 Nov 19 18:11 AirVPN_GB-Manchester_Orbitar_UDP-443.ovpn
--rwxr-xr-x 1 user user 5218 Dec 25 19:44 openvpn_exe
-```
-Then you can run the VPN like this:
-```
-pushd ~/tester
-./openvpn_run AirVPN_GB-Manchester_Orbitar_UDP-443.ovpn 0
+openvpn_exe some_server.ovpn 0
 
 ```
 While it is running you can use ``curl`` in another SSH session to test this. For example:
