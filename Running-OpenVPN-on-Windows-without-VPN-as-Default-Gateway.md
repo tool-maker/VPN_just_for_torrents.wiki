@@ -38,7 +38,7 @@ Both ``VPN_gateway_hide.bat`` and ``VPN_gateway_show.bat`` **<u>must be run as a
 - right mouse-click the shortcut again
 - select "Copy"
 
-Then on your desktop or some other place convenient for you:
+Then on your desktop:
 - right mouse-click the background
 - select "Paste"
 
