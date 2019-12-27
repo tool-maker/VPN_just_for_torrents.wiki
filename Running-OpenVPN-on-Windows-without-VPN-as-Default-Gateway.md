@@ -12,7 +12,7 @@ Below there is also a script "``VPN_gateway_show.bat``" to remove the routing ta
 
 Microsoft's "[Process Explorer](https://docs.microsoft.com/en-ca/sysinternals/downloads/process-explorer)" utility will be very helpful for checking your setup is working here. It allows you to watch the IP connections being made by a program.
 
-Both ``VPN_gateway_hide.bat`` and ``VPN_gateway_show.bat`` **<u>must be run as administrator</u>**.
+Both ``VPN_gateway_hide.bat`` and ``VPN_gateway_show.bat`` **<u>must be run as administrator</u>**. Create a Windows Explorer Shortcut to each script (right-mouse click menu, "Create shortcut") and then set them to run as administrator (right-mouse click menu, "Properties", "Advanced" button, "Run as administrator" check box).
 
 Here are the scripts:
 
@@ -85,7 +85,7 @@ Here are the scripts:
 @echo routing table after ...
 @route print
 
-@rem pause
+@pause
 
 ```
 
@@ -112,6 +112,6 @@ Here are the scripts:
 
 @route print
 
-@rem pause
+@pause
 
 ```
