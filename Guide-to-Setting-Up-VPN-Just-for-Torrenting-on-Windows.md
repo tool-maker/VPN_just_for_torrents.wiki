@@ -1,3 +1,11 @@
+This guide is a bit dated. But I think it is still useful. Things have not changed all that much. Ignore the stuff about Windows XP.
+
+For a shorter and more concise guide that also deals with IPv6 see this:
+
+[https://github.com/tool-maker/VPN_just_for_torrents/wiki/Running-OpenVPN-on-Windows-without-VPN-as-Default-Gateway](https://github.com/tool-maker/VPN_just_for_torrents/wiki/Running-OpenVPN-on-Windows-without-VPN-as-Default-Gateway)
+
+***
+
 <u>**Table of Contents**</u>
 
 &nbsp;&nbsp;&nbsp;&nbsp;<u>**Guide to Setting Up VPN Just for Torrenting on Windows - Part 1**</u>
