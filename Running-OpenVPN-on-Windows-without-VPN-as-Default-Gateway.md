@@ -12,6 +12,8 @@ Below there is also a script "``VPN_gateway_show.bat``" to remove the routing ta
 
 Microsoft's "[Process Explorer](https://docs.microsoft.com/en-ca/sysinternals/downloads/process-explorer)" utility will be very helpful for checking your setup is working here. It allows you to watch the IP connections being made by a program.
 
+Both ``VPN_gateway_hide.bat`` and ``VPN_gateway_show.bat`` **<u>must be run as administrator</u>**.
+
 Here are the scripts:
 
 ===> ``VPN_gateway_hide.bat``:
