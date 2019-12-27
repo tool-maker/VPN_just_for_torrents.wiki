@@ -14,7 +14,33 @@ Microsoft's "[Process Explorer](https://docs.microsoft.com/en-ca/sysinternals/do
 
 A connection checking web site such as [https://ipleak.net/](https://ipleak.net/) will allow you to check that you are browsing without (or with) the VPN.
 
-Both ``VPN_gateway_hide.bat`` and ``VPN_gateway_show.bat`` **<u>must be run as administrator</u>**. Create a Windows Explorer Shortcut to each script (right-mouse click menu, "Create shortcut") and then set them to run as administrator (right-mouse click menu, "Properties", "Advanced" button, "Run as administrator" check box).
+To create each script you can do:
+- right mouse-click the Windows "Start" button
+- select "Run"
+- enter "notepad"
+- copy the source for the script from this web page and paste it into notepad
+- select "File" then "Save" in notepad
+- change the "Save as type:" dropdown list to "All Files"
+- put the script file name (<u>including the ".bat" suffix!</u>) into "File name:"
+- click the "Save" button
+
+The "Type" of the file you created should now be shown as "Windows Batch File". Otherwise delete it and try again. If you need to correct something you can do right mouse-click the file and select "Edit".
+
+Both ``VPN_gateway_hide.bat`` and ``VPN_gateway_show.bat`` **<u>must be run as administrator</u>**. Create a Windows Explorer Shortcut that will run the script as administrator you can do:
+- right mouse-click the file
+- select "Create shortcut"
+- right mouse-click the shortcut just created
+- select "Properties"
+- click the "Advanced" button
+- set the "Run as administrator" check box
+- right mouse-click the shortcut again
+- select "Rename" and enter a name that will mean something to you
+- right mouse-click the shortcut again
+- select "Copy"
+
+Then on your desktop or some other place convenient for you do:
+- right mouse-click
+- select "Paste"
 
 Here are the scripts:
 
