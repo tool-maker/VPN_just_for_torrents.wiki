@@ -10,7 +10,7 @@ The script works because of <u>the way Windows handles source address routing</u
 
 Below there is also a script "``VPN_gateway_show.bat``" to remove the routing table entries added by ``VPN_gateway_hide.bat``.
 
-Microsoft's "[Process Explorer](https://docs.microsoft.com/en-ca/sysinternals/downloads/process-explorer)" utility will be very helpful for checking your setup is working here, because it allow you to watch the IP connection being made by a program.
+Microsoft's "[Process Explorer](https://docs.microsoft.com/en-ca/sysinternals/downloads/process-explorer)" utility will be very helpful for checking your setup is working here. It allows you to watch the IP connections being made by a program.
 
 Here are the scripts:
 
