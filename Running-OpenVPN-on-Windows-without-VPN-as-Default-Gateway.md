@@ -7,6 +7,7 @@ After you start the VPN, in order to see what the VPN interface IP address and i
 - select "Run"
 - enter "cmd"
 - in the command window enter "ipconfig /all"
+- in the command window enter "route print" if you want to see what the VPN has added to the routing table
 
 For torrenting you will want a VPN provider that forwards incoming ports. Most do not. But there are several that do this very well. Note that some VPN providers assign forwarded ports dynamically. So again you have to change the client program's configuration. You may want to avoid these.
 
