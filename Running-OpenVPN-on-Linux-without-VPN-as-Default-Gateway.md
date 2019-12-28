@@ -1,6 +1,6 @@
 You may not want to have a VPN as the default gateway. You may wish to use only certain programs over the VPN. In order to do this you need to suppress the VPN from becoming the default gateway and set up routing to allow "**source address routing**". Then **the client programs meant to use the VPN must be bound to the VPN interface IP address**. The client program has to provide this capabilty. Torrent clients like transmission, rtorrent and deluge provide this.
 
-A nuisance with this is that using a paid VPN service, the IP address of the VPN interface will change when you change servers. Or may even be randomly assigned each time you connect. So you have to change the client's configuration for each connection. The script below uses IPTABLES to create the illusion of a fixed IP address for the VPN interface so that you can do the client program's configuration once.
+A nuisance with this is that the IP address of the VPN interface will change when you change servers. Or may even be randomly assigned each time you connect. So you have to change the client's configuration for each connection. The script below uses IPTABLES to create the illusion of a fixed IP address for the VPN interface so that you can do the client program's configuration once.
 
 For torrenting you will want a VPN provider that forwards incoming ports. Most do not. But there are several that do this very well. Note that some VPN providers assign forwarded ports dynamically. So again you have to change the client program's configuration. You may want to avoid these.
 
