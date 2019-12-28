@@ -7,13 +7,18 @@ After you start the VPN, in order to see what the VPN interface IP address and i
 - select "Run"
 - enter "cmd"
 - in the command window enter "ipconfig /all"
-- in the command window enter "route print" if you want to see what the VPN has added to the routing table
 
 For torrenting you will want a VPN provider that forwards incoming ports. Most do not. But there are several that do this very well. Note that some VPN providers assign forwarded ports dynamically. So again you have to change the client program's configuration. You may want to avoid these.
 
 Below is the script I use to suppress the VPN from becoming the default gateway, while allowing for source address routing. I normally run "``VPN_gateway_hide.bat``" **before** starting the VPN.
 
 The script works because of <u>the way Windows handles source address routing</u>. If the program is bound to a source IP address, that IP address is used as the source IP address for connections sourced from that socket and the adapter associated with that source IP is used as the source interface. <u>The route table is searched but **only for routes that can be reached from that source interface**</u>. When OpenVPN starts, it will attempt to override the default gateway by adding routing table entries that will mask the original default gateway. ``VPN_gateway_hide.bat`` adds routing table entries that mask the entries added by OpenVPN. So the default gateway remains in effect. <u>When a program is bound to the VPN IP address, the routing table entries added by ``VPN_gateway_hide.bat`` will be ignored, and the VPN will be used</u>. The routing table entries added by ``VPN_gateway_hide.bat`` are temporary, and will be gone after a Windows restart.
+
+If you want to see what the VPN or the script below add to the routing table you can:
+- right mouse-click the Windows "Start" button
+- select "Run"
+- enter "cmd"
+- in the command window enter "route print"
 
 Below there is also a script "``VPN_gateway_show.bat``" to remove the routing table entries added by ``VPN_gateway_hide.bat``.
 
