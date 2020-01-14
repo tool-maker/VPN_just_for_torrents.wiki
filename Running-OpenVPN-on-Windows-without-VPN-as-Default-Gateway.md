@@ -1,4 +1,4 @@
-There is a much more explanatory (but dated) guide about this here:
+There is a more explanatory (but dated) guide about this here:
 
 https://github.com/tool-maker/VPN_just_for_torrents/wiki/Guide-to-Setting-Up-VPN-Just-for-Torrenting-on-Windows
 
