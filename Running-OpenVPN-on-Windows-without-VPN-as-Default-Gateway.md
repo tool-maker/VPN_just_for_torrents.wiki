@@ -4,7 +4,9 @@ https://github.com/tool-maker/VPN_just_for_torrents/wiki/Guide-to-Setting-Up-VPN
 
 ***
 
-You may not want to have a VPN as the default gateway. You may wish to use only certain programs over the VPN. In order to do this you need to suppress the VPN from becoming the default gateway and set up routing to allow "**source address routing**". Then **<u>the client programs meant to use the VPN must be bound to the VPN interface IP address</u>**. The client program has to provide this capabilty. Torrent clients like uTorrent, qBittorrent, transmission, deluge and Vuze provide this. If you are using uTorrent, uTorrent (older releases at least) will ignore your instruction to bind the VPN and use the default gateway if the address you specify does no﻿t exist. It is possible to firewall uTorrent from using the real gateway.
+You may not want to have a VPN as the default gateway. You may wish to use only certain programs over the VPN. In order to do this you need to suppress the VPN from becoming the default gateway and set up routing to allow "**source address routing**". Then **<u>the client programs meant to use the VPN must be bound to the VPN interface IP address</u>**. The client program has to provide this capabilty. Torrent clients like uTorrent, qBittorrent, transmission, deluge and Vuze provide this.
+
+If you are using uTorrent, uTorrent (older releases at least) will ignore your instruction to bind the VPN and use the default gateway if the address you specify does no﻿t exist. It is possible to firewall uTorrent from using the real gateway. See the longer guide linked to above.
 
 A nuisance with this is that the IP address of the VPN interface will change when you change servers. Hopefully it will not change when you reconnect to the same server. When it changes you have to change the client's configuration. <u>Unless the client allows you to specify the VPN interface name</u> rather than the VPN IP address. The name of the VPN interface will not change. qBittorrent does allow you to use the VPN interface name rather than the VPN IP address.
 
