@@ -126,7 +126,7 @@ Here are the scripts:
 @for /f "usebackq tokens=1,4" %%a in (`type "%temp_file_route%"`) do @call :GATEWAY6_SET %%a %%b
 @rem pause
 @erase "%temp_file_route%"
-@if %FOUND_V6%==0 then @call :GATEWAY6_SET 1 ::
+@if %FOUND_V6%==0 @call :GATEWAY6_SET 1 ::
 @rem pause
 @rem exit /b
 
