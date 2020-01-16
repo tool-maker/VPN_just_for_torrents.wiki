@@ -8,7 +8,7 @@ You may not want to have a VPN as the default gateway. You may wish to use only 
 
 If you are using uTorrent, uTorrent (older releases at least) will ignore your instruction to bind the VPN and use the default gateway if the address you specify does no﻿t exist. It is possible to firewall uTorrent from using the real gateway. See the longer guide linked to above.
 
-A nuisance with this is that the IP address of the VPN interface will change when you change servers. Hopefully it will not change when you reconnect to the same server. When it changes you have to change the client's configuration. <u>Unless the client allows you to specify the VPN interface name</u> rather than the VPN IP address. The name of the VPN interface will not change. qBittorrent does allow you to use the VPN interface name rather than the VPN IP address.
+A nuisance with this is that the IP address of the VPN interface will change when you change servers. Hopefully it will not change when you reconnect to the same server. When it changes you have to change the client's configuration. <u>Unless the client allows you to specify the VPN interface name</u> rather than the VPN IP address. The name of the VPN interface will not change. <u>qBittorrent does allow you to use the VPN interface name</u> rather than the VPN IP address. Some folks find the "[ForceBindIP](https://r1ch.net/projects/forcebindip)" program helpful for dealing with clients that do not accept the VPN interface name instead of the address.
 
 After you start the VPN, in order to see what the VPN interface IP address and interface name are you can:
 - right mouse-click the Windows "Start" button
