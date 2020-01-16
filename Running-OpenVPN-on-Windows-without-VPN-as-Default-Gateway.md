@@ -46,7 +46,7 @@ To create each script you can:
 
 The "Type" of the file you created should now be shown as "Windows Batch File". Otherwise delete it and try again. If you need to correct something you can right mouse-click the file and select "Edit".
 
-Both ``VPN_gateway_hide.bat`` and ``VPN_gateway_show.bat`` **<u>must be run as administrator</u>**. Create a Windows Explorer Shortcut that will run the script as administrator you can:
+Both ``VPN_gateway_hide.bat`` and ``VPN_gateway_show.bat`` **<u>must be run as administrator</u>**. To create a Windows Explorer Shortcut that will run the script as administrator you can:
 - right mouse-click the file
 - select "Create shortcut"
 - right mouse-click the shortcut just created
