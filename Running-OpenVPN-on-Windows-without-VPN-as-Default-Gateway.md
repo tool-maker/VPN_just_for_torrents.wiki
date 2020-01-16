@@ -10,13 +10,19 @@ If you are using uTorrent, uTorrent (older releases at least) will ignore your i
 
 A nuisance with this is that the IP address of the VPN interface will change when you change servers. Hopefully it will not change when you reconnect to the same server. When it changes you have to change the client's configuration. <u>Unless the client allows you to specify the VPN interface name</u> rather than the VPN IP address. The name of the VPN interface will not change. <u>qBittorrent does allow you to use the VPN interface name</u> rather than the VPN IP address.
 
-Some folks find the "[ForceBindIP](https://r1ch.net/projects/forcebindip)" program helpful for dealing with clients that do not accept the VPN interface name instead of the address. ForceBindIP identifies an IP interface by its "GUID". And the page in the previous link says to look in the registry to determine this. An alternative way is to use the command ``netsh lan show interfaces`` after starting the "Wired AutoConfig" service. You can start that service using the ``services.msc`` GUI or with the command ``sc start dot3svc`` run as administrator.
-
 After you start the VPN, in order to see what the VPN interface IP address and interface name are you can:
 - right mouse-click the Windows "Start" button
 - select "Run"
 - enter "cmd"
 - in the command window enter "ipconfig /all"
+
+Some folks find the "[ForceBindIP](https://r1ch.net/projects/forcebindip)" program helpful for dealing with clients that do not accept the VPN interface name instead of the address. ForceBindIP identifies an IP interface by its "GUID". And the page in the previous link says to look in the registry to determine this. As an alternative way you can:
+- right mouse-click the Windows "Start" button
+- select "Run"
+- enter "cmd"
+- in the command window enter "services.msc" to start the "Services" GUI (the command window will remain open)
+- with the Services GUI start the "Wired AutoConfig" service if it is not running
+- in the command window enter "netsh lan show interfaces"
 
 For torrenting you will want a VPN provider that forwards incoming ports. Most do not. But there are several that do this very well. Note that some VPN providers assign forwarded ports dynamically. So again you have to change the client program's configuration. You may want to avoid these.
 
