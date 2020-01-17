@@ -40,7 +40,7 @@ If you want to see what the VPN or the script below add to the routing table you
 
 Below there is also a script "``VPN_gateway_show.bat``" to remove the routing table entries added by ``VPN_gateway_hide.bat``.
 
-Microsoft's "[Process Explorer](https://docs.microsoft.com/en-ca/sysinternals/downloads/process-explorer)" utility will be very helpful for checking your setup is working here. It allows you to watch the IP connections being made by a program. So you can ensure that your torrent client is using the VPN.
+Microsoft's "[Process Explorer](https://docs.microsoft.com/en-ca/sysinternals/downloads/process-explorer)" utility will be very helpful for checking your setup is working here. It allows you to watch the IP connections being made by a program. So you can ensure that your torrent client is using the VPN. You may want to test using an [Ubuntu Linux torrent](https://ubuntu.com/download/alternative-downloads).
 
 A connection checking web site such as [https://ipleak.net/](https://ipleak.net/) will allow you to check that you are browsing without (or with) the VPN.
 
