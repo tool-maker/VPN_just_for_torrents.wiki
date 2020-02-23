@@ -153,9 +153,6 @@ Here are the scripts:
 ===> ``VPN_gateway_show.bat``:
 
 ```
-@rem echo %~d0%~p0NET_gateway_set.bat
-@rem call %~d0%~p0NET_gateway_set.bat
-
 @echo removing entries to show VPN ...
 
 @route delete 0.0.0.0 mask 192.0.0.0
