@@ -243,3 +243,21 @@ curl -6 --interface fc00:44:0::2 icanhazip.com
 curl -6 icanhazip.com
 
 ```
+So that you don't have to keep an SSH session open for it, you cold run "``openvpn_exe``" in "``screen``". For example:
+
+```
+screen -fa -dmS openvpn_client some_server.ovpn 0
+
+```
+To disconnect in screen is "ctrl-a" followed by "d". To resume a session is:
+```
+screen -r openvpn_client
+
+```
+To list sessions is
+```
+screen -ls
+
+```
+See "``man screen``".
+
