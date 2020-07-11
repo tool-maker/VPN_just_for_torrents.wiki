@@ -246,7 +246,7 @@ curl -6 icanhazip.com
 So that you don't have to keep an SSH session open for it, you could run "``openvpn_exe``" in "``screen``". See "``man screen``". For example:
 
 ```
-screen -fa -dmS openvpn_client some_server.ovpn 0
+screen -fa -dmS openvpn_client openvpn_exe some_server.ovpn 0
 
 ```
 To disconnect in screen is "ctrl-a" followed by "d". To resume a session is:
