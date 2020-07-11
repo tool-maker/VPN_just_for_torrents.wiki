@@ -254,6 +254,8 @@ To disconnect in screen is "ctrl-a" followed by "d". To resume a session is:
 screen -r openvpn_client
 
 ```
+To stop OpenVPN, resume its screen session and use "ctrl-c" to send the signal to stop.
+
 To list sessions is
 ```
 screen -ls
