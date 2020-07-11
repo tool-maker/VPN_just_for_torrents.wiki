@@ -243,7 +243,7 @@ curl -6 --interface fc00:44:0::2 icanhazip.com
 curl -6 icanhazip.com
 
 ```
-So that you don't have to keep an SSH session open for it, you cold run "``openvpn_exe``" in "``screen``". For example:
+So that you don't have to keep an SSH session open for it, you could run "``openvpn_exe``" in "``screen``". See "``man screen``". For example:
 
 ```
 screen -fa -dmS openvpn_client some_server.ovpn 0
@@ -259,5 +259,35 @@ To list sessions is
 screen -ls
 
 ```
-See "``man screen``".
 
+To start this when Linux boots, you could use "``crontab``". See "``man crontab``" and "``man 5 crontab``". You could create "``"~/bin/openvpn_client"``:
+```
+touch ~/bin/openvpn_client
+chmod uog+x ~/bin/openvpn_client
+ls -l  ~/bin
+
+```
+```
+nano ~/bin/openvpn_client
+
+```
+
+```
+#!/bin/bash
+
+screen -fa -dmS openvpn_client some_server.ovpn 0
+
+```
+Then run
+```
+crontab -e
+
+```
+Add an entry like
+```
+@reboot /bin/bash -l $HOME/bin/openvpn_client
+
+```
+"``crontab -e``" will ask what editor to use. I suggest "nano".  See the bottom line in nano for how to save and exit (ctrl-o and ctrl-x).
+
+When you want to change the VPN configuration file being used you would edit "``~/bin/openvpn_client``" to change the argument passed to "``openvpn_exe``".
