@@ -277,7 +277,7 @@ nano ~/bin/openvpn_client
 ```
 #!/bin/bash
 
-screen -fa -dmS openvpn_client some_server.ovpn 0
+screen -fa -L -Logfile /tmp/openvpn_client_log.txt -dmS openvpn_client openvpn_exe some_server.ovpn 0
 
 ```
 Then run
@@ -293,3 +293,9 @@ Add an entry like
 "``crontab -e``" will ask what editor to use. I suggest "nano".  See the bottom line in nano for how to save and exit (ctrl-o and ctrl-x).
 
 When you want to change the VPN configuration file being used you would edit "``~/bin/openvpn_client``" to change the argument passed to "``openvpn_exe``".
+
+The additional arguments "``-L -Logfile /tmp/openvpn_client_log.txt``" above will cause a log of the OpenVPN session to be written. You will be able to see that log using:
+```
+cat /tmp/openvpn_client_log.txt
+
+```
