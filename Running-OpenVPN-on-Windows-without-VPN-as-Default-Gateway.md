@@ -82,28 +82,29 @@ Here are the scripts:
 ===> ``VPN_gateway_hide.bat``:
 
 ```
+
 @echo adding route entries to hide VPN ...
 
+@echo routing table before ...
+route print
+
+@rem name of temporary file to use when scanning routing table contents
 @rem echo %~n0%~x0
 @set temp_file_route=%TEMP%\%~n0%~X0.temp.txt
 @rem echo %temp_file_route%
 @rem pause
 
-@echo routing table before ...
-@route print
-
+@rem subroutine to add IPv4 routing table entries
 @goto GATEWAY4_SET_END
 :GATEWAY4_SET
-@echo route add   0.0.0.0 mask 192.0.0.0 %1
-@echo route add  64.0.0.0 mask 192.0.0.0 %1
-@echo route add 128.0.0.0 mask 192.0.0.0 %1
-@echo route add 192.0.0.0 mask 192.0.0.0 %1
-@route add   0.0.0.0 mask 192.0.0.0 %1
-@route add  64.0.0.0 mask 192.0.0.0 %1
-@route add 128.0.0.0 mask 192.0.0.0 %1
-@route add 192.0.0.0 mask 192.0.0.0 %1
+route add   0.0.0.0 mask 192.0.0.0 %1
+route add  64.0.0.0 mask 192.0.0.0 %1
+route add 128.0.0.0 mask 192.0.0.0 %1
+route add 192.0.0.0 mask 192.0.0.0 %1
 @goto :EOF
 :GATEWAY4_SET_END
+
+@rem scan routing table to determine original IPv4 default gateway, and call subroutine above
 @route print | findstr /r /c:" 0\.0\.0\.0 *0\.0\.0\.0 " | findstr /v /l /c:" On-link " > "%temp_file_route%"
 @rem type "%temp_file_route%"
 @rem pause
@@ -113,41 +114,47 @@ Here are the scripts:
 @rem pause
 @rem exit /b
 
-@set FOUND_V6=0
+@rem subroutine to add IPv6 routing table entries
 @goto GATEWAY6_SET_END
 :GATEWAY6_SET
 @set FOUND_V6=1
-@echo route -6 add     ::/4 %2 if %1
-@echo route -6 add 1000::/4 %2 if %1
-@echo route -6 add 2000::/5 %2 if %1
-@echo route -6 add 2800::/5 %2 if %1
-@echo route -6 add 3000::/5 %2 if %1
-@echo route -6 add 3800::/5 %2 if %1
-@echo route -6 add fc00::/8 %2 if %1
-@echo route -6 add fd00::/8 %2 if %1
-@route -6 add     ::/4 %2 if %1
-@route -6 add 1000::/4 %2 if %1
-@route -6 add 2000::/5 %2 if %1
-@route -6 add 2800::/5 %2 if %1
-@route -6 add 3000::/5 %2 if %1
-@route -6 add 3800::/5 %2 if %1
-@route -6 add fc00::/8 %2 if %1
-@route -6 add fd00::/8 %2 if %1
+@rem to override standard Wireguard gateway entries
+route -6 add     ::/2 %2 if %1
+route -6 add 4000::/2 %2 if %1
+route -6 add 8000::/2 %2 if %1
+route -6 add c000::/2 %2 if %1
+@rem to override standard OpenVPN gateway entries
+route -6 add     ::/4 %2 if %1
+route -6 add 1000::/4 %2 if %1
+route -6 add 2000::/5 %2 if %1
+route -6 add 2800::/5 %2 if %1
+route -6 add 3000::/5 %2 if %1
+route -6 add 3800::/5 %2 if %1
+route -6 add fc00::/8 %2 if %1
+route -6 add fd00::/8 %2 if %1
 @goto :EOF
 :GATEWAY6_SET_END
+
+@rem scan routing table to determine original IPv6 default gateway, and call subroutine above
+@set FOUND_V6=0
 @route print | findstr /r /c:" ::/0 " | findstr /v /l /c:" On-link " > "%temp_file_route%"
 @rem type "%temp_file_route%"
 @rem pause
 @for /f "usebackq tokens=1,4" %%a in (`type "%temp_file_route%"`) do @call :GATEWAY6_SET %%a %%b
 @rem pause
 @erase "%temp_file_route%"
-@if %FOUND_V6%==0 @call :GATEWAY6_SET 1 ::
+@rem pause
+@rem exit /b
+
+@rem if no original IPv6 default gateway was found, make loopback the IPv6 default gateway
+@if %FOUND_V6%==0 then @call :GATEWAY6_SET 1 ::
 @rem pause
 @rem exit /b
 
 @echo routing table after ...
-@route print
+route print
 
+@if not "%VPN_gateway_hide_NO_PAUSE%" == "" @exit /b
 @pause
 
 ```
@@ -155,23 +162,29 @@ Here are the scripts:
 ===> ``VPN_gateway_show.bat``:
 
 ```
+
 @echo removing entries to show VPN ...
 
-@route delete 0.0.0.0 mask 192.0.0.0
-@route delete 64.0.0.0 mask 192.0.0.0
-@route delete 128.0.0.0 mask 192.0.0.0
-@route delete 192.0.0.0 mask 192.0.0.0
-@route -6 delete ::/4 
-@route -6 delete 1000::/4
-@route -6 delete 2000::/5
-@route -6 delete 2800::/5
-@route -6 delete 3000::/5
-@route -6 delete 3800::/5
-@route -6 delete fc00::/8
-@route -6 delete fd00::/8
+route delete 0.0.0.0 mask 192.0.0.0
+route delete 64.0.0.0 mask 192.0.0.0
+route delete 128.0.0.0 mask 192.0.0.0
+route delete 192.0.0.0 mask 192.0.0.0
+route -6 delete ::/2
+route -6 delete 4000::/2
+route -6 delete 8000::/2
+route -6 delete c000::/2
+route -6 delete ::/4 
+route -6 delete 1000::/4
+route -6 delete 2000::/5
+route -6 delete 2800::/5
+route -6 delete 3000::/5
+route -6 delete 3800::/5
+route -6 delete fc00::/8
+route -6 delete fd00::/8
 
-@route print
+route print
 
+@if not "%VPN_gateway_show_NO_PAUSE%" == "" @exit /b
 @pause
 
 ```
