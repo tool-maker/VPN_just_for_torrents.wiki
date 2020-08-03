@@ -8,6 +8,8 @@ You may not want to have a VPN as the default gateway. You may wish to use only 
 
 Then **<u>the client programs meant to use the VPN must be bound to the VPN interface IP address</u>**. The client program has to provide this capabilty. Torrent clients like uTorrent, qBittorrent, transmission, deluge and Vuze provide this.
 
+<u>For torrenting you will want a VPN provider that forwards incoming ports</u>. Most do not. But there are several that do this very well. Note that some VPN providers assign forwarded ports dynamically. So you have to change the client program's configuration repeatedly. You may want to avoid these.
+
 The script works because of <u>the way Windows handles source address routing</u>. If the program is bound to a source IP address, that IP address is used as the source IP address for connections sourced from that socket and the adapter associated with that source IP is used as the source interface. <u>The route table is searched but **only for routes that can be reached from that source interface**</u>. When OpenVPN starts, it will attempt to override the default gateway by adding routing table entries that will mask the original default gateway. ``VPN_gateway_hide.bat`` adds routing table entries that mask the entries added by OpenVPN. So the default gateway remains in effect. <u>When a program is bound to the VPN IP address, the routing table entries added by ``VPN_gateway_hide.bat`` will be ignored, and the VPN will be used</u>. The routing table entries added by ``VPN_gateway_hide.bat`` are temporary, and will be gone after a Windows restart.
 
 If you are using uTorrent, uTorrent (older releases at least) will ignore your instruction to bind the VPN and use the default gateway if the address you specify does no﻿t exist. It is possible to block uTorrent from using the real gateway with Windows Firewall. See the longer guide linked to above. To start Windows Firewall:
@@ -30,8 +32,6 @@ Some folks find the "[ForceBindIP](https://r1ch.net/projects/forcebindip)" progr
 - in the command window enter "services.msc" to start the "Services" GUI (the command window will remain open)
 - with the Services GUI start the "Wired AutoConfig" service if it is not running
 - in the command window enter "netsh lan show interfaces"
-
-<u>For torrenting you will want a VPN provider that forwards incoming ports</u>. Most do not. But there are several that do this very well. Note that some VPN providers assign forwarded ports dynamically. So again you have to change the client program's configuration. You may want to avoid these.
 
 Below is the script I use to suppress the VPN from becoming the default gateway, while allowing for source address routing. I normally run "``VPN_gateway_hide.bat``" **before** starting the VPN.
 
