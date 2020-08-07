@@ -8,14 +8,17 @@ You may not want to have a VPN as the default gateway. You may wish to use only 
 
 Then **<u>the client programs meant to use the VPN must be bound to the VPN interface IP address</u>**. The client program has to provide this capabilty. Torrent clients like uTorrent, qBittorrent, transmission, deluge and Vuze provide this.
 
-<u>For torrenting you will want a VPN provider that forwards incoming ports</u>. Most do not. But there are several that do this very well. Note that some VPN providers assign forwarded ports dynamically. So you have to change the client program's configuration repeatedly. You may want to avoid these.
-
 The script works because of <u>the way Windows handles source address routing</u>. If the program is bound to a source IP address, that IP address is used as the source IP address for connections sourced from that socket and the adapter associated with that source IP is used as the source interface. <u>The route table is searched but **only for routes that can be reached from that source interface**</u>. When OpenVPN starts, it will attempt to override the default gateway by adding routing table entries that will mask the original default gateway. ``VPN_gateway_hide.bat`` adds routing table entries that mask the entries added by OpenVPN. So the default gateway remains in effect. <u>When a program is bound to the VPN IP address, the routing table entries added by ``VPN_gateway_hide.bat`` will be ignored, and the VPN will be used</u>. The routing table entries added by ``VPN_gateway_hide.bat`` are temporary, and will be gone after a Windows restart.
 
-If you are using uTorrent, uTorrent (older releases at least) will ignore your instruction to bind the VPN and use the default gateway if the address you specify does no﻿t exist. It is possible to block uTorrent from using the real gateway with Windows Firewall. See the longer guide linked to above. To start Windows Firewall:
+<u>For torrenting you will want a VPN provider that forwards incoming ports</u>. Most do not. But there are several that do this very well. Note that some VPN providers assign forwarded ports dynamically. So you have to change the client program's configuration repeatedly. You may want to avoid these.
+
+Windows will consider the OpenVPN network interface to be a "public" network. So for port forwarding to work, your torrent client needs Windows Firewall permission to receive connections on a "public" network. A simple way to do this is to remove the existing firewall entries for the program. Then when the program is restarted 
+you will be prompted again asking whether to allow connections from "private" and "public" networks. To start Windows Firewall:
 - right mouse-click the Windows "Start" button
 - select "Run"
 - enter "WF.msc"
+
+If you are using uTorrent, uTorrent (older releases at least) will ignore your instruction to bind the VPN and use the default gateway if the address you specify does no﻿t exist. It is possible to block uTorrent from using the real gateway with Windows Firewall. See the longer guide linked to above.
 
 A nuisance with this is that <u>the IP address of the VPN interface will change when you change OpenVPN servers</u>. Hopefully it will not change when you reconnect to the same server. When it changes you have to change the client's configuration. <u>Unless the client allows you to specify the VPN interface name</u> rather than the VPN IP address. The name of the VPN interface will not change. <u>qBittorrent does allow you to use the VPN interface name</u> rather than the VPN IP address.
 
