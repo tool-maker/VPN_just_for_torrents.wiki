@@ -42,28 +42,41 @@ echo IF=$IF
 
 echo ====== setting up IPv4 for interface $IF ...
 
-sudo iptables -t mangle -D PREROUTING -i $IF -m conntrack --ctstate NEW -j CONNMARK --set-mark 1234
-# set "connection" mark of connection from eth0 when first packet of connection arrives
-sudo iptables -t mangle -A PREROUTING -i $IF -m conntrack --ctstate NEW -j CONNMARK --set-mark 1234
+echo ====== adding nft table ...
+sudo nft add table ip native_if_return
+sudo nft flush table ip native_if_return
 
-sudo iptables -t mangle -D OUTPUT -m connmark --mark 1234 -j MARK --set-mark 4321
+# set "connection" mark of connection from default interface when first packet of connection arrives
+echo ====== adding nft rule to set connection mark ...
+sudo nft create chain ip native_if_return filter_prerouting { type filter hook prerouting priority 0 \; }
+sudo nft insert rule ip native_if_return filter_prerouting iifname $IF ct state new ct mark set 1234
+
 # set "firewall" mark for response packets in connection with our connection mark
-sudo iptables -t mangle -A OUTPUT -m connmark --mark 1234 -j MARK --set-mark 4321
+echo ====== adding nft rule to set firewall mark ...
+sudo nft create chain ip native_if_return route_output { type route hook output priority 0 \; }
+sudo nft insert rule ip native_if_return route_output ct mark 1234 meta mark set 4321
 
-sudo ip route del all table 3412
+#sudo ip route del all table 3412
 # our routing table with real interface as gateway interface
+echo ====== adding routing table ...
 sudo ip route add default via $GW dev $IF table 3412
 #sudo ip route add $ROUTE table 3412
 
-sudo ip rule del fwmark 4321
+#sudo ip rule del fwmark 4321
 # route packets with our firewall mark using our routing table
+echo ====== adding routing rule ...
 sudo ip rule add fwmark 4321 table 3412
 
 echo ====== listing IPv4 ...
 
-sudo iptables -t mangle -L -v
-ip rule show
-ip route list table 3412
+echo ====== showing nft table ...
+sudo nft -a list table ip native_if_return
+
+echo ====== showing routing rule ...
+ip rule show | grep 3412
+
+echo ====== showing routing table ...
+ip route list table all | grep 3412
 
 fi # IPv4
 
@@ -83,28 +96,41 @@ echo IF=$IF
 
 echo ====== setting up IPv6 for interface $IF ...
 
-sudo ip6tables -t mangle -D PREROUTING -i $IF -m conntrack --ctstate NEW -j CONNMARK --set-mark 1234
-# set "connection" mark of connection from eth0 when first packet of connection arrives
-sudo ip6tables -t mangle -A PREROUTING -i $IF -m conntrack --ctstate NEW -j CONNMARK --set-mark 1234
+echo ====== adding nft table ...
+sudo nft add table ip6 native_if_return
+sudo nft flush table ip6 native_if_return
 
-sudo ip6tables -t mangle -D OUTPUT -m connmark --mark 1234 -j MARK --set-mark 4321
+# set "connection" mark of connection from default interface when first packet of connection arrives
+echo ====== adding nft rule to set connection mark ...
+sudo nft create chain ip6 native_if_return filter_prerouting { type filter hook prerouting priority 0 \; }
+sudo nft insert rule ip6 native_if_return filter_prerouting iifname $IF ct state new ct mark set 1234
+
 # set "firewall" mark for response packets in connection with our connection mark
-sudo ip6tables -t mangle -A OUTPUT -m connmark --mark 1234 -j MARK --set-mark 4321
+echo ====== adding nft rule to set firewall mark ...
+sudo nft create chain ip6 native_if_return route_output { type route hook output priority 0 \; }
+sudo nft insert rule ip6 native_if_return route_output ct mark 1234 meta mark set 4321
 
-sudo ip -6 route del all table 3412
+#sudo ip -6 route del all table 3412
 # our routing table with real interface as gateway interface
+echo ====== adding routing table ...
 sudo ip -6 route add default via $GW dev $IF table 3412
 #sudo ip -6 route add $ROUTE table 3412
 
-sudo ip -6 rule del fwmark 4321
+#sudo ip -6 rule del fwmark 4321
 # route packets with our firewall mark using our routing table
+echo ====== adding routing rule ...
 sudo ip -6 rule add fwmark 4321 table 3412
 
 echo ====== listing IPv6 ...
 
-sudo ip6tables -t mangle -L -v
-ip -6 rule show
-ip -6 route list table 3412
+echo ====== showing nft table ...
+sudo nft -a list table ip6 native_if_return
+
+echo ====== showing routing rule ...
+ip -6 rule show | grep 3412
+
+echo ====== showing routing table ...
+ip -6 route list table all | grep 3412
 
 fi # IPv6
 
@@ -127,25 +153,16 @@ echo ROUTE=$ROUTE
 
 if [ "$ROUTE" != "" ]; then
 
-TOK=($ROUTE)
-IF=${TOK[4]}
-echo IF=$IF
+echo ====== deleting IPv4 ...
 
-echo ====== deleting IPv4 for interface $IF ...
+echo ====== deleting nft table ...
+sudo nft delete table ip native_if_return
 
-sudo iptables -t mangle -D PREROUTING -i $IF -m conntrack --ctstate NEW -j CONNMARK --set-mark 1234
-
-sudo iptables -t mangle -D OUTPUT -m connmark --mark 1234 -j MARK --set-mark 4321
-
+echo ====== deleting routing table ...
 sudo ip route del all table 3412
 
+echo ====== deleting routing rule ...
 sudo ip rule del fwmark 4321
-
-echo ====== listing IPv4 ...
-
-sudo iptables -t mangle -L -v
-ip rule show
-ip route list table 3412
 
 fi # IPv4
 
@@ -157,25 +174,16 @@ echo ROUTE=$ROUTE
 
 if [ "$ROUTE" != "" ]; then
 
-TOK=($ROUTE)
-IF=${TOK[4]}
-echo IF=$IF
+echo ====== deleting IPv6 ...
 
-echo ====== deleting IPv6 for interface $IF ...
+echo ====== deleting nft table ...
+sudo nft delete table ip6 native_if_return
 
-sudo ip6tables -t mangle -D PREROUTING -i $IF -m conntrack --ctstate NEW -j CONNMARK --set-mark 1234
-
-sudo ip6tables -t mangle -D OUTPUT -m connmark --mark 1234 -j MARK --set-mark 4321
-
+echo ====== deleting routing table ...
 sudo ip -6 route del all  table 3412
 
+echo ====== deleting routing rule ...
 sudo ip -6 rule del fwmark 4321
-
-echo ====== listing IPv6 ...
-
-sudo ip6tables -t mangle -L -v
-ip -6 rule show
-ip -6 route list table 3412
 
 fi # IPv6
 
