@@ -25,9 +25,11 @@ nano ~/bin/openvpn_exe
 ```
 #!/bin/bash
 
-if [ "$script_type" != up ] || [ "$dev" == "" ]; then
+####################################################
 
-# not called as openvpn "up" script
+if [ "$script_type" == "" ] || [ "$dev" == "" ]; then
+
+# not called as openvpn "up" or "down" script
 
 ALIAS_IDX=$2
 #if [ "$ALIAS_IDX" == "" ]; then ALIAS_IDX=0; fi
@@ -40,22 +42,25 @@ sudo openvpn \
   --route-noexec \
   --script-security 2 \
   --up $0 \
+  --down $0 \
   $ALIAS_IDX_SET \
   $OPENVPN_EXE_PARM
 
-else
+####################################################
 
-# being called as openvpn "up" script
+elif [ "$script_type" == up ]; then
 
-echo ===
-echo entered $0
-echo arguments: $*
-echo working directory: `pwd`
-echo ============= environment ...
-env
-echo .. environment =============
+echo === being called as openvpn "up" script
+#echo === entered $0
+#echo === arguments: $*
+#echo === working directory: `pwd`
+#echo === environment ...
+#env
+#echo === ... environment
 
-TABLE=4421${dev#tun}
+PATH=/usr/sbin:/sbin:$PATH
+
+IP_TABLE=4421${dev#tun}
 
 # address aliases if needed
 # not used unless ALIAS_IDX is set
@@ -64,76 +69,82 @@ ALIAS_GW_V4=10.44.${ALIAS_IDX}.1
 ALIAS_V6=fc00:44:${ALIAS_IDX}::2
 ALIAS_GW_V6=fc00:44:${ALIAS_IDX}::1
 
+NFT_TABLE=openvpn_exe_${ALIAS_IDX}
+
 if    [ "$route_vpn_gateway" != "" ] \
    && [ "$ifconfig_local"    != "" ]; then
 
 # set up IPv4
 
-echo ===
-echo adding IPV4 rules and routes as table $TABLE ...
-/sbin/ip -4 rule del table $TABLE
-/sbin/ip -4 rule del from $ifconfig_local
-/sbin/ip -4 rule add from $ifconfig_local table $TABLE
-/sbin/ip -4 route add default via $route_vpn_gateway dev $dev table $TABLE
-/sbin/ip -4 rule list
-/sbin/ip -4 route list table $TABLE
+echo === adding IPV4 route for table $IP_TABLE ...
+ip -4 route add default via $route_vpn_gateway dev $dev table $IP_TABLE
+#ip -4 route show table $IP_TABLE
+
+if [ "$ALIAS_IDX" == "" ]; then
+echo === adding IPV4 rule for VPN address for table $IP_TABLE ...
+#ip -4 rule del table $IP_TABLE
+#ip -4 rule del from $ifconfig_local
+ip -4 rule add from $ifconfig_local table $IP_TABLE
+#ip -4 rule list
+fi
 
 if [ "$ALIAS_IDX" != "" ]; then
 
 # set up IPv4 address alias
 
-echo ===
-echo using $ALIAS_V4 as IPv4 address alias ...
-echo using $ALIAS_GW_V4 as IPv4 gateway address alias ...
+echo === using $ALIAS_V4 as IPv4 address alias ...
+echo === using $ALIAS_GW_V4 as IPv4 gateway address alias ...
 
-echo ===
-echo adding IPv4 device address for alias ...
-/sbin/ip -4 address add $ALIAS_V4 dev $dev
-/sbin/ip address show dev $dev
+echo === adding IPv4 device address for alias ...
+ip -4 address add $ALIAS_V4 dev $dev
+#ip address show dev $dev
 
-echo ===
-echo adding IPV4 route for IPV4 address alias to table $TABLE ...
-/sbin/ip -4 rule del from $ALIAS_V4
-/sbin/ip -4 rule add from $ALIAS_V4 table $TABLE
-/sbin/ip -4 route list table $TABLE
+echo === adding IPV4 rule for address alias for table $IP_TABLE ...
+#ip -4 rule del from $ALIAS_V4
+ip -4 rule add from $ALIAS_V4 table $IP_TABLE
+#ip -4 route show table $IP_TABLE
 
-echo ===
-echo setting up SNAT for IPV4 address alias ...
-/sbin/iptables -t nat -D POSTROUTING -j POSTROUTING_${ALIAS_IDX}
-/sbin/iptables -t nat -F POSTROUTING_${ALIAS_IDX}
-/sbin/iptables -t nat -X POSTROUTING_${ALIAS_IDX}
-/sbin/iptables -t nat -N POSTROUTING_${ALIAS_IDX}
-/sbin/iptables -t nat -I POSTROUTING -j POSTROUTING_${ALIAS_IDX}
-/sbin/iptables -t nat -I POSTROUTING_${ALIAS_IDX} -s $ALIAS_V4 -o $dev -j SNAT --to-source $ifconfig_local
-/sbin/iptables -t nat -nvL
+echo === creating IPv4 nft table ...
+nft add table ip $NFT_TABLE
+nft flush table ip $NFT_TABLE
+#nft -a list ruleset
 
-echo ===
-echo setting up DNAT for IPV4 address alias ...
-/sbin/iptables -t nat -D PREROUTING -j PREROUTING_${ALIAS_IDX}
-/sbin/iptables -t nat -F PREROUTING_${ALIAS_IDX}
-/sbin/iptables -t nat -X PREROUTING_${ALIAS_IDX}
-/sbin/iptables -t nat -N PREROUTING_${ALIAS_IDX}
-/sbin/iptables -t nat -A PREROUTING -j PREROUTING_${ALIAS_IDX}
-/sbin/iptables -t nat -A PREROUTING_${ALIAS_IDX} -i $dev -j DNAT --to-destination $ALIAS_V4
-/sbin/iptables -t nat -nvL
+echo === setting up SNAT for IPV4 address alias ...
+nft create chain ip $NFT_TABLE nat_postrouting { type nat hook postrouting priority 0 \; }
+nft insert rule ip $NFT_TABLE nat_postrouting oifname "$dev" ip saddr $ALIAS_V4 snat to $ifconfig_local
+#nft -a list table ip $NFT_TABLE
 
-echo ===
-echo adding ip route for IPV4 gateway address alias ...
-/sbin/ip -4 route del $ALIAS_GW_V4
-/sbin/ip -4 route add $ALIAS_GW_V4 via $route_vpn_gateway dev $dev
-/sbin/ip -4 route list
+echo === setting up DNAT for IPV4 address alias ...
+nft create chain ip $NFT_TABLE nat_prerouting {type nat hook prerouting priority 0 \; }
+nft add rule ip $NFT_TABLE nat_prerouting iifname "$dev" dnat to $ALIAS_V4
+#nft -a list table ip $NFT_TABLE
 
-echo ===
-echo setting up DNAT for IPV4 gateway address alias ...
-/sbin/iptables -t nat -D OUTPUT -j OUTPUT_${ALIAS_IDX}
-/sbin/iptables -t nat -F OUTPUT_${ALIAS_IDX}
-/sbin/iptables -t nat -X OUTPUT_${ALIAS_IDX}
-/sbin/iptables -t nat -N OUTPUT_${ALIAS_IDX}
-/sbin/iptables -t nat -A OUTPUT -j OUTPUT_${ALIAS_IDX}
-/sbin/iptables -t nat -A OUTPUT_${ALIAS_IDX} -d $ALIAS_GW_V4 -j DNAT --to-destination $route_vpn_gateway
-/sbin/iptables -t nat -nvL
+echo === adding ip route for IPV4 gateway address alias ...
+#ip -4 route del $ALIAS_GW_V4
+ip -4 route add $ALIAS_GW_V4 via $route_vpn_gateway dev $dev
+#ip -4 route show
+
+echo === setting up DNAT for IPV4 gateway address alias ...
+nft create chain ip $NFT_TABLE nat_output { type nat hook output priority 0 \; }
+nft add rule ip $NFT_TABLE nat_output ip daddr $ALIAS_GW_V4 dnat to $route_vpn_gateway
+#nft -a list table ip $NFT_TABLE
+
+echo === showing IPv4 nft rules
+nft -a list table ip $NFT_TABLE
 
 fi # IPv4 address alias
+
+echo === showing IPv4 device addresses
+ip -4 address show dev $dev
+
+echo === showing IPv4 rules for table $IP_TABLE
+ip -4 rule list | grep $IP_TABLE
+
+echo === showing IPv4 routing table for table $IP_TABLE
+ip -4 route show table all | grep $IP_TABLE
+
+echo === showing IPv4 routing table for table main
+ip -4 route show table main
 
 fi # IPv4
 
@@ -142,77 +153,126 @@ if    [ "$ifconfig_ipv6_remote" != "" ] \
 
 # set up IPv6
 
-echo ===
-echo adding IPV6 rules and routes as table $TABLE ...
-/sbin/ip -6 rule del table $TABLE
-/sbin/ip -6 rule del from $ifconfig_ipv6_local
-/sbin/ip -6 rule add from $ifconfig_ipv6_local table $TABLE
-/sbin/ip -6 route add default via fe80::8 dev $dev table $TABLE
-/sbin/ip -6 rule list
-/sbin/ip -6 route list table $TABLE
+
+echo === adding IPV6 route for table $IP_TABLE ...
+ip -6 route add default via fe80::8 dev $dev table $IP_TABLE
+#ip -6 route show table $IP_TABLE
+
+if [ "$ALIAS_IDX" == "" ]; then
+echo === adding IPV6 rule for VPN address for table $IP_TABLE ...
+#ip -6 rule del table $IP_TABLE
+#ip -6 rule del from $ifconfig_ipv6_local
+ip -6 rule add from $ifconfig_ipv6_local table $IP_TABLE
+#ip -6 rule list
+fi
 
 if [ "$ALIAS_IDX" != "" ]; then
 
 # set up IPv6 address alias
 
-echo ===
-echo using $ALIAS_V6 as IPv6 address alias ...
-echo using $ALIAS_GW_V6 as IPv6 gateway address alias ...
+echo === using $ALIAS_V6 as IPv6 address alias ...
+echo === using $ALIAS_GW_V6 as IPv6 gateway address alias ...
 
-echo ===
-echo adding IPv6 device address for alias ...
-/sbin/ip -6 address add $ALIAS_V6 dev $dev
-/sbin/ip address show dev $dev
+echo === adding IPv6 device address for alias ...
+ip -6 address add $ALIAS_V6 dev $dev
+#ip address show dev $dev
 
-echo ===
-echo adding IPV6 route for address alias to table $TABLE ...
-/sbin/ip -6 rule del from $ALIAS_V6
-/sbin/ip -6 rule add from $ALIAS_V6 table $TABLE
-/sbin/ip -6 route list table $TABLE
+echo === adding IPV6 rule for address alias for table $IP_TABLE ...
+#ip -6 rule del from $ALIAS_V6
+ip -6 rule add from $ALIAS_V6 table $IP_TABLE
+#ip -6 route show table $IP_TABLE
 
-echo ===
-echo setting up SNAT for IPV6 address alias ...
-/sbin/ip6tables -t nat -D POSTROUTING -j POSTROUTING_${ALIAS_IDX}
-/sbin/ip6tables -t nat -F POSTROUTING_${ALIAS_IDX}
-/sbin/ip6tables -t nat -X POSTROUTING_${ALIAS_IDX}
-/sbin/ip6tables -t nat -N POSTROUTING_${ALIAS_IDX}
-/sbin/ip6tables -t nat -I POSTROUTING -j POSTROUTING_${ALIAS_IDX}
-/sbin/ip6tables -t nat -I POSTROUTING_${ALIAS_IDX} -s $ALIAS_V6 -o $dev -j SNAT --to-source $ifconfig_ipv6_local
-/sbin/ip6tables -t nat -nvL
+echo === creating IPv6 nft table ...
+nft add table ip6 $NFT_TABLE
+nft flush table ip6 $NFT_TABLE
+#nft -a list ruleset
 
-echo ===
-echo setting up DNAT for IPV6 address alias ...
-/sbin/ip6tables -t nat -D PREROUTING -j PREROUTING_${ALIAS_IDX}
-/sbin/ip6tables -t nat -F PREROUTING_${ALIAS_IDX}
-/sbin/ip6tables -t nat -X PREROUTING_${ALIAS_IDX}
-/sbin/ip6tables -t nat -N PREROUTING_${ALIAS_IDX}
-/sbin/ip6tables -t nat -A PREROUTING -j PREROUTING_${ALIAS_IDX}
-/sbin/ip6tables -t nat -A PREROUTING_${ALIAS_IDX} -i $dev -j DNAT --to-destination $ALIAS_V6
-/sbin/ip6tables -t nat -nvL
+echo === setting up SNAT for IPV6 address alias ...
+nft create chain ip6 $NFT_TABLE nat_postrouting { type nat hook postrouting priority 0 \; }
+nft insert rule ip6 $NFT_TABLE nat_postrouting oifname "$dev" ip6 saddr $ALIAS_V6 snat to $ifconfig_ipv6_local
+#nft -a list table ip6 $NFT_TABLE
 
-echo ===
-echo adding ip route for IPV6 gateway address alias ...
-/sbin/ip -6 route del $ALIAS_GW_V6
-/sbin/ip -6 route add $ALIAS_GW_V6 via fe80::8 dev $dev
-/sbin/ip -6 route list
+echo === setting up DNAT for IPV6 address alias ...
+nft create chain ip6 $NFT_TABLE nat_prerouting {type nat hook prerouting priority 0 \; }
+nft add rule ip6 $NFT_TABLE nat_prerouting iifname "$dev" dnat to $ALIAS_V6
+#nft -a list table ip6 $NFT_TABLE
 
-echo ===
-echo setting up DNAT for IPV6 gateway address alias ...
-/sbin/ip6tables -t nat -D OUTPUT -j OUTPUT_${ALIAS_IDX}
-/sbin/ip6tables -t nat -F OUTPUT_${ALIAS_IDX}
-/sbin/ip6tables -t nat -X OUTPUT_${ALIAS_IDX}
-/sbin/ip6tables -t nat -N OUTPUT_${ALIAS_IDX}
-/sbin/ip6tables -t nat -A OUTPUT -j OUTPUT_${ALIAS_IDX}
-/sbin/ip6tables -t nat -A OUTPUT_${ALIAS_IDX} -d $ALIAS_GW_V6 -j DNAT --to-destination $ifconfig_ipv6_remote
-/sbin/ip6tables -t nat -nvL
+echo === adding ip route for IPV6 gateway address alias ...
+#ip -6 route del $ALIAS_GW_V6
+ip -6 route add $ALIAS_GW_V6 via fe80::8 dev $dev
+#ip -6 route show
+
+echo === setting up DNAT for IPV6 gateway address alias ...
+nft create chain ip6 $NFT_TABLE nat_output { type nat hook output priority 0 \; }
+nft add rule ip6 $NFT_TABLE nat_output ip6 daddr $ALIAS_GW_V6 dnat to $ifconfig_ipv6_remote
+#nft -a list table ip6 $NFT_TABLE
+
+echo === showing IPv6 nft rules
+nft -a list table ip6 $NFT_TABLE
 
 fi # IPv6 address alias
+
+echo === showing IPv6 device addresses
+ip -6 address show dev $dev
+
+echo === showing IPv6 rules for table $IP_TABLE
+ip -6 rule list | grep $IP_TABLE
+
+echo === showing IPv6 routing table for table $IP_TABLE
+ip -6 route show table all | grep $IP_TABLE
+
+echo === showing IPv6 routing table for table main
+ip -6 route show table main
 
 fi # IPv6
 
 echo ===
 
-fi # as up script
+####################################################
+
+elif [ "$script_type" == down ]; then
+
+echo === being called as openvpn "down" script
+#echo === entered $0
+#echo === arguments: $*
+#echo === working directory: `pwd`
+#echo === environment ...
+#env
+#echo === ... environment
+
+PATH=/usr/sbin:/sbin:$PATH
+
+IP_TABLE=4421${dev#tun}
+
+NFT_TABLE=openvpn_exe_${ALIAS_IDX}
+
+echo === deleting IPV4 rules and routes for table $IP_TABLE ...
+ip -4 rule del table $IP_TABLE
+#ip -4 rule list
+#ip -4 route show table $IP_TABLE
+
+echo === deleting IPV6 rules and routes for table $IP_TABLE ...
+ip -6 rule del table $IP_TABLE
+#ip -6 rule list
+#ip -6 route show table $IP_TABLE
+
+if [ "$ALIAS_IDX" != "" ]; then
+
+echo === deleting IPv4 nft table ...
+nft delete table ip $NFT_TABLE
+#nft -a list ruleset
+
+echo === deleting IPv6 nft table ...
+nft delete table ip6 $NFT_TABLE
+#nft -a list ruleset
+
+fi # address alias
+
+echo ===
+
+####################################################
+
+fi # as up or down script
 
 ```
 The script will allow you to have more than one VPN interface at the same time, so long as two interfaces do not try to use the same IP address alias (see below).
