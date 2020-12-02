@@ -4,7 +4,7 @@ The problem is that the default gateway gets changed by the VPN, by adding routi
 
 ***
 
-**For a general purpose solution**, here are two scripts I have in my "``~/bin``" folder on my remote servers. They ensure that when a connection to the real IP interface is made, even if it is not the default gateway interface anymore, response packets for the connection go back on the real interface again. They determine the IP address and name of the original gateway interface for you. They show the IPTABLES entries that they have installed for troubleshooting.
+**For a general purpose solution**, here are two scripts I have in my "``~/bin``" folder on my remote servers. They ensure that when a connection to the real IP interface is made, even if it is not the default gateway interface anymore, response packets for the connection go back on the real interface again. They determine the IP address and name of the original gateway interface for you. They show the NFT entries that they have installed for troubleshooting.
 
 You need to make these files executable:
 
