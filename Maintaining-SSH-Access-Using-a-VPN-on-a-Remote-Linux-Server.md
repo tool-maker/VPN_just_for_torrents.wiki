@@ -26,6 +26,13 @@ nano ~/bin/native_if_return_on
 ```
 #!/bin/bash
 
+token3() {
+echo $3
+}
+token5() {
+echo $5
+}
+
 echo ====== parsing for IPv4 ...
 
 # determine address and name of IPv4 gateway interface
@@ -34,10 +41,9 @@ echo ROUTE=$ROUTE
 
 if [ "$ROUTE" != "" ]; then
 
-TOK=($ROUTE)
-GW=${TOK[2]}
+GW=`token3 $ROUTE`
 echo GW=$GW
-IF=${TOK[4]}
+IF=`token5 $ROUTE`
 echo IF=$IF
 
 echo ====== setting up IPv4 for interface $IF ...
@@ -88,10 +94,9 @@ echo ROUTE=$ROUTE
 
 if [ "$ROUTE" != "" ]; then
 
-TOK=($ROUTE)
-GW=${TOK[2]}
+GW=`token3 $ROUTE`
 echo GW=$GW
-IF=${TOK[4]}
+IF=`token5 $ROUTE`
 echo IF=$IF
 
 echo ====== setting up IPv6 for interface $IF ...
