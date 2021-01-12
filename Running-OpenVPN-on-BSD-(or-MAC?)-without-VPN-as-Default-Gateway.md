@@ -6,7 +6,7 @@ See:
 
 https://www.freebsd.org/cgi/man.cgi?query=pf.conf
 
-"from <source> port <source> os <source> to <dest> port <dest>
+"from \<source\> port \<source\> os \<source\> to \<dest\> port \<dest\>
 
 This rule applies only to packets with the specified source and destination addresses and ports.
 
