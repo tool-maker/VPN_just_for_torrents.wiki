@@ -1,4 +1,4 @@
-Besides Windows and Linux, I have also set up the routing scheme that leaves the real interface as the default gateway and allows source address routing on BSD using the PF firewall. I believe MAC uses PF as well. So maybe the same method will work.
+Besides Windows and Linux, I have also set up the routing scheme that leaves the real interface as the default gateway and allows source address routing on BSD using the PF firewall. I believe MAC uses PF as well (https://en.wikipedia.org/wiki/PF_%28firewall%29#Ports). So maybe the same method will work for MAC.
 
 I have never used MAC. And I do not have a BSD system set up as I write this. So I will just outline what I recall doing.
 
