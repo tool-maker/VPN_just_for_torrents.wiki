@@ -18,4 +18,12 @@ Addresses can be specified in CIDR notation (matching netblocks), as symbolic ho
 
 The route-to option routes the packet to the specified interface with an optional address for the next hop. When a route-to rule creates state, only packets that pass in the same direction as the filter rule specifies will be routed in this way. Packets passing in the opposite direction (replies) are not affected and are routed normally."
 
-I believe I used that. 
+I used a sequence of commands similar to this:
+
+`cat <<EOF >my_pf_rules
+pass out route-to (tun0 10.4.0.1) from 10.4.36.17
+EOF
+cat my_pf_rules
+sudo pfctl -a VPN -f my_pf_rules
+sudo pfctl -a VPN -s rules
+`
