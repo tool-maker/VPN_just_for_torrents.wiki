@@ -2,7 +2,9 @@ Besides Windows and Linux, I have also set up the routing scheme that leaves the
 
 I have never used MAC. And I do not have a BSD system set up as I write this. So I will just outline what I recall doing.
 
-See:
+I started the OpenVPN connection the same way as I did in my Linux example. So the VPN did not become the default gateway. The routing table entries OpenVPN normally adds were suppressed using `--route-noexec`.
+
+Then I needed to set up source address routing. See:
 
 https://www.freebsd.org/cgi/man.cgi?query=pf.conf
 
