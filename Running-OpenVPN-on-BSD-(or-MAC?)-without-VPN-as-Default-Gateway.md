@@ -20,10 +20,40 @@ The route-to option routes the packet to the specified interface with an optiona
 
 I used a sequence of commands similar to this:
 
-`cat <<EOF >my_pf_rules
+```
+cat <<EOF >my_pf_rules
 pass out route-to (tun0 10.4.0.1) from 10.4.36.17
 EOF
 cat my_pf_rules
+sudo pfctl -a VPN -F rules
 sudo pfctl -a VPN -f my_pf_rules
 sudo pfctl -a VPN -s rules
-`
+
+```
+In that `tun0` was the name of the local interface for the VPN and `10.4.0.1` was the gateway IP address for the VPN. And `10.4.36.17` was the IP address of the local interface for the VPN, to which the torrent client would need to be bound. I did not do this for IPv6 at that time.
+
+In the commands above "VPN" is the name of an "anchor" that I had placed in the top level set of PF rules. I added a command like this:
+
+```
+...
+anchor VPN
+...
+
+```
+This way when the VPN comes up you can clear out any rules already existing for that anchor and add rules with the IP addresses for that VPN connection.
+
+PF can do NAT as well. So you should be able to create the illusion of a fixed local VPN IP address in a similar way to what my Linux example does. But I did not try that.
+
+***
+
+For completeness, for BSD you could also do this using `ipfw`or `setfib`. MAC does not seem to have these.
+
+For `ipfw` the commands I used were similar to these:
+
+```
+sudo ipfw delete 00050
+sudo ipfw add 00050 fwd 10.4.0.1 all from 10.4.36.17 to any
+sudo ipfw list
+
+```
+I would not recommend using `setfib`.
