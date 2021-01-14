@@ -8,6 +8,10 @@ The guide that used to occupy this page (linked to from the AirVPN forum) has be
 
 ***
 
+[Running OpenVPN on BSD (or MAC?) without VPN as Default Gateway](https://github.com/tool-maker/VPN_just_for_torrents/wiki/Running-OpenVPN-on-BSD-(or-MAC%3F)-without-VPN-as-Default-Gateway)
+
+***
+
 [Running OpenVPN on Linux without VPN as Default Gateway](https://github.com/tool-maker/VPN_just_for_torrents/wiki/Running-OpenVPN-on-Linux-without-VPN-as-Default-Gateway)
 
 ***
