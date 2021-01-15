@@ -1,6 +1,19 @@
 You may not want to have a VPN as the default gateway. You may wish to use only certain programs over the VPN. In order to do this you need to suppress the VPN from becoming the default gateway and set up routing to allow "**source address routing**". Then **the client programs meant to use the VPN must be bound to the VPN interface IP address**. The client program has to provide this capabilty. Torrent clients like transmission, rtorrent and deluge provide this.
 
-A nuisance with this is that the IP address of the VPN interface will change when you change servers. Or may even be randomly assigned each time you connect. So you have to change the client's configuration for each connection. The script below uses IPTABLES to create the illusion of a fixed IP address for the VPN interface so that you can do the client program's configuration once.
+The basic mechanism for setting up source address routing may not be obvious from reading the script below. I will explain the basic commands needed for IPv4. You need two commands similar to this:
+
+```
+sudo ip -4 route add default via 10.4.0.1 dev tun0 table 1234
+sudo ip -4 rule add from 10.4.36.17 table 1234
+
+```
+In that `tun0` was the name of the local interface for the VPN and `10.4.0.1` was the gateway IP address for the VPN. And `10.4.36.17` was the IP address of the local interface for the VPN, to which the torrent client would need to be bound. The first line adds a non-default routing table numbered as `1234`. The second line adds a routing policy rule that says that any packet coming from a socket bound to address `10.4.36.17` should use the routing table numbered `1234` rather than the normal default routing table.
+
+A nuisance with this is that the IP address of the VPN interface will normally change when you change OpenVPN servers . Or may even be randomly assigned each time you connect. So you have to change the client's configuration for each connection. The script below uses NFT to create the illusion of a fixed IP address for the VPN interface so that you can do the client program's configuration once. I will leave you to read through the script for the commands needed to do that.
+
+Note that with WireGuard, the local VPN address may not change when you change servers. So you may be able to set up something very simple. 
+
+As an alternative to running `openvpn` yourself with the `--route-noexec` option, or if you were using WireGuard, you could maintain the real interface as the default gateway by providing routing table entries similar to those added in my Windows example. This way you could use a wrapper client from your VPN provider.
 
 For torrenting you will want a VPN provider that forwards incoming ports. Most do not. But there are several that do this very well. Note that some VPN providers assign forwarded ports dynamically. So again you have to change the client program's configuration. You may want to avoid these.
 
