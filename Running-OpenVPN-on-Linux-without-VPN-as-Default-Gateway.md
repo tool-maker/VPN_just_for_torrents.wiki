@@ -9,7 +9,7 @@ sudo ip -4 rule add from 10.4.36.17 table 1234
 ```
 In that `tun0` was the name of the local interface for the VPN and `10.4.0.1` was the gateway IP address for the VPN. And `10.4.36.17` was the IP address of the local interface for the VPN, to which the torrent client would need to be bound. The first line adds a non-default routing table numbered as `1234`. The second line adds a routing policy rule that says that any packet coming from a socket bound to address `10.4.36.17` should use the routing table numbered `1234` rather than the normal default routing table.
 
-A nuisance with this is that the IP address of the VPN interface will normally change when you change OpenVPN servers . Or may even be randomly assigned each time you connect. So you have to change the client's configuration for each connection. The script below uses NFT to create the illusion of a fixed IP address for the VPN interface so that you can do the client program's configuration once. I will leave you to read through the script for the commands needed to do that.
+A nuisance with this is that the IP address of the VPN interface will normally change when you change OpenVPN servers . Or may even be randomly assigned each time you connect. So you have to change the client's configuration for each connection. The script below uses nftables to create the illusion of a fixed IP address for the VPN interface so that you can do the client program's configuration once. I will leave you to read through the script for the commands needed to do that.
 
 Note that with WireGuard, the local VPN address may not change when you change servers. So you may be able to set up something very simple. 
 
