@@ -164,7 +164,6 @@ if    [ "$ifconfig_ipv6_remote" != "" ] \
 
 # set up IPv6
 
-
 echo === adding IPV6 route for table $IP_TABLE ...
 ip -6 route add default via fe80::8 dev $dev table $IP_TABLE
 #ip -6 route show table $IP_TABLE
