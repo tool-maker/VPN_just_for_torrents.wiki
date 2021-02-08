@@ -6,7 +6,9 @@ The problem is that the default gateway gets changed by the VPN, by adding routi
 
 **For a general purpose solution**, here are two scripts I have in my "``~/bin``" folder on my remote servers. They ensure that when a connection to the real IP interface is made, even if it is not the default gateway interface anymore, response packets for the connection go back on the real interface again. They determine the IP address and name of the original gateway interface for you. They show the firewall and routing rules that they have installed for troubleshooting.
 
-You need to make these files executable:
+The scripts are in "``~/bin``" because that directory is searched first for executable files. The file attributes for the scripts need to be set so that the scripts are executable.
+
+To create an initial empty version of the scripts, copy the commands below and paste them into your SSH connection window:
 
 ```
 mkdir -p ~/bin
@@ -19,10 +21,12 @@ ls -l  ~/bin
 ```
 ===> native_if_return_on:
 
+To edit the ``native_if_return_on`` script using the "nano" editor, copy the command below and paste it into your SSH connection window:
 ```
 nano ~/bin/native_if_return_on
 
 ```
+Then with nano running in your SSH connection window, copy the script source below and paste it into your SSH connection window:
 ```
 #!/bin/bash
 
@@ -140,13 +144,17 @@ ip -6 route list table all | grep 3412
 fi # IPv6
 
 ```
+To save the ``native_if_return_on`` script in nano use ``ctrl-o``. Then to exit nano use ``ctrl-x``.
 
 ===> native_if_return_off:
+
+To edit the ``native_if_return_off`` script using the "nano" editor, copy the command below and paste it into your SSH connection window:
 
 ```
 nano ~/bin/native_if_return_off
 
 ```
+Then with nano running in your SSH connection window, copy the script source below and paste it into your SSH connection window:
 ```
 #!/bin/bash
 
@@ -193,6 +201,7 @@ sudo ip -6 rule del fwmark 4321
 fi # IPv6
 
 ```
+To save the ``native_if_return_off`` script in nano use ``ctrl-o``. Then to exit nano use ``ctrl-x``.
 ***
 
 **As a quick and dirty way** to sustain the SSH connection, add a routing table entry to direct traffic to your SSH client over the original gateway. To see the address you connected from you can do:
