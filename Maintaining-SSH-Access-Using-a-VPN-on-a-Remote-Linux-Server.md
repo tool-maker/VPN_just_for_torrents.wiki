@@ -144,7 +144,7 @@ ip -6 route list table all | grep 3412
 fi # IPv6
 
 ```
-To save the ``native_if_return_on`` script in nano use ``ctrl-o``. Then to exit nano use ``ctrl-x``.
+To save the ``native_if_return_on`` script in nano use ``ctrl-o``. Then to exit nano use ``ctrl-x``. For a description of nano's shortcut keystrokes see https://www.nano-editor.org/dist/latest/cheatsheet.html.
 
 ===> native_if_return_off:
 
@@ -201,7 +201,7 @@ sudo ip -6 rule del fwmark 4321
 fi # IPv6
 
 ```
-To save the ``native_if_return_off`` script in nano use ``ctrl-o``. Then to exit nano use ``ctrl-x``.
+To save the ``native_if_return_off`` script in nano use ``ctrl-o``. Then to exit nano use ``ctrl-x``. For a description of nano's shortcut keystrokes see https://www.nano-editor.org/dist/latest/cheatsheet.html.
 ***
 
 **As a quick and dirty way** to sustain the SSH connection, add a routing table entry to direct traffic to your SSH client over the original gateway. To see the address you connected from you can do:
