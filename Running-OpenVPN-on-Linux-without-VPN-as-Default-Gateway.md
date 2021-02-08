@@ -11,7 +11,7 @@ In that `tun0` was the name of the local interface for the VPN and `10.4.0.1` wa
 
 The script below uses the OpenVPN `--route-noexec` option to suppress the VPN from becoming the default gateway. As an alternative to running `openvpn` yourself with the `--route-noexec` option, you could maintain the real interface as the default gateway by providing routing table entries similar to those added in my Windows example. This way you could use a wrapper client from your VPN provider. You would then have to configure source address routing once the VPN was running.
 
-A nuisance with this is that the IP address of the VPN interface will normally change when you change OpenVPN servers . Or may even be randomly assigned each time you connect. So you have to change the client's configuration for each connection. The script below uses nftables to create the illusion of a fixed IP address for the VPN interface so that you can do the client program's configuration once. I will leave you to read through the script for the commands needed to do that.
+A nuisance with this is that the IP address of the VPN interface will normally change when you change OpenVPN servers. Or may even be randomly assigned each time you connect. So you have to change the client's configuration for each connection. The script below uses nftables to create the illusion of a fixed IP address for the VPN interface so that you can do the client program's configuration once. I will leave you to read through the script for the commands needed to do that.
 
 For torrenting you will want a VPN provider that forwards incoming ports. Most do not. But there are several that do this very well. Note that some VPN providers assign forwarded ports dynamically. So again you have to change the client program's configuration. You may want to avoid these.
 
@@ -332,7 +332,7 @@ screen -ls
 
 ```
 
-To start this when Linux boots, you could use "``crontab``". See "``man crontab``" and "``man 5 crontab``". You could create "``"~/bin/openvpn_client"``:
+To start this when Linux boots, you could use "``crontab``". See "``man crontab``" and "``man 5 crontab``". You could create "``~/bin/openvpn_client``":
 ```
 touch ~/bin/openvpn_client
 chmod uog+x ~/bin/openvpn_client
