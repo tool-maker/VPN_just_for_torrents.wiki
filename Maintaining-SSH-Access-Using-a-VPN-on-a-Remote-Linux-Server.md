@@ -4,7 +4,9 @@ The problem is that the default gateway gets changed by the VPN, by adding routi
 
 ***
 
-Many OpenVPN vendor's provide a client program that wraps the OpenVPN client. Often those clients will set up firewall rules to force all traffic over the VPN, except for the traffic to the VPN server itself. For example for AirVPN this is called "network lock". This will stop any connection coming in on the real interface, even if you do add the IP and NFT entries that my script adds. If you want to use such a wrapper program with either of the procedures described below, **<u>you must disable any such "network lock"</u>**.
+**<u>NOTE</u>:**
+
+Many OpenVPN vendor's provide a client program that wraps the OpenVPN client. Often those clients set up firewall rules to force all traffic over the VPN, except for the traffic to the VPN server itself. For example for AirVPN this is called "network lock". This will stop any connection coming in on the real interface, even if you do add the IP and NFT entries that my script adds. If you want to use such a wrapper program with either of the procedures described below, **<u>you must disable any such "network lock"</u>**.
 
 If you use Wireguard, the obvious way to connect would be using "wg-quick" (https://manpages.debian.org/unstable/wireguard-tools/wg-quick.8.en.html). I suspect that a client program for Wireguard provided by a Wireguard vendor will wrap wg-quick. The problem is that using wg-quick just as "wg-quick config_file" will cause a bunch of some "wg" and "ip" commands to be done that have a similar ﻿"network lock" effect. To do this with Wireguard I wrote my own connection script with a line like "``wg-quick strip ~/wireguard_client_run/$f | sudo wg setconf $DEV /dev/stdin``" in it. I could share my script if anyone is interested.
 
