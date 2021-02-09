@@ -4,7 +4,7 @@ You may not want to have a VPN as the default gateway. You may wish to use only 
 
 **<u>NOTE</u>:**
 
-Many OpenVPN vendor's provide a client program that wraps the OpenVPN client. Often those clients set up firewall rules to force all traffic over the VPN, except for the traffic to the VPN server itself. For example for AirVPN this is called "network lock". This will stop any connections being made on the real interface, even if you do suppress routing table entries as my script does. If you want to use such a wrapper program with either of the procedure described below, **<u>you must disable any such "network lock"</u>**.
+Many OpenVPN vendor's provide a client program that wraps the OpenVPN client. Often those clients set up firewall rules to force all traffic over the VPN, except for the traffic to the VPN server itself. For example for AirVPN this is called "network lock". This will stop any connections being made on the real interface, even if you do suppress routing table entries as my script does. If you want to use such a wrapper program with the procedure described below, **<u>you must disable any such "network lock"</u>**.
 
 ***
 
