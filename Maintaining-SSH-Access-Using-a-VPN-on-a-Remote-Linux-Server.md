@@ -4,6 +4,12 @@ The problem is that the default gateway gets changed by the VPN, by adding routi
 
 ***
 
+Many OpenVPN vendor's provide a client program that wraps the OpenVPN client. Often those clients will set up firewall rules to force all traffic over the VPN, except for the traffic to the VPN server itself. For example for AirVPN this is called "network lock". This will stop any connection coming in on the real interface, even if you do add the IP and NFT entries that my script adds. If you want to use such a wrapper program with either of the procedures described below, **<u>you must disable any such "network lock"</u>**.
+
+If you use Wireguard, the obvious way to connect would be using "wg-quick" (https://manpages.debian.org/unstable/wireguard-tools/wg-quick.8.en.html). I suspect that a client program for Wireguard provided by a Wireguard vendor will wrap wg-quick. The problem is that using wg-quick just as "wg-quick config_file" will cause a bunch of some "wg" and "ip" commands to be done that have a similar ﻿"network lock" effect.
+
+***
+
 **For a general purpose solution**, here are two scripts I have in my "``~/bin``" folder on my remote servers. They ensure that when a connection to the real IP interface is made, even if it is not the default gateway interface anymore, response packets for the connection go back on the real interface again. They determine the IP address and name of the original gateway interface for you. They show the firewall and routing rules that they have installed for troubleshooting.
 
 "``~``" expands to the name of your "home" folder (see for example https://www.linux.com/training-tutorials/linux-directory-structure-home-and-root-folders/). The scripts are in "``~/bin``" because that directory is searched first for executable files. The file attributes for the scripts need to be set so that the scripts are executable.
