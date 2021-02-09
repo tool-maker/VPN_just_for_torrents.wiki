@@ -1,13 +1,5 @@
 You may not want to have a VPN as the default gateway. You may wish to use only certain programs over the VPN. In order to do this you need to suppress the VPN from becoming the default gateway and set up routing to allow "**source address routing**". Then **the client programs meant to use the VPN must be bound to the VPN interface IP address**. The client program has to provide this capabilty. Torrent clients like transmission, rtorrent, qbittorrent-nox and deluge provide this.
 
-***
-
-**<u>NOTE</u>:**
-
-Many OpenVPN vendor's provide a client program that wraps the OpenVPN client. Often those clients set up firewall rules to force all traffic over the VPN, except for the traffic to the VPN server itself. For example for AirVPN this is called "network lock". This will stop any connections being made on the real interface, even if you do suppress routing table entries as my script does. If you want to use such a wrapper program with the procedure described below, **<u>you must disable any such "network lock"</u>**.
-
-***
-
 The basic mechanism for setting up source address routing may not be obvious from reading the script below. I will explain the basic commands needed for IPv4. You need two commands similar to this:
 
 ```
