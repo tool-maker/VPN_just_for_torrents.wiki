@@ -14,7 +14,7 @@ Then **<u>the client programs meant to use the VPN must be bound to the VPN inte
 
 Many OpenVPN vendor's provide a client program that wraps the OpenVPN client. Often those clients set up firewall rules to force all traffic over the VPN, except for the traffic to the VPN server itself. For example for AirVPN this is called "network lock". If you want to use such an OpenVPN wrapper program with the procedure described below, **<u>you must disable any such "network lock"</u>**.
 
-You can use the Wireguard Windows client program (https://git.zx2c4.com/wireguard-windows/about/) with this procedure. But with a caveat. With a typical Wireguard configuration file from a vendor, the Wireguard Windows client will set up a similar ﻿"network lock" effect. This happens if the configuration file has a line like "``AllowedIPs = 0.0.0.0/0,::0/0``". You can avoid this by changing that line to "``AllowedIPs = 0.0.0.0/1, 128.0.0.0/1, ::/1, 8000::/1``".
+You can use the Wireguard Windows client program (https://www.wireguard.com/install/) with this procedure. But with a caveat. With a typical Wireguard configuration file from a vendor, the Wireguard Windows client will set up a similar ﻿"network lock" effect. This happens if the configuration file has a line like "``AllowedIPs = 0.0.0.0/0,::0/0``". You can avoid this by changing that line to "``AllowedIPs = 0.0.0.0/1, 128.0.0.0/1, ::/1, 8000::/1``".
 
 ***
 
