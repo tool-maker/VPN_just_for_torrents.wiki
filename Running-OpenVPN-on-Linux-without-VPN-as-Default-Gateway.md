@@ -23,9 +23,9 @@ A nuisance with this is that the IP address of the VPN interface will normally c
 
 For torrenting you will want a VPN provider that forwards incoming ports. Most do not. But there are several that do this very well. Note that some VPN providers assign forwarded ports dynamically. So again you have to change the client program's configuration. You may want to avoid these.
 
-Here is a script I have in my  "``~/bin``" folder on my remote servers.
+Here is a script I have in my  "``~/bin``" folder on my remote servers. "``~``" expands to the name of your "home" folder (see for example https://www.linux.com/training-tutorials/linux-directory-structure-home-and-root-folders/). The script is in "``~/bin``" because that directory is searched first for executable files. The file attributes for the script need to be set so that the scripts are executable.
 
-You need to make the file executable:
+To create an initial empty version of the script, copy the commands below and paste them into your SSH connection window:
 
 ```
 mkdir -p ~/bin
@@ -34,13 +34,16 @@ chmod uog+x ~/bin/openvpn_exe
 ls -l  ~/bin
 
 ```
+There is a man page for each of the commands above at https://linux.die.net/man/1/.
+
 ===> openvpn_exe:
 
+To edit the ``openvpn_exe`` script using the "nano" editor, copy the command below and paste it into your SSH connection window:
 ```
 nano ~/bin/openvpn_exe
 
 ```
-
+Then with nano running in your SSH connection window, copy the script source below and paste it into your SSH connection window:
 ```
 #!/bin/bash
 
@@ -293,6 +296,8 @@ echo ===
 fi # as up or down script
 
 ```
+To save the ``openvpn_exe`` script in nano use ``ctrl-o``. Then to exit nano use ``ctrl-x``. For a description of nano's shortcut keystrokes see https://www.nano-editor.org/dist/latest/cheatsheet.html.
+
 The script will allow you to have more than one VPN interface at the same time, so long as two interfaces do not try to use the same IP address alias (see below).
 
 Without the second argument to ``openvpn_exe``, no address alias is set up. Use the script without the second argument when you know what the VPN IP interface address will always be.
