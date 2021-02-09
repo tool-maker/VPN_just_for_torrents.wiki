@@ -14,7 +14,7 @@ Then **<u>the client programs meant to use the VPN must be bound to the VPN inte
 
 Many OpenVPN vendor's provide a client program that wraps the OpenVPN client. Often those clients set up firewall rules to force all traffic over the VPN, except for the traffic to the VPN server itself. For example for AirVPN this is called "network lock". If you want to use such an OpenVPN wrapper program with the procedure described below, **<u>you must disable any such "network lock"</u>**.
 
-You can use the Wireguard Windows client program (https://www.wireguard.com/install/) with this procedure. But with a caveat. With a typical Wireguard configuration file from a vendor, the Wireguard Windows client will set up a similar ﻿"network lock" effect. This happens if the configuration file has a line like "``AllowedIPs = 0.0.0.0/0,::0/0``". You can disable this by changing that line to "``AllowedIPs = 0.0.0.0/1, 128.0.0.0/1, ::/1, 8000::/1``".
+You can use the Wireguard Windows client program (https://www.wireguard.com/install/) with this procedure. But with a caveat. With a typical Wireguard configuration file from a vendor, the Wireguard Windows client will set up a similar ﻿"network lock" effect. This happens if the configuration file has a line like "``AllowedIPs = 0.0.0.0/0,::0/0``". You can disable this by changing that line to "``AllowedIPs = 0.0.0.0/1, 128.0.0.0/1, ::/1, 8000::/1``". But you will only have network access once you run ``VPN_gateway_hide.bat``. To be able to run ``VPN_gateway_show.bat`` and use the Wireguard VPN as the default gateway, you will have to add a route to the Wireguard server's address via the real interface. The Wireguard server's address appears in the "``Endpoint = ...``" line in the configuration file. Unfortunately, the Wireguard client program does not do this for you.
 
 ***
 
@@ -22,8 +22,7 @@ The script works because of <u>the way Windows handles source address routing</u
 
 <u>For torrenting you will want a VPN provider that forwards incoming ports</u>. Most do not. But there are several that do this very well. Note that some VPN providers assign forwarded ports dynamically. So you have to change the client program's configuration repeatedly. You may want to avoid these.
 
-Windows will consider the OpenVPN network interface to be a "public" network. So for port forwarding to work, your torrent client needs Windows Firewall permission to receive connections on a "public" network. A simple way to do this is to remove the existing firewall entries for the program. Then when the program is restarted 
-you will be prompted again asking whether to allow connections from "private" and "public" networks. To start Windows Firewall:
+Windows will consider the OpenVPN network interface to be a "public" network. So for port forwarding to work, your torrent client needs Windows Firewall permission to receive connections on a "public" network. A simple way to do this is to remove the existing firewall entries for the program. Then when the program is restarted you will be prompted again asking whether to allow connections from "private" and "public" networks. To start Windows Firewall:
 - right mouse-click the Windows "Start" button
 - select "Run"
 - enter "WF.msc"
