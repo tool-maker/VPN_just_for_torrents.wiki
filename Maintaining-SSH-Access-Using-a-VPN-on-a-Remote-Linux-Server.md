@@ -11,7 +11,7 @@ Many OpenVPN vendor's provide a client program that wraps the OpenVPN client. Of
 <u>Doing this with Wireguard takes effort</u>. The obvious way to connect is using "wg-quick" (https://manpages.debian.org/unstable/wireguard-tools/wg-quick.8.en.html). I suspect that a client program for Wireguard provided by a Wireguard vendor will wrap wg-quick. But wg-quick sets up a similar ﻿"network lock" effect. I wrote my own connection script to make this work with Wireguard.
 
 ***
-These scripts expect "sudo" (https://linux.die.net/man/8/sudo) to be set up to elevate without a password. Ubuntu did this by default the last time I used it. For Debian some additional set up is needed.
+The scripts provided below expect "sudo" (https://linux.die.net/man/8/sudo) to be set up to elevate without a password. Ubuntu did this by default the last time I used it. For Debian some additional set up is needed.
 ***
 
 **For a general purpose solution**, here are two scripts I have in my "``~/bin``" folder on my remote servers. They ensure that when a connection to the real IP interface is made, even if it is not the default gateway interface anymore, response packets for the connection go back on the real interface again. They determine the IP address and name of the original gateway interface for you. They show the firewall and routing rules that they have installed for troubleshooting.
