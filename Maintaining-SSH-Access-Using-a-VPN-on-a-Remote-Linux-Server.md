@@ -6,9 +6,9 @@ The problem is that the default gateway gets changed by the VPN, by adding routi
 
 **<u>NOTE</u>:**
 
-Many OpenVPN vendor's provide a client program that wraps the OpenVPN client. Often those clients set up firewall rules to force all traffic over the VPN, except for the traffic to the VPN server itself. For example for AirVPN this is called "network lock". This will stop any connection coming in on the real interface, even if you do add the IP and NFT entries that my script adds. If you want to use such a wrapper program with either of the procedures described below, **<u>you must disable any such "network lock"</u>**.
+Many OpenVPN vendor's provide a client program that wraps the OpenVPN client. Often those clients set up firewall rules to force all traffic over the VPN, except for the traffic to the VPN server itself. For example for AirVPN this is called "network lock". This may stop any connection coming in on the real interface, even if you do add the IP and NFT entries that my script adds. If you want to use such a wrapper program with the procedure described below, **<u>you must disable any such "network lock"</u>**.
 
-<u>Doing this with Wireguard takes effort</u>. The obvious way to connect is using "wg-quick" (https://manpages.debian.org/unstable/wireguard-tools/wg-quick.8.en.html). I suspect that a client program for Wireguard provided by a Wireguard vendor will wrap wg-quick. But wg-quick sets up a similar ﻿"network lock" effect. I wrote my own connection script to make this work with Wireguard.
+For Wireguard, the obvious way to connect is using "wg-quick up ..." (https://manpages.debian.org/unstable/wireguard-tools/wg-quick.8.en.html). Although wg-quick attempts to set up a similar ﻿"network lock" effect, and there is no way to tell it not to, this procedure still works for me. Both wg-quick and my "native_if_return_on" script add a routing policy rule ("ip rule ...") with priority 0. It seems that because native_if_return_on is run before wq-quick, my priority 0 rule takes precedence.
 
 ***
 The scripts provided below expect "sudo" (https://linux.die.net/man/8/sudo) to be set up to elevate without a password. Ubuntu did this by default the last time I used it. For Debian some additional set up is needed.
@@ -87,7 +87,7 @@ sudo ip route add default via $GW dev $IF table 3412
 #sudo ip rule del fwmark 4321
 # route packets with our firewall mark using our routing table
 echo ====== adding routing rule ...
-sudo ip rule add fwmark 4321 table 3412
+sudo ip rule add priority 0 fwmark 4321 table 3412
 
 echo ====== listing IPv4 ...
 
@@ -140,7 +140,7 @@ sudo ip -6 route add default via $GW dev $IF table 3412
 #sudo ip -6 rule del fwmark 4321
 # route packets with our firewall mark using our routing table
 echo ====== adding routing rule ...
-sudo ip -6 rule add fwmark 4321 table 3412
+sudo ip -6 rule add priority 0 fwmark 4321 table 3412
 
 echo ====== listing IPv6 ...
 
@@ -187,7 +187,7 @@ echo ====== deleting routing table ...
 sudo ip route del all table 3412
 
 echo ====== deleting routing rule ...
-sudo ip rule del fwmark 4321
+sudo ip rule del priority 0 fwmark 4321
 
 fi # IPv4
 
@@ -208,7 +208,7 @@ echo ====== deleting routing table ...
 sudo ip -6 route del all  table 3412
 
 echo ====== deleting routing rule ...
-sudo ip -6 rule del fwmark 4321
+sudo ip -6 rule del priority 0 fwmark 4321
 
 fi # IPv6
 
