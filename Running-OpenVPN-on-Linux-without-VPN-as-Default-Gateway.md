@@ -1,8 +1,6 @@
 You may not want to have a VPN as the default gateway. You may wish to use only certain programs over the VPN. In order to do this you need to suppress the VPN from becoming the default gateway and set up routing to allow "**source address routing**". Then **the client programs meant to use the VPN must be bound to the VPN interface IP address**. The client program has to provide this capabilty. Torrent clients like transmission, rtorrent, qbittorrent-nox and deluge provide this.
 
 ***
-The script provided below expects "sudo" (https://linux.die.net/man/8/sudo) to be set up to elevate without a password. Ubuntu did this by default the last time I used it. For Debian some additional set up is needed.
-***
 
 The basic mechanism for setting up source address routing may not be obvious from reading the script below. I will explain the basic commands needed for IPv4. You need two commands similar to this:
 
@@ -12,6 +10,12 @@ sudo ip -4 rule add from 10.4.36.17 table 1234
 
 ```
 In that `tun0` was the name of the local interface for the VPN and `10.4.0.1` was the gateway IP address for the VPN. And `10.4.36.17` was the IP address of the local interface for the VPN, to which the torrent client would need to be bound. The first line adds a non-default routing table numbered as `1234`. The second line adds a routing policy rule that says that any packet coming from a socket bound to address `10.4.36.17` should use the routing table numbered `1234` rather than the normal default routing table.
+
+***
+
+The script provided below expects "sudo" (https://linux.die.net/man/8/sudo) to be set up to elevate without a password. Ubuntu did this by default the last time I used it. For Debian some additional set up is needed.
+
+***
 
 The script below uses the OpenVPN `--route-noexec` option to suppress the VPN from becoming the default gateway. As an alternative to running `openvpn` yourself with the `--route-noexec` option, you could maintain the real interface as the default gateway by providing routing table entries similar to those added in my Windows example. This way you could use a wrapper client from your VPN provider. You would then have to configure source address routing once the VPN was running.
 
