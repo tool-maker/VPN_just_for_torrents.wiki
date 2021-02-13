@@ -82,7 +82,8 @@ echo === being called as openvpn "up" script
 
 PATH=/usr/sbin:/sbin:$PATH
 
-IP_TABLE=4421${dev#tun}
+#IP_TABLE=4421${dev#tun}
+IP_TABLE=4421${ALIAS_IDX}
 
 # address aliases if needed
 # not used unless ALIAS_IDX is set
@@ -291,7 +292,8 @@ echo === being called as openvpn "down" script
 
 PATH=/usr/sbin:/sbin:$PATH
 
-IP_TABLE=4421${dev#tun}
+#IP_TABLE=4421${dev#tun}
+IP_TABLE=4421${ALIAS_IDX}
 
 NFT_TABLE=openvpn_exe_${ALIAS_IDX}
 
