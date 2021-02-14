@@ -29,7 +29,9 @@ Windows will consider the OpenVPN network interface to be a "public" network. So
 
 If you are using uTorrent, uTorrent (older releases at least) will ignore your instruction to bind the VPN and use the default gateway if the address you specify does no﻿t exist. It is possible to block uTorrent from using the real gateway with Windows Firewall. See the longer guide linked to above.
 
-A nuisance with this is that <u>the IP address of the VPN interface will change when you change OpenVPN servers</u>. Hopefully it will not change when you reconnect to the same server. When it changes you have to change the client's configuration. <u>Unless the client allows you to specify the VPN interface name</u> rather than the VPN IP address. The name of the VPN interface will not change. <u>qBittorrent does allow you to use the VPN interface name</u> rather than the VPN IP address.
+When using OpenVPN, <u>the IP address of the VPN interface will typically change when you change OpenVPN servers</u>. Hopefully it will not change when you reconnect to the same server. When it changes you have to change the client's configuration. <u>Unless the client allows you to specify the VPN interface name</u> rather than the VPN IP address. The name of the VPN interface will not change. <u>qBittorrent does allow you to use the VPN interface name</u> rather than the VPN IP address.
+
+When using Wireguard, the IP address of the VPN interface will typically be the same for each server. But the name of the interface will change.
 
 After you start the VPN, in order to see what the VPN interface IP address and interface name are you can:
 - right mouse-click the Windows "Start" button
