@@ -36,7 +36,7 @@ ls -l  ~/bin
 ```
 There is a man page for each of the commands above at https://linux.die.net/man/1/.
 
-The script uses the "``ip``" command (https://www.man7.org/linux/man-pages/man8/ip.8.html) to set up routing tables and routing policy rules. The script uses the "``nft``" command (https://manpages.debian.org/stable/nftables/nft.8.en.html) to set up firewall rules.
+The script is a "``bash``" (https://man7.org/linux/man-pages/man1/bash.1.html) script. The script uses the "``ip``" command (https://www.man7.org/linux/man-pages/man8/ip.8.html) to set up routing tables and routing policy rules. The script uses the "``nft``" command (https://manpages.debian.org/stable/nftables/nft.8.en.html) to set up firewall rules.
 
 ===> openvpn_exe:
 
