@@ -6,7 +6,7 @@ The problem is that the default gateway gets changed by the VPN, by adding routi
 
 **<u>NOTE</u>:**
 
-Many OpenVPN vendor's provide a client program that wraps the OpenVPN client. Often those clients set up firewall rules to force all traffic over the VPN, except for the traffic to the VPN server itself. For example for AirVPN this is called "network lock". This may stop any connection coming in on the real interface, even if you do add the IP and NFT entries that my script adds. If you want to use such a wrapper program with the procedure described below, **<u>you must disable any such "network lock"</u>**.
+Many OpenVPN vendor's provide a client program that wraps the OpenVPN client program (https://build.openvpn.net/man/openvpn-2.5/openvpn.8.html). Often those wrappers set up firewall rules to force all traffic over the VPN, except for the traffic to the VPN server itself. For example for AirVPN this is called "network lock". This may stop any connection coming in on the real interface, even if you run my script. If you want to use such a wrapper program with the procedure described below, **<u>you must disable any such "network lock"</u>**.
 
 For Wireguard, the obvious way to connect is using "wg-quick up ..." (https://manpages.debian.org/unstable/wireguard-tools/wg-quick.8.en.html). Although wg-quick attempts to set up a similar ﻿"network lock" effect, and there is no way to tell it not to, this procedure still works for me. Both wg-quick and my "native_if_return_on" script add a routing policy rule ("ip rule ...") with priority 0. It seems that because native_if_return_on is run before wq-quick, my priority 0 rule takes precedence.
 
@@ -30,6 +30,8 @@ ls -l  ~/bin
 
 ```
 There is a man page for each of the commands above at https://linux.die.net/man/1/.
+
+The script uses the "``ip``" command (https://www.man7.org/linux/man-pages/man8/ip.8.html) to set up routing tables and routing policy rules. The script uses the "``nft``" command (https://manpages.debian.org/stable/nftables/nft.8.en.html) to set up firewall rules.
 
 ===> native_if_return_on:
 
