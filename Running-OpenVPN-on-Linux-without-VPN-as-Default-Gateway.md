@@ -17,7 +17,7 @@ The script provided below expects "sudo" (https://linux.die.net/man/8/sudo) to b
 
 ***
 
-The script below uses the OpenVPN `--route-noexec` option to suppress the VPN from becoming the default gateway. As an alternative to running `openvpn` yourself with the `--route-noexec` option, you could maintain the real interface as the default gateway by providing routing table entries similar to those added in my Windows example. This way you could use a wrapper client from your VPN provider. You would then have to configure source address routing once the VPN was running.
+The script below uses the OpenVPN client program (https://build.openvpn.net/man/openvpn-2.5/openvpn.8.html) `--route-noexec` option to suppress the VPN from becoming the default gateway. As an alternative to running `openvpn` yourself with the `--route-noexec` option, you could maintain the real interface as the default gateway by providing routing table entries similar to those added in my Windows example. This way you could use a wrapper client from your VPN provider. You would then have to configure source address routing once the VPN was running.
 
 A nuisance with this is that the IP address of the VPN interface will normally change when you change OpenVPN servers. Or may even be randomly assigned each time you connect. So you have to change the client's configuration for each connection. The script below uses **nftables to create the illusion of a fixed IP address** for the VPN interface so that you can do the client program's configuration once. I will leave you to read through the script for the commands needed to do that.
 
@@ -35,6 +35,8 @@ ls -l  ~/bin
 
 ```
 There is a man page for each of the commands above at https://linux.die.net/man/1/.
+
+The script uses the "``ip``" command (https://www.man7.org/linux/man-pages/man8/ip.8.html) to set up routing tables and routing policy rules. The script uses the "``nft``" command (https://manpages.debian.org/stable/nftables/nft.8.en.html) to set up firewall rules.
 
 ===> openvpn_exe:
 
