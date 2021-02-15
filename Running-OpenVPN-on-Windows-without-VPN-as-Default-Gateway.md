@@ -12,7 +12,7 @@ Then **<u>the client programs meant to use the VPN must be bound to the VPN inte
 
 **<u>NOTE</u>:**
 
-Many OpenVPN vendor's provide a client program that wraps the OpenVPN client (https://openvpn.net/community-downloads/). Often those clients set up firewall rules to force all traffic over the VPN, except for the traffic to the VPN server itself. For example for AirVPN this is called "network lock". If you want to use such an OpenVPN wrapper program with the procedure described below, **<u>you must disable any such "network lock"</u>**.
+Many OpenVPN vendor's provide a client program that wraps the OpenVPN client program (https://openvpn.net/community-downloads/). Often those wrappers set up firewall rules to force all traffic over the VPN, except for the traffic to the VPN server itself. For example for AirVPN this is called "network lock". If you want to use such an OpenVPN wrapper program with the procedure described below, **<u>you must disable any such "network lock"</u>**.
 
 You can use the Wireguard Windows client program (https://www.wireguard.com/install/) with this procedure. But you must edit the tunnel and ensure that "Block untunneled traffic (kill-switch)" **<u>is not checked</u>**. Otherwise the Wireguard Windows client will set up a similar ﻿"network lock" effect.
 
