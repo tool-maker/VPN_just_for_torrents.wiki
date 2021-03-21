@@ -104,10 +104,15 @@ Here are the scripts:
 
 ```
 
-@echo adding route entries to hide VPN ...
+@echo === adding routing table entries to hide VPN ...
 
-@echo routing table before ...
+@echo.
+@echo === routing table before ...
 route print
+
+@echo.
+@echo === scanning routing table to set gateway variables ...
+@echo.
 
 @rem name of temporary file to use when scanning routing table contents
 @rem echo %~n0%~x0
@@ -115,13 +120,10 @@ route print
 @rem echo %temp_file_route%
 @rem pause
 
-@rem subroutine to add IPv4 routing table entries
+@rem subroutine to set variable for IPv4 routing table entries
 @goto GATEWAY4_SET_END
 :GATEWAY4_SET
-route add   0.0.0.0 mask 192.0.0.0 %1
-route add  64.0.0.0 mask 192.0.0.0 %1
-route add 128.0.0.0 mask 192.0.0.0 %1
-route add 192.0.0.0 mask 192.0.0.0 %1
+@set GW4_ADDRESS=%1
 @goto :EOF
 :GATEWAY4_SET_END
 
@@ -132,27 +134,16 @@ route add 192.0.0.0 mask 192.0.0.0 %1
 @for /f "usebackq tokens=3" %%a in (`type "%temp_file_route%"`) do @call :GATEWAY4_SET %%a
 @rem pause
 @erase "%temp_file_route%"
+@echo GW4_ADDRESS=%GW4_ADDRESS%
 @rem pause
 @rem exit /b
 
-@rem subroutine to add IPv6 routing table entries
+@rem subroutine to set variables for IPv6 routing table entries
 @goto GATEWAY6_SET_END
 :GATEWAY6_SET
 @set FOUND_V6=1
-@rem to override standard Wireguard gateway entries
-route -6 add     ::/2 %2 if %1
-route -6 add 4000::/2 %2 if %1
-route -6 add 8000::/2 %2 if %1
-route -6 add c000::/2 %2 if %1
-@rem to override standard OpenVPN gateway entries
-route -6 add     ::/4 %2 if %1
-route -6 add 1000::/4 %2 if %1
-route -6 add 2000::/5 %2 if %1
-route -6 add 2800::/5 %2 if %1
-route -6 add 3000::/5 %2 if %1
-route -6 add 3800::/5 %2 if %1
-route -6 add fc00::/8 %2 if %1
-route -6 add fd00::/8 %2 if %1
+@set GW6_INTERFACE=%1
+@set GW6_ADDRESS=%2
 @goto :EOF
 :GATEWAY6_SET_END
 
@@ -169,10 +160,37 @@ route -6 add fd00::/8 %2 if %1
 
 @rem if no original IPv6 default gateway was found, make loopback the IPv6 default gateway
 @if %FOUND_V6%==0 then @call :GATEWAY6_SET 1 ::
+@echo GW6_INTERFACE=%GW6_INTERFACE%
+@echo GW6_ADDRESS=%GW6_ADDRESS%
 @rem pause
 @rem exit /b
 
-@echo routing table after ...
+@echo.
+@echo === adding routing table entries ...
+
+@rem to override standard IPv4 gateway entries
+route add   0.0.0.0 mask 192.0.0.0 %GW4_ADDRESS%
+route add  64.0.0.0 mask 192.0.0.0 %GW4_ADDRESS%
+route add 128.0.0.0 mask 192.0.0.0 %GW4_ADDRESS%
+route add 192.0.0.0 mask 192.0.0.0 %GW4_ADDRESS%
+
+@rem to override standard IPv6 Wireguard gateway entries
+route -6 add     ::/2 %GW6_ADDRESS% if %GW6_INTERFACE%
+route -6 add 4000::/2 %GW6_ADDRESS% if %GW6_INTERFACE%
+route -6 add 8000::/2 %GW6_ADDRESS% if %GW6_INTERFACE%
+route -6 add c000::/2 %GW6_ADDRESS% if %GW6_INTERFACE%
+@rem to override standard IPv6 OpenVPN gateway entries
+route -6 add     ::/4 %GW6_ADDRESS% if %GW6_INTERFACE%
+route -6 add 1000::/4 %GW6_ADDRESS% if %GW6_INTERFACE%
+route -6 add 2000::/5 %GW6_ADDRESS% if %GW6_INTERFACE%
+route -6 add 2800::/5 %GW6_ADDRESS% if %GW6_INTERFACE%
+route -6 add 3000::/5 %GW6_ADDRESS% if %GW6_INTERFACE%
+route -6 add 3800::/5 %GW6_ADDRESS% if %GW6_INTERFACE%
+route -6 add fc00::/8 %GW6_ADDRESS% if %GW6_INTERFACE%
+route -6 add fd00::/8 %GW6_ADDRESS% if %GW6_INTERFACE%
+
+@echo.
+@echo === routing table after ...
 route print
 
 @if not "%VPN_gateway_hide_NO_PAUSE%" == "" @exit /b
@@ -184,7 +202,7 @@ route print
 
 ```
 
-@echo removing entries to show VPN ...
+@echo === removing routing table entries to show VPN ...
 
 route delete 0.0.0.0 mask 192.0.0.0
 route delete 64.0.0.0 mask 192.0.0.0
@@ -203,6 +221,8 @@ route -6 delete 3800::/5
 route -6 delete fc00::/8
 route -6 delete fd00::/8
 
+@echo.
+@echo === routing table after ...
 route print
 
 @if not "%VPN_gateway_show_NO_PAUSE%" == "" @exit /b
