@@ -159,7 +159,7 @@ route print
 @rem exit /b
 
 @rem if no original IPv6 default gateway was found, make loopback the IPv6 default gateway
-@if %FOUND_V6%==0 then @call :GATEWAY6_SET 1 ::
+@if %FOUND_V6%==0 @call :GATEWAY6_SET 1 ::
 @echo GW6_INTERFACE=%GW6_INTERFACE%
 @echo GW6_ADDRESS=%GW6_ADDRESS%
 @rem pause
