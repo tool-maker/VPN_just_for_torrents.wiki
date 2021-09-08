@@ -120,53 +120,39 @@ route print
 @rem echo %temp_file_route%
 @rem pause
 
-@rem subroutine to set variable for IPv4 routing table entries
-@goto GATEWAY4_SET_END
-:GATEWAY4_SET
-@set GW4_ADDRESS=%1
-@goto :EOF
-:GATEWAY4_SET_END
-
-@rem scan routing table to determine original IPv4 default gateway, and call subroutine above
+@rem scan routing table to determine original IPv4 default gateway
 @route print | findstr /r /c:" 0\.0\.0\.0 *0\.0\.0\.0 " | findstr /v /l /c:" On-link " > "%temp_file_route%"
 @rem type "%temp_file_route%"
 @rem pause
-@for /f "usebackq tokens=3" %%a in (`type "%temp_file_route%"`) do @call :GATEWAY4_SET %%a
+@set GW4_ADDRESS=
+@for /f "tokens=3" %%a in ('type "%temp_file_route%"') do @set GW4_ADDRESS=%%a
 @rem pause
 @erase "%temp_file_route%"
 @echo GW4_ADDRESS=%GW4_ADDRESS%
 @rem pause
 @rem exit /b
 
-@rem subroutine to set variables for IPv6 routing table entries
-@goto GATEWAY6_SET_END
-:GATEWAY6_SET
-@set FOUND_V6=1
-@set GW6_INTERFACE=%1
-@set GW6_ADDRESS=%2
-@goto :EOF
-:GATEWAY6_SET_END
-
-@rem scan routing table to determine original IPv6 default gateway, and call subroutine above
-@set FOUND_V6=0
+@rem scan routing table to determine original IPv6 default gateway
+@set GW6_INTERFACE=
+@set GW6_ADDRESS=
 @route print | findstr /r /c:" ::/0 " | findstr /v /l /c:" On-link " > "%temp_file_route%"
 @rem type "%temp_file_route%"
 @rem pause
-@for /f "usebackq tokens=1,4" %%a in (`type "%temp_file_route%"`) do @call :GATEWAY6_SET %%a %%b
+@for /f "tokens=1,4" %%a in ('type "%temp_file_route%"') do @set GW6_INTERFACE=%%a & set GW6_ADDRESS=%%b
 @rem pause
 @erase "%temp_file_route%"
 @rem pause
 @rem exit /b
 
 @rem if no original IPv6 default gateway was found, make loopback the IPv6 default gateway
-@if %FOUND_V6%==0 @call :GATEWAY6_SET 1 ::
+@if "%GW6_INTERFACE%"=="" (
+@set GW6_INTERFACE=1
+@set GW6_ADDRESS=::
+)
 @echo GW6_INTERFACE=%GW6_INTERFACE%
 @echo GW6_ADDRESS=%GW6_ADDRESS%
 @rem pause
 @rem exit /b
-
-@echo.
-@echo === adding routing table entries ...
 
 @rem to override standard IPv4 gateway entries
 route add   0.0.0.0 mask 192.0.0.0 %GW4_ADDRESS%
