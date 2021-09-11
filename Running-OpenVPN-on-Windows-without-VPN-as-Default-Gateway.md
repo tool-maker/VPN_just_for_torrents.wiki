@@ -16,6 +16,12 @@ Many OpenVPN vendor's provide a client program that wraps the OpenVPN client pro
 
 You can use the Wireguard Windows client program (https://www.wireguard.com/install/) with this procedure. But you must edit the tunnel and ensure that "Block untunneled traffic (kill-switch)" **<u>is not checked</u>**. Otherwise the Wireguard Windows client will set up a similar ﻿"network lock" effect.
 
+Another concern is that you may encounter issues with DNS servers. I would suggest that you do not let the VPN client alter your DNS settings. And set your DNS servers in Windows to use Cloudflare:
+
+https://developers.cloudflare.com/1.1.1.1/setup-1.1.1.1/windows
+
+Cloudflare will work with either your real interface or the VPN. So would Google DNS.
+
 ***
 
 The script works because of <u>the way Windows handles source address routing</u>. If the program is bound to a source IP address, that IP address is used as the source IP address for connections sourced from that socket and the adapter associated with that source IP is used as the source interface. <u>The route table is searched but **only for routes that can be reached from that source interface**</u>. When OpenVPN starts, it will attempt to override the default gateway by adding routing table entries that will mask the original default gateway. ``VPN_gateway_hide.bat`` adds routing table entries that mask the entries added by OpenVPN. So the default gateway remains in effect. <u>When a program is bound to the VPN IP address, the routing table entries added by ``VPN_gateway_hide.bat`` will be ignored, and the VPN will be used</u>. The routing table entries added by ``VPN_gateway_hide.bat`` are temporary, and will be gone after a Windows restart.
