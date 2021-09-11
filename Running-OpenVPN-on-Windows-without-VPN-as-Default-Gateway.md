@@ -22,7 +22,7 @@ And set your DNS servers in Windows to use Cloudflare:
 
 https://developers.cloudflare.com/1.1.1.1/setup-1.1.1.1/windows
 
-Cloudflare will work with either your real interface or the VPN. So would Google DNS.
+Cloudflare DNS will be reachable with either your real interface or the VPN. So would Google DNS.
 
 ***
 
