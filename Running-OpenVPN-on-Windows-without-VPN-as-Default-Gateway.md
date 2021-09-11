@@ -30,7 +30,7 @@ The script works because of <u>the way Windows handles source address routing</u
 
 <u>For torrenting you will want a VPN provider that forwards incoming ports</u>. Most do not. But there are several that do this very well. Note that some VPN providers assign forwarded ports dynamically. So you have to change the client program's configuration repeatedly. You may want to avoid these.
 
-Windows will consider the OpenVPN network interface to be a "public" network. So for port forwarding to work, your torrent client needs Windows Firewall permission to receive connections on a "public" network. A simple way to do this is to remove the existing firewall entries for the program. Then when the program is restarted you will be prompted again asking whether to allow connections from "private" and "public" networks. To start Windows Firewall:
+Windows will consider the OpenVPN network interface to be a "public" network. So <u>for port forwarding to work, your torrent client needs Windows Firewall permission to receive connections on a "public" network</u>. A simple way to do this is to remove the existing firewall entries for the program. Then when the program is restarted you will be prompted again asking whether to allow connections from "private" and "public" networks. To start Windows Firewall:
 - right mouse-click the Windows "Start" button
 - select "Run"
 - enter "WF.msc"
