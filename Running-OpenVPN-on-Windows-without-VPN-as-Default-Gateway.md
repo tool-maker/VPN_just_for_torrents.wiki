@@ -16,7 +16,7 @@ Many OpenVPN vendor's provide a client program that wraps the OpenVPN client pro
 
 You can use the Wireguard Windows client program (https://www.wireguard.com/install/) with this procedure. But you must edit the tunnel and ensure that "Block untunneled traffic (kill-switch)" **<u>is not checked</u>**. Otherwise the Wireguard Windows client will set up a similar ﻿"network lock" effect.
 
-Another concern is that you may encounter issues with DNS servers. I would suggest that you **<u>do not let the VPN client alter your DNS settings</u>**. With the OpenVPN command-line client you can add the command line option "`--pull-filter ignore dhcp-option`". Or with OpenVPN GUI use "Edit Config" and add "`pull-filter ignore dhcp-option`" as the first line. With the Wireguard client remove any line like "`DNS = ...`" from the configuration file.
+Another concern is that you may encounter issues with DNS servers. I would suggest that you **<u>do not let the VPN client alter your DNS settings</u>**. With the OpenVPN command-line client you can add the command line option "`--pull-filter ignore dhcp-option`". Or with OpenVPN GUI use "Edit Config" and add "`pull-filter ignore dhcp-option`" as the first line. With the Wireguard client edit the tunnel and remove any line like "`DNS = ...`".
 
 If you find that DNS fails when you do use the VPN, then you can set your DNS servers in Windows to use Cloudflare:
 
