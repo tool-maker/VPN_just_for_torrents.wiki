@@ -76,7 +76,7 @@ Instead of Processor Explorer, you could also watch IP traffic just using "netst
 - in the command window enter "cls & netstat -ano"
 - use "up arrow", "Enter" to repeat this while watching for connections
 
-A connection checking web site such as [https://ipleak.net/](https://ipleak.net/) will allow you to check that you are browsing without (or with) the VPN.
+A connection checking web site such as [https://ipleak.net/](https://ipleak.net/) or [https://mullvad.net/en/check/](https://mullvad.net/en/check/) will allow you to check that you are browsing without (or with) the VPN.
 
 To create each script you can:
 - right mouse-click the Windows "Start" button
