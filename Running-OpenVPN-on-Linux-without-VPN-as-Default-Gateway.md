@@ -96,26 +96,6 @@ ALIAS_GW_V6=fc00:44:${ALIAS_IDX}::1
 
 NFT_TABLE=openvpn_exe_${ALIAS_IDX}
 
-# get ready to add route to server
-if [ "$trusted_ip" != "" ]; then
-SERVER_PROTO=4
-SERVER_IP=$trusted_ip
-elif [ "$trusted_ip6" != "" ]; then
-SERVER_PROTO=6
-SERVER_IP=$trusted_ip6
-fi
-ROUTE=`ip -${SERVER_PROTO} route show default`
-#echo ROUTE=$ROUTE
-token () {
-N=$1
-shift
-eval echo \$${N}
-}
-SERVER_GW=`token 3 $ROUTE`
-#echo SERVER_GW=$SERVER_GW
-SERVER_IF=`token 5 $ROUTE`
-#echo SERVER_IF=$SERVER_IF
-
 if    [ "$route_vpn_gateway" != "" ] \
    && [ "$ifconfig_local"    != "" ]; then
 
@@ -123,10 +103,6 @@ if    [ "$route_vpn_gateway" != "" ] \
 
 echo === adding IPV4 default route for table $IP_TABLE ...
 ip -4 route add default via $route_vpn_gateway dev $dev table $IP_TABLE
-if [ "$SERVER_PROTO" == 4 ]; then
-echo === adding IPV4 route for server for table $IP_TABLE ...
-ip -4 route add $SERVER_IP via $SERVER_GW dev $SERVER_IF table $IP_TABLE
-fi
 #ip -4 route show table $IP_TABLE
 
 if [ "$ALIAS_IDX" == "" ]; then
@@ -204,10 +180,6 @@ if    [ "$ifconfig_ipv6_remote" != "" ] \
 
 echo === adding IPV6 default route for table $IP_TABLE ...
 ip -6 route add default via fe80::8 dev $dev table $IP_TABLE
-if [ "$SERVER_PROTO" == 6 ]; then
-echo === adding IPV6 route for server for table $IP_TABLE ...
-ip -6 route add $SERVER_IP via $SERVER_GW dev $SERVER_IF table $IP_TABLE
-fi
 #ip -6 route show table $IP_TABLE
 
 if [ "$ALIAS_IDX" == "" ]; then
@@ -300,17 +272,11 @@ IP_TABLE=4421${ALIAS_IDX}
 NFT_TABLE=openvpn_exe_${ALIAS_IDX}
 
 echo === deleting IPV4 rules and routes for table $IP_TABLE ...
-if [ "$trusted_ip" != "" ]; then
-ip -4 route del $trusted_ip table $IP_TABLE
-fi
 ip -4 rule del table $IP_TABLE
 #ip -4 rule list
 #ip -4 route show table $IP_TABLE
 
 echo === deleting IPV6 rules and routes for table $IP_TABLE ...
-if [ "$trusted_ip6" != "" ]; then
-ip -6 route del $trusted_ip6 table $IP_TABLE
-fi
 ip -6 rule del table $IP_TABLE
 #ip -6 rule list
 #ip -6 route show table $IP_TABLE
