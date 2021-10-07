@@ -16,6 +16,8 @@ The scripts provided below expect "sudo" (https://linux.die.net/man/8/sudo) to b
 
 **For a general purpose solution**, here are two scripts I have in my "``~/bin``" folder on my remote servers. They ensure that when a connection to the real IP interface is made, even if it is not the default gateway interface anymore, response packets for the connection go back on the real interface again. They determine the IP address and name of the original gateway interface for you. They show the firewall and routing rules that they have installed for troubleshooting.
 
+**Note** that <u>if the `native_if_return_on` script is run in an SSH session, you must exit that SSH session and come back with new one, before you start the VPN</u>. This is because the network connection of the original SSH was not subject to the `nft` rules added by `native_if_return_on`.
+
 "``~``" expands to the name of your "home" folder (see for example https://www.linux.com/training-tutorials/linux-directory-structure-home-and-root-folders/). The scripts are in "``~/bin``" because that directory is searched first for executable files. The file attributes for the scripts need to be set so that the scripts are executable.
 
 To create an initial empty version of the scripts, copy the commands below and paste them into your SSH connection window:
