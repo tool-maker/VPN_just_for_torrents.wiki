@@ -4,9 +4,13 @@ https://github.com/tool-maker/VPN_just_for_torrents/wiki/Guide-to-Setting-Up-VPN
 
 ***
 
-You may not want to have a VPN as the default gateway. You may wish to use only certain programs over the VPN. In order to do this you need to suppress the VPN from becoming the default gateway and set up routing to allow "**source address routing**". **<u>Below there is a script to set this up</u>**, and another to remove this again.
+You may not want to have a VPN as the default gateway. You may wish to use only certain programs over the VPN. In order to do this you need to suppress the VPN from becoming the default gateway and set up routing to allow "**source address routing**". **<u>Below there is a script to set this up</u>** (``VPN_gateway_hide.bat``), and another to remove this again (``VPN_gateway_show.bat``).
 
-Then **<u>the client programs meant to use the VPN must be bound to the VPN interface IP address</u>**. The client program has to provide this capabilty. Torrent clients like uTorrent, qBittorrent, transmission, deluge and Vuze provide this. It is also possible to bind the SQUID HTTP proxy (http://www.squid-cache.org/) from Cygwin (https://www.cygwin.com/) to the VPN interface. 
+Then **<u>the client programs meant to use the VPN must be bound to the VPN interface IP address</u>**. The client program has to provide this capabilty.
+
+Torrent clients like uTorrent, qBittorrent, transmission, deluge and Vuze provide can be bound to the VPN interface address.
+
+The SQUID HTTP proxy (http://www.squid-cache.org/) from Cygwin (https://www.cygwin.com/) to the VPN interface. There is a script at the end that does this. Browsers allow you to use HTTP proxies to access the internet. With SQUID running bound to the VPN interface, you can use it to browse over the VPN while the VPN is not the default gateway.
 
 ***
 
@@ -193,6 +197,7 @@ route print
 @pause
 
 ```
+This is a script 
 
 ===> ``VPN_gateway_show.bat``:
 
@@ -223,5 +228,234 @@ route print
 
 @if not "%VPN_gateway_show_NO_PAUSE%" == "" @exit /b
 @pause
+
+```
+***
+
+Here is a script to run the SQUID HTTP proxy (http://www.squid-cache.org/) from Cygwin (https://www.cygwin.com/) bound to the VPN interface:
+
+===> ``VPN_SQUID.bat``:
+
+```
+: ":" is label for DOS, null command for bash
+: <<BASH_START
+
+@set WIN_TEMP=%TEMP%
+
+@rem re-enter in login bash shell with same working directory
+@set CHERE_INVOKING=yes
+@C:\cygwin\bin\bash -l "%~f0" %*
+
+@pause
+
+@goto :EOF
+BASH_START
+# ignore carriage return in Windows line endings
+set -o igncr #
+
+#################
+
+# set this for DNS method - Google or Cloudflare
+#IF_squid_DNS_google=1
+IF_squid_DNS_cloudflare=1
+
+#################
+
+#echo current directory ...
+#pwd
+#echo arguments ...
+#echo 1=$1
+#echo 2=$2
+#echo 3=$3
+#echo 4=$4
+#echo 5=$5
+#echo environment ...
+#env
+#echo waiting ...
+#read
+
+#################
+
+# localhost port to listen on
+PORT=3128
+if [ "$1" != "" ]; then
+PORT=$1
+fi
+echo ===== ...
+echo PORT=$PORT
+
+IF_IDX=
+IF_IP4=
+IF_IP6=
+
+# no interface index or sddresses provided?
+# default to current VPN
+if [ "$2" == "" ]; then
+NETSH_CMD="netsh interface ipv4 show route"
+echo ===== using \"$NETSH_CMD\" to determine interface index for VPN ...
+$NETSH_CMD
+NETSH_LINE=(`$NETSH_CMD | grep " 0.0.0.0/1 "`)
+IF_IDX=${NETSH_LINE[4]}
+
+# interface number given?
+elif [ "$2" == if ]; then
+IF_IDX=$3
+
+# address(es) given?
+elif [ "$2" == addr ]; then
+IF_IP4=$3
+IF_IP6=$4
+
+fi # arguments
+
+#################
+
+echo ===== ...
+echo IF_IDX=$IF_IDX
+
+if [ "$IF_IDX" != "" ]; then
+NETSH_CMD="netsh interface ipv4 show addresses $IF_IDX"
+echo ===== using \"$NETSH_CMD\" to determine IPv4 address for interface $IF_IDX ...
+$NETSH_CMD
+NETSH_LINE=(`$NETSH_CMD | grep "IP Address:"`)
+IF_IP4=${NETSH_LINE[2]}
+NETSH_CMD="netsh interface ipv6 show addresses $IF_IDX normal"
+echo ===== using \"$NETSH_CMD\" to determine IPv6 address for interface $IF_IDX ...
+$NETSH_CMD
+NETSH_LINE=(`$NETSH_CMD | grep " Preferred " | grep -v "Other " | grep -v "Temporary "`)
+IF_IP6=${NETSH_LINE[4]}
+fi
+
+echo ===== ...
+echo IF_IP4=$IF_IP4
+echo IF_IP6=$IF_IP6
+
+#echo waiting ...
+#read
+
+#################
+
+SQUID_OUT_TCP4=$IF_IP4
+SQUID_OUT_TCP6=$IF_IP6
+
+if [ "$SQUID_OUT_TCP4" == "" ]; then
+SQUID_OUT_TCP4=127.0.0.1
+fi
+
+if [ "$SQUID_OUT_TCP6" == "" ]; then
+SQUID_OUT_TCP6=::1
+fi
+
+if [ "$IF_squid_DNS_google" != "" ]; then
+
+echo ===== using Google DNS ...
+
+SQUID_OUT_UDP4=$IF_IP4
+SQUID_OUT_UDP6=$IF_IP6
+
+SQUID_DNS=
+if [ "$IF_IP4" != "" ]; then
+SQUID_DNS="${SQUID_DNS:+$SQUID_DNS }8.8.8.8 8.8.4.4"
+fi
+if [ "$IF_IP6" != "" ]; then
+SQUID_DNS="${SQUID_DNS:+$SQUID_DNS }2001:4860:4860::8888 2001:4860:4860::8844"
+fi
+
+elif [ "$IF_squid_DNS_cloudflare" != "" ]; then
+
+echo ===== using Cloudflare DNS ...
+
+SQUID_OUT_UDP4=$IF_IP4
+SQUID_OUT_UDP6=$IF_IP6
+
+SQUID_DNS=
+if [ "$IF_IP4" != "" ]; then
+SQUID_DNS="${SQUID_DNS:+$SQUID_DNS }1.1.1.1 1.0.0.1"
+fi
+if [ "$IF_IP6" != "" ]; then
+SQUID_DNS="${SQUID_DNS:+$SQUID_DNS }2606:4700:4700::1111 2606:4700:4700::1001"
+fi
+
+else
+
+SQUID_OUT_UDP4=
+SQUID_OUT_UDP6=
+SQUID_DNS=
+
+fi
+
+#################
+
+TEMP_BASE=`cygpath "$WIN_TEMP"`
+TEMP_BASE=$TEMP_BASE/IF_squid
+
+#echo TEMP_BASE=$TEMP_BASE
+
+#env
+#exit
+
+echo ===== generating SQUID configuration file $TEMP_BASE/squid.conf ...
+
+mkdir -p $TEMP_BASE
+#read
+
+cat <<EOF >$TEMP_BASE/squid.conf
+EOF
+
+if [ "$SQUID_OUT_TCP4" != "" ]; then
+cat <<EOF >>$TEMP_BASE/squid.conf
+tcp_outgoing_address $SQUID_OUT_TCP4
+EOF
+fi
+
+if [ "$SQUID_OUT_TCP6" != "" ]; then
+cat <<EOF >>$TEMP_BASE/squid.conf
+tcp_outgoing_address $SQUID_OUT_TCP6
+EOF
+fi
+
+if [ "$SQUID_OUT_UDP4" != "" ]; then
+cat <<EOF >>$TEMP_BASE/squid.conf
+udp_outgoing_address $SQUID_OUT_UDP4
+EOF
+fi
+
+if [ "$SQUID_OUT_UDP6" != "" ]; then
+cat <<EOF >>$TEMP_BASE/squid.conf
+udp_outgoing_address $SQUID_OUT_UDP6
+EOF
+fi
+
+if [ "$SQUID_DNS" != "" ]; then
+cat <<EOF >>$TEMP_BASE/squid.conf
+dns_nameservers $SQUID_DNS
+EOF
+fi
+
+cat <<EOF >>$TEMP_BASE/squid.conf
+pid_filename $TEMP_BASE/squid.pid 
+http_port 127.0.0.1:$PORT
+acl localnet src 127.0.0.1
+http_access allow localnet
+shutdown_lifetime 1 seconds
+buffered_logs off
+access_log stdio:/dev/stdout
+cache_log /dev/stdout
+eui_lookup off
+EOF
+
+cat $TEMP_BASE/squid.conf
+
+#read
+
+pushd $TEMP_BASE >/dev/null
+
+echo ===== use Ctrl-C to stop SQUID
+
+echo squid -N -f $TEMP_BASE/squid.conf
+
+squid -N -f $TEMP_BASE/squid.conf
+
+echo ===== SQUID has stopped
 
 ```
