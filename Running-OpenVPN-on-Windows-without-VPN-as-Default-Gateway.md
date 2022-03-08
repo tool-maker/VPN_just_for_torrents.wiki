@@ -230,6 +230,7 @@ route print
 @pause
 
 ```
+
 ***
 
 Here is a script to run the SQUID HTTP proxy (http://www.squid-cache.org/) from Cygwin (https://www.cygwin.com/) bound to the VPN interface:
