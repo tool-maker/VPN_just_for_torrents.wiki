@@ -291,7 +291,7 @@ IF_IDX=
 IF_IP4=
 IF_IP6=
 
-# no interface index or sddresses provided?
+# no interface index or addresses provided?
 # default to current VPN
 if [ "$2" == "" ]; then
 NETSH_CMD="netsh interface ipv4 show route"
