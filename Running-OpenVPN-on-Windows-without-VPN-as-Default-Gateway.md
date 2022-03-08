@@ -10,7 +10,7 @@ Then **<u>the client programs meant to use the VPN must be bound to the VPN inte
 
 Torrent clients like uTorrent, qBittorrent, transmission, deluge and Vuze provide can be bound to the VPN interface address.
 
-The SQUID HTTP proxy (http://www.squid-cache.org/) from Cygwin (https://www.cygwin.com/) to the VPN interface. There is a script at the end that does this. Browsers allow you to use HTTP proxies to access the internet. With SQUID running bound to the VPN interface, you can use it to browse over the VPN while the VPN is not the default gateway.
+The SQUID HTTP proxy (http://www.squid-cache.org/) from Cygwin (https://www.cygwin.com/) can also be bound to the VPN interface. There is a script at the end that does this. Browsers allow you to use HTTP proxies to access the internet. With SQUID running bound to the VPN interface, you can use it to browse over the VPN while the VPN is not the default gateway.
 
 ***
 
@@ -197,7 +197,6 @@ route print
 @pause
 
 ```
-This is a script 
 
 ===> ``VPN_gateway_show.bat``:
 
@@ -233,7 +232,11 @@ route print
 
 ***
 
-Here is a script to run the SQUID HTTP proxy (http://www.squid-cache.org/) from Cygwin (https://www.cygwin.com/) bound to the VPN interface:
+As explained above, the SQUID HTTP proxy (http://www.squid-cache.org/) from Cygwin (https://www.cygwin.com/) can be bound to the VPN interface. Browsers allow you to use HTTP proxies to access the internet. With SQUID running bound to the VPN interface, you can use it to browse over the VPN while the VPN is not the default gateway.
+
+Most people will be happy to just use ``VPN_gateway_show.bat`` to make the VPN the default gateway while they browse. So I will not say too much about this. It is here for completeness.
+
+Here is the script to run the SQUID HTTP proxy (http://www.squid-cache.org/) from Cygwin (https://www.cygwin.com/) bound to the VPN interface:
 
 ===> ``VPN_SQUID.bat``:
 
