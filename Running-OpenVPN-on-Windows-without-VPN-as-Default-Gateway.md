@@ -6,7 +6,7 @@ https://github.com/tool-maker/VPN_just_for_torrents/wiki/Guide-to-Setting-Up-VPN
 
 You may not want to have a VPN as the default gateway. You may wish to use only certain programs over the VPN. In order to do this you need to suppress the VPN from becoming the default gateway and set up routing to allow "**source address routing**". **<u>Below there is a script to set this up</u>**, and another to remove this again.
 
-Then **<u>the client programs meant to use the VPN must be bound to the VPN interface IP address</u>**. The client program has to provide this capabilty. Torrent clients like uTorrent, qBittorrent, transmission, deluge and Vuze provide this.
+Then **<u>the client programs meant to use the VPN must be bound to the VPN interface IP address</u>**. The client program has to provide this capabilty. Torrent clients like uTorrent, qBittorrent, transmission, deluge and Vuze provide this. It is also possible to bind the SQUID HTTP proxy (http://www.squid-cache.org/) from Cygwin (https://www.cygwin.com/) to the VPN interface. 
 
 ***
 
@@ -28,7 +28,7 @@ https://www.quad9.net/
 
 ***
 
-The script "VPN_gateway_hide.bat" below works because of <u>the way Windows handles source address routing</u>. If the program is bound to a source IP address, that IP address is used as the source IP address for connections sourced from that socket and the adapter associated with that source IP is used as the source interface. <u>The route table is searched but **only for routes that can be reached from that source interface**</u>. When OpenVPN starts, it will attempt to override the default gateway by adding routing table entries that will mask the original default gateway. ``VPN_gateway_hide.bat`` adds routing table entries that mask the entries added by OpenVPN. So the default gateway remains in effect. <u>When a program is bound to the VPN IP address, the routing table entries added by ``VPN_gateway_hide.bat`` will be ignored, and the VPN will be used</u>. The routing table entries added by ``VPN_gateway_hide.bat`` are temporary, and will be gone after a Windows restart.
+The script ``VPN_gateway_hide.bat`` below works because of <u>the way Windows handles source address routing</u>. If the program is bound to a source IP address, that IP address is used as the source IP address for connections sourced from that socket and the adapter associated with that source IP is used as the source interface. <u>The route table is searched but **only for routes that can be reached from that source interface**</u>. When OpenVPN starts, it will attempt to override the default gateway by adding routing table entries that will mask the original default gateway. ``VPN_gateway_hide.bat`` adds routing table entries that mask the entries added by OpenVPN. So the default gateway remains in effect. <u>When a program is bound to the VPN IP address, the routing table entries added by ``VPN_gateway_hide.bat`` will be ignored, and the VPN will be used</u>. The routing table entries added by ``VPN_gateway_hide.bat`` are temporary, and will be gone after a Windows restart.
 
 <u>For torrenting you will want a VPN provider that forwards incoming ports</u>. Most do not. But there are several that do this very well. Note that some VPN providers assign forwarded ports dynamically. So you have to change the client program's configuration repeatedly. You may want to avoid these.
 
