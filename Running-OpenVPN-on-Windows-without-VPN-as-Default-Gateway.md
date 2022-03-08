@@ -235,6 +235,8 @@ As explained above, the SQUID HTTP proxy (http://www.squid-cache.org/) from Cygw
 
 <u>Few people will need or want this</u>. Most people will be happy to just use ``VPN_gateway_show.bat`` to make the VPN the default gateway while they browse.
 
+The Cygwin setup program does not install SQUID by default. You need to select the "``squid``" package.
+
 The script <u>does not need</u> to be run as administrator.
 
 SQUID will listen for connections on the localhost address - 127.0.0.1.
