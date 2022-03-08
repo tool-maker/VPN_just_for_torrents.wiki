@@ -233,9 +233,19 @@ route print
 
 As explained above, the SQUID HTTP proxy (http://www.squid-cache.org/) from Cygwin (https://www.cygwin.com/) can be bound to the VPN interface. Browsers allow you to use HTTP proxies to access the internet. With SQUID running bound to the VPN interface, you can use it to browse over the VPN while the VPN is not the default gateway.
 
-Most people will be happy to just use ``VPN_gateway_show.bat`` to make the VPN the default gateway while they browse. So I will not say too much about this. It is here for completeness.
+<u>Few people will need or want this</u>. Most people will be happy to just use ``VPN_gateway_show.bat`` to make the VPN the default gateway while they browse.
 
-Here is the script to run the SQUID HTTP proxy (http://www.squid-cache.org/) from Cygwin (https://www.cygwin.com/) bound to the VPN interface:
+The script <u>does not need</u> to be run as administrator.
+
+SQUID will listen for connections on the localhost address - 127.0.0.1.
+
+With no arguments, SQUID will listen on port 3128. An alternative port number may be passed as the first argument.
+
+With no arguments or only the port number, <u>the script will scan the routing table to determine the interface index number for the VPN</u>. And then use that to determine the IPv4 and IPv6 addresses of the VPN interface.
+
+It is also possible to specify the VPN interface index using arguments like "``3127 if 69``". Or to specify the IP addresses using arguments like "3127 addr 10.154.43.13 fd7d:76ee:e68f:a984:6d0d:6138:4715:6c15". These are useful when there is more than one VPN connection.
+
+Here is the script:
 
 ===> ``VPN_SQUID.bat``:
 
@@ -332,6 +342,12 @@ fi
 echo ===== ...
 echo IF_IP4=$IF_IP4
 echo IF_IP6=$IF_IP6
+
+if [ "$IF_IP4" == "" ]; then
+
+echo ===== no VPN interface was found
+
+else
 
 #echo waiting ...
 #read
@@ -460,5 +476,7 @@ echo squid -N -f $TEMP_BASE/squid.conf
 squid -N -f $TEMP_BASE/squid.conf
 
 echo ===== SQUID has stopped
+
+fi
 
 ```
