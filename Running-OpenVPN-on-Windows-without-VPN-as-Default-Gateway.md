@@ -229,7 +229,6 @@ route print
 @pause
 
 ```
-
 ***
 
 As explained above, the SQUID HTTP proxy (http://www.squid-cache.org/) from Cygwin (https://www.cygwin.com/) can be bound to the VPN interface. Browsers allow you to use HTTP proxies to access the internet. With SQUID running bound to the VPN interface, you can use it to browse over the VPN while the VPN is not the default gateway.
