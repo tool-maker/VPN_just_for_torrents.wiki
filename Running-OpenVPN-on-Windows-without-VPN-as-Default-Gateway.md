@@ -243,7 +243,7 @@ With no arguments, SQUID will listen on port 3128. An alternative port number ma
 
 With no arguments or only the port number, <u>the script will scan the routing table to determine the interface index number for the VPN</u>. And then use that to determine the IPv4 and IPv6 addresses of the VPN interface.
 
-It is also possible to specify the VPN interface index using arguments like "``3127 if 69``". Or to specify the IP addresses using arguments like "3127 addr 10.154.43.13 fd7d:76ee:e68f:a984:6d0d:6138:4715:6c15". These are useful when there is more than one VPN connection.
+It is also possible to specify the VPN interface index using arguments like "``3127 if 69``". Or to specify the IP addresses using arguments like "``3127 addr 10.154.43.13 fd7d:76ee:e68f:a984:6d0d:6138:4715:6c15``". These are useful when there is more than one VPN connection.
 
 Here is the script:
 
