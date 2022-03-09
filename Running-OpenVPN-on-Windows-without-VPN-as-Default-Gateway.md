@@ -8,7 +8,7 @@ You may not want to have a VPN as the default gateway. You may wish to use only 
 
 Then **<u>the client programs meant to use the VPN must be bound to the VPN interface IP address</u>**. The client program has to provide this capabilty.
 
-Torrent clients like uTorrent, qBittorrent, transmission, deluge and Vuze provide can be bound to the VPN interface address.
+Torrent clients like uTorrent, qBittorrent, transmission, deluge and Vuze provide an option to have them bind to the VPN interface address.
 
 The SQUID HTTP proxy (http://www.squid-cache.org/) from Cygwin (https://www.cygwin.com/) can also be bound to the VPN interface. There is a script at the end that does this. Browsers allow you to use HTTP proxies to access the internet. With SQUID running bound to the VPN interface, you can use it to browse over the VPN while the VPN is not the default gateway.
 
