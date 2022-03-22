@@ -1,4 +1,8 @@
-You may not want to have a VPN as the default gateway. You may wish to use only certain programs over the VPN. In order to do this you need to suppress the VPN from becoming the default gateway and set up routing to allow "**source address routing**". Then **the client programs meant to use the VPN must be bound to the VPN interface IP address**. The client program has to provide this capabilty. Torrent clients like transmission, rtorrent, qbittorrent-nox and deluge provide this. The SQUID HTTP proxy also provides this. Browsers can then use SQUID as an HTTP proxy. There is a sample script for running SQUID this way at the end of this article.
+You may not want to have a VPN as the default gateway. You may wish to use only certain programs over the VPN. In order to do this you need to suppress the VPN from becoming the default gateway and set up routing to allow "**source address routing**". Then **the client programs meant to use the VPN must be bound to the VPN interface IP address**. The client program has to provide this capabilty.
+
+Torrent clients like transmission, rtorrent, qbittorrent-nox and deluge provide this ability to bind to the VPN interface.
+
+The SQUID HTTP proxy also provides this ability to bind to the VPN interface. Browsers can then use SQUID as an HTTP proxy. There is a sample script for running SQUID this way at the end of this article.
 
 ***
 
