@@ -1,4 +1,4 @@
-You may not want to have a VPN as the default gateway. You may wish to use only certain programs over the VPN. In order to do this you need to suppress the VPN from becoming the default gateway and set up routing to allow "**source address routing**". Then **the client programs meant to use the VPN must be bound to the VPN interface IP address**. The client program has to provide this capabilty. Torrent clients like transmission, rtorrent, qbittorrent-nox and deluge provide this.
+You may not want to have a VPN as the default gateway. You may wish to use only certain programs over the VPN. In order to do this you need to suppress the VPN from becoming the default gateway and set up routing to allow "**source address routing**". Then **the client programs meant to use the VPN must be bound to the VPN interface IP address**. The client program has to provide this capabilty. Torrent clients like transmission, rtorrent, qbittorrent-nox and deluge provide this. The SQUID HTTP proxy also provides this. Browsers can then use SQUID as an HTTP proxy. There is a sample script for running SQUID this way at the end of this article.
 
 ***
 
@@ -384,5 +384,45 @@ When you want to change the VPN configuration file being used you would edit "``
 The additional arguments "``-L -Logfile /tmp/openvpn_client_log.txt``" above will cause a log of the OpenVPN session to be written. You will be able to see that log using:
 ```
 cat /tmp/openvpn_client_log.txt
+```
+***
+As mentioned above, the SQUID HTTP proxy can be bound to the VPN interface. Browsers (and other programs) can then use SQUID as an HTTP proxy. So you can browse over the VPN while the VPN is not the default gateway. What follows is a sample script to run SQUID bound to the VPN addresses used in this article.
+```
+#!/bin/bash
 
+NAME=squid_ssh_vpn
+PORT=$1
+
+mkdir -p ~/tmp > /dev/null
+
+cat <<EOF >~/tmp/${NAME}_run.conf
+tcp_outgoing_address 10.44.0.2
+tcp_outgoing_address fc00:44::2
+udp_outgoing_address 10.44.0.2
+udp_outgoing_address fc00:44::2
+# quad9 DNS
+dns_nameservers 9.9.9.9 149.112.112.112 2620:fe::fe 2620:fe::9
+# Cloudflare DNS
+#dns_nameservers 1.1.1.1 1.0.0.1 2606:4700:4700::1111 2606:4700:4700::1001
+# Google DNS
+#dns_nameservers 8.8.8.8 8.8.4.4 2001:4860:4860::8888 2001:4860:4860::8844
+http_port 127.0.0.1:${PORT}
+pid_filename $HOME/tmp/${NAME}.pid
+acl localnet src 127.0.0.1
+http_access allow localnet
+shutdown_lifetime 1 seconds
+buffered_logs off
+access_log stdio:/dev/stdout
+cache_log /dev/stdout
+netdb_filename none
+EOF
+
+cat ~/tmp/${NAME}_run.conf
+
+pushd ~/tmp > /dev/null
+SQUID_BIN=/usr/sbin/squid
+echo SQUID_RUN=$SQUID_BIN
+$SQUID_BIN -f ~/tmp/${NAME}_run.conf -N -k kill
+$SQUID_BIN -f ~/tmp/${NAME}_run.conf -N
+popd > /dev/null
 ```
