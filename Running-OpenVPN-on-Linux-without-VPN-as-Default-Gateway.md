@@ -469,7 +469,7 @@ sudo ip -4 rule del priority 1 from all
 sudo ip -6 rule del priority 1 from all
 ```
 ***
-Below are two scripts for using Wireguard in the same manner as OpenVPN has been used above.
+Below are two scripts for using [Wireguard](https://www.wireguard.com/) in place of OpenVPN, in the same manner that OpenVPN was used above. The ``wireguard_exe_up`` script uses the ``wg`` command (https://www.man7.org/linux/man-pages/man8/wg.8.html) to set up the connection. The ``wg-quick`` command (https://man7.org/linux/man-pages/man8/wg-quick.8.html) is used only to strip extra elements from the Wireguard configuration file which ``wg`` would not understand.
 
 To try this, get an Wireguard configuration file from your VPN provider. Then you can run the VPN like this:
 ```
