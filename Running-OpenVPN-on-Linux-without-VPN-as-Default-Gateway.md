@@ -757,6 +757,14 @@ echo ===
 ***
 As mentioned above, the SQUID HTTP proxy can be bound to the VPN interface. Browsers (and other programs) can then use SQUID as an HTTP proxy. So you can browse over the VPN while the VPN is not the default gateway. What follows is a sample script to run SQUID bound to the VPN addresses used in this article. It listens on the "``localhost``" interface address (that is ``127.0.0.1``). You can specify a port number to listen on. Without this it will listen on port ``3128``.
 ```
+touch ~/bin/squid_vpn
+chmod uog+x ~/bin/squid_vpn
+ls -l  ~/bin
+```
+```
+nano ~/bin/squid_vpn
+```
+```
 #!/bin/bash
 
 PORT=$1
