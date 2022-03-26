@@ -425,7 +425,7 @@ cat /tmp/openvpn_client_log.txt
 ***
 The ``openvpn_exe`` script above adds routing control so that you can have the VPN be the default gateway if you wish. There are two scripts below for this.
 
-If you do this on a remote server, then before you run the ``openvpn_exe_show`` script <u>you must run the ``native_if_return_on`` script</u> from [Maintaining SSH Access Using a VPN on a Remote Linux Server](https://github.com/tool-maker/VPN_just_for_torrents/wiki/Maintaining-SSH-Access-Using-a-VPN-on-a-Remote-Linux-Server). Otherwise you will lose your SSH connection ane be unable to reestablish it.
+If you do this on a remote server, then before you run the ``openvpn_exe_show`` script <u>you must run the ``native_if_return_on`` script</u> from [Maintaining SSH Access Using a VPN on a Remote Linux Server](https://github.com/tool-maker/VPN_just_for_torrents/wiki/Maintaining-SSH-Access-Using-a-VPN-on-a-Remote-Linux-Server). Otherwise you will lose your SSH connection and be unable to reestablish it.
 
 To make the VPN interface the default gateway (for example "``openvpn_exe_show 0``"):
 ```
