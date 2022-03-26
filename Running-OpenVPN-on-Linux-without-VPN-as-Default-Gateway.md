@@ -423,7 +423,7 @@ The additional arguments "``-L -Logfile /tmp/openvpn_client_log.txt``" above wil
 cat /tmp/openvpn_client_log.txt
 ```
 ***
-The ``openvpn_exe`` script above adds routing control so that it is possible to let the VPN be the default gateway if you wish. There are two script below for this.
+The ``openvpn_exe`` script above adds routing control so that it is possible to let the VPN be the default gateway if you wish. There are two scripts below for this.
 
 If you do this on a remote server, then before you run the ``openvpn_exe_show``" script <u>you must run the ``native_if_return_on`` script</u> from [Maintaining SSH Access Using a VPN on a Remote Linux Server](https://github.com/tool-maker/VPN_just_for_torrents/wiki/Maintaining-SSH-Access-Using-a-VPN-on-a-Remote-Linux-Server). Otherwise you will lose your SSH connection ane be unable to reestablish it.
 
@@ -450,7 +450,7 @@ echo === adding ip rules for table $IP_TABLE ...
 sudo ip -4 rule add priority 1 from all table $IP_TABLE
 sudo ip -6 rule add priority 1 from all table $IP_TABLE
 ```
-To go back to real interface as default gateway (for example "``openvpn_exe_hide 0``"):
+To go back to the real interface as the default gateway (using "``openvpn_exe_hide``" - no alias index):
 ```
 touch ~/bin/openvpn_exe_hide
 chmod uog+x ~/bin/openvpn_exe_hide
