@@ -450,7 +450,7 @@ echo === adding ip rules for table $IP_TABLE ...
 sudo ip -4 rule add priority 1 from all table $IP_TABLE
 sudo ip -6 rule add priority 1 from all table $IP_TABLE
 ```
-To go back to the real interface as the default gateway (using "``openvpn_exe_hide``" - no alias index):
+To go back to the real interface as the default gateway (using "``openvpn_exe_hide``" - no alias index needed):
 ```
 touch ~/bin/openvpn_exe_hide
 chmod uog+x ~/bin/openvpn_exe_hide
