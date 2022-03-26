@@ -471,7 +471,17 @@ sudo ip -6 rule del priority 1 from all
 ***
 Below are two scripts for using Wireguard in the same manner as OpenVPN has been used above.
 
-To make bring up a Wireguard connection:
+To try this, get an Wireguard configuration file from your VPN provider. Then you can run the VPN like this:
+```
+wireguard_exe_up some_server.conf 0
+```
+Unlike the ``openvpn_exe`` script, this will return immediately. You do not need to open another session to test this. You can use trhe same commands that were used to test ``openvpn_exe`` above.
+
+When you are done with the VPN connection you can stop the VPN like this:
+```
+wireguard_exe_down 0
+```
+To bring up a Wireguard connection:
 ```
 touch ~/bin/wireguard_exe_up
 chmod uog+x ~/bin/wireguard_exe_up
