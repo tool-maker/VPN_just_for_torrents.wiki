@@ -423,6 +423,48 @@ The additional arguments "``-L -Logfile /tmp/openvpn_client_log.txt``" above wil
 cat /tmp/openvpn_client_log.txt
 ```
 ***
+The ``openvpn_exe`` script above adds routing control so that it is possible to let the VPN be the default gateway if you wish. There are two script below for this.
+
+If you do this on a remote server, then before you run the ``openvpn_exe_show``" script <u>you must run the ``native_if_return_on`` script</u> from [Maintaining SSH Access Using a VPN on a Remote Linux Server](https://github.com/tool-maker/VPN_just_for_torrents/wiki/Maintaining-SSH-Access-Using-a-VPN-on-a-Remote-Linux-Server). Otherwise you will lose your SSH connection ane be unable to reestablish it.
+
+To make the VPN interface the default gateway (for example "``openvpn_exe_show 0``"):
+```
+touch ~/bin/openvpn_exe_show
+chmod uog+x ~/bin/openvpn_exe_show
+ls -l  ~/bin
+nano ~/bin/openvpn_exe_show
+```
+```
+#!/bin/bash
+
+ALIAS_IDX=$1
+#if [ "$ALIAS_IDX" == "" ]; then ALIAS_IDX=0; fi
+
+IP_TABLE=4421${ALIAS_IDX}
+
+echo === removing any existing ip rules ...
+sudo ip -4 rule del priority 1 from all
+sudo ip -6 rule del priority 1 from all
+
+echo === adding ip rules for table $IP_TABLE ...
+sudo ip -4 rule add priority 1 from all table $IP_TABLE
+sudo ip -6 rule add priority 1 from all table $IP_TABLE
+```
+To go back to real interface as default gateway (for example "``openvpn_exe_hide 0``"):
+```
+touch ~/bin/openvpn_exe_hide
+chmod uog+x ~/bin/openvpn_exe_hide
+ls -l  ~/bin
+nano ~/bin/openvpn_exe_hide
+```
+```
+#!/bin/bash
+
+echo === removing any existing ip rules ...
+sudo ip -4 rule del priority 1 from all
+sudo ip -6 rule del priority 1 from all
+```
+***
 As mentioned above, the SQUID HTTP proxy can be bound to the VPN interface. Browsers (and other programs) can then use SQUID as an HTTP proxy. So you can browse over the VPN while the VPN is not the default gateway. What follows is a sample script to run SQUID bound to the VPN addresses used in this article. It listens on the "``localhost``" interface address (that is ``127.0.0.1``). You can specify a port number to listen on. Without this it will listen on port ``3128``.
 ```
 #!/bin/bash
