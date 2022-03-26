@@ -755,7 +755,7 @@ sudo ip link del $DEV
 echo ===
 ```
 ***
-As mentioned above, the SQUID HTTP proxy can be bound to the VPN interface. Browsers (and other programs) can then use SQUID as an HTTP proxy. So you can browse over the VPN while the VPN is not the default gateway. What follows is a sample script to run SQUID bound to the VPN addresses used in this article. It listens on the "``localhost``" interface address (that is ``127.0.0.1``). You can specify a port number to listen on. Without this it will listen on port ``3128``.
+As mentioned above, the SQUID HTTP proxy can be bound to the VPN interface. Browsers (and other programs) can then use SQUID as an HTTP proxy. So you can browse over the VPN while the VPN is not the default gateway. What follows is a sample script to run SQUID bound to the VPN addresses used in this article. It listens on the "``localhost``" interface address (that is ``127.0.0.1``). You can specify a port number to listen on. Without this it will listen on port ``3128``. To run this on a remote server and access SQUID there from home, you would need to set up an ``ssh`` tunnel to forward the listening port. To safely allow SQUID to listen on the main interface would need additional lines in the configuration for security. I don't recommend this approach.
 ```
 touch ~/bin/squid_vpn
 chmod uog+x ~/bin/squid_vpn
