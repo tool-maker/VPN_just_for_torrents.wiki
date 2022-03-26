@@ -16,6 +16,8 @@ sudo ip -4 rule add from 10.4.36.17 table 1234
 In that `tun0` was the name of the local interface for the VPN and `10.4.0.1` was the gateway IP address for the VPN. And `10.4.36.17` was the IP address of the local interface for the VPN, to which the torrent client would need to be bound. The first line adds a non-default routing table numbered as `1234`. The second line adds a routing policy rule that says that any packet coming from a socket bound to address `10.4.36.17` should use the routing table numbered `1234` rather than the normal default routing table.
 
 ***
+Note that although this page was originally written for [OpenVPN](https://openvpn.net/community/), there are scripts for using [Wireguard](https://www.wireguard.com/) instead, after the discussion of OpenVPN.
+***
 
 The script provided below expects "sudo" (https://linux.die.net/man/8/sudo) to be set up to elevate without a password. Ubuntu did this by default the last time I used it. For Debian some additional set up is needed.
 
