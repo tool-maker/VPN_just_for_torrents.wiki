@@ -427,12 +427,14 @@ As mentioned above, the SQUID HTTP proxy can be bound to the VPN interface. Brow
 ```
 #!/bin/bash
 
-NAME=squid_ssh_vpn
 PORT=$1
+if [ "$PORT" == "" ]; then PORT=3128; fi
+
+NAME=squid_vpn_${PORT}
 
 mkdir -p ~/tmp > /dev/null
 
-cat <<EOF >~/tmp/${NAME}_run.conf
+cat <<EOF >~/tmp/${NAME}.conf
 tcp_outgoing_address 10.44.0.2
 tcp_outgoing_address fc00:44::2
 udp_outgoing_address 10.44.0.2
@@ -454,12 +456,12 @@ cache_log /dev/stdout
 netdb_filename none
 EOF
 
-cat ~/tmp/${NAME}_run.conf
+cat ~/tmp/${NAME}.conf
 
 pushd ~/tmp > /dev/null
 SQUID_BIN=/usr/sbin/squid
 echo SQUID_RUN=$SQUID_BIN
-$SQUID_BIN -f ~/tmp/${NAME}_run.conf -N -k kill
-$SQUID_BIN -f ~/tmp/${NAME}_run.conf -N
+$SQUID_BIN -f ~/tmp/${NAME}.conf -N -k kill
+$SQUID_BIN -f ~/tmp/${NAME}.conf -N -n SQUID${PORT}
 popd > /dev/null
 ```
