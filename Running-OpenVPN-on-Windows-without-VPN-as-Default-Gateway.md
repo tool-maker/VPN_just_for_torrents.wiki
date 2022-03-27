@@ -1,3 +1,5 @@
+Note that although this page was originally written for [OpenVPN](https://openvpn.net/community/), the techniques described also work with [Wireguard](https://www.wireguard.com/).
+***
 There is a more explanatory (but dated) guide about this here:
 
 https://github.com/tool-maker/VPN_just_for_torrents/wiki/Guide-to-Setting-Up-VPN-Just-for-Torrenting-on-Windows
