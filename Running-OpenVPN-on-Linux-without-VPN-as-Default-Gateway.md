@@ -798,6 +798,7 @@ buffered_logs off
 access_log stdio:/dev/stdout
 cache_log /dev/stdout
 netdb_filename none
+forwarded_for delete
 EOF
 
 cat ~/tmp/${NAME}.conf
