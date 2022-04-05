@@ -465,6 +465,7 @@ buffered_logs off
 access_log stdio:/dev/stdout
 cache_log /dev/stdout
 eui_lookup off
+via off
 forwarded_for delete
 EOF
 
