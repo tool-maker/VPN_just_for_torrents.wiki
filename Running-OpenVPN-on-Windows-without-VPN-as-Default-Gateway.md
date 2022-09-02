@@ -191,6 +191,11 @@ route -6 add 3800::/5 %GW6_ADDRESS% if %GW6_INTERFACE%
 route -6 add fc00::/8 %GW6_ADDRESS% if %GW6_INTERFACE%
 route -6 add fd00::/8 %GW6_ADDRESS% if %GW6_INTERFACE%
 
+@rem to stop transmission sending ipv6=
+@rem search for "ipv6=" here:
+@rem https://github.com/transmission/transmission/blob/3.00/libtransmission/announcer-http.c
+@rem search for "2001:1890:1112:1::20" here:
+@rem https://github.com/transmission/transmission/blob/3.00/libtransmission/net.c 
 @echo.
 @echo === adding routing table entry to stop transmission sending ipv6= ...
 route -6 add 2001:1890:1112:1::20/128 fe80::8 if 1
@@ -226,6 +231,9 @@ route -6 delete 3000::/5
 route -6 delete 3800::/5
 route -6 delete fc00::/8
 route -6 delete fd00::/8
+
+@rem entry to stop transmission sending ipv6= 
+route -6 delete 2001:1890:1112:1::20/128
 
 @echo.
 @echo === routing table after ...
