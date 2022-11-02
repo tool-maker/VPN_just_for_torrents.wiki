@@ -34,7 +34,11 @@ https://www.quad9.net/
 
 ***
 
-The script ``VPN_gateway_hide.bat`` below works because of <u>the way Windows handles source address routing</u>. If the program is bound to a source IP address, that IP address is used as the source IP address for connections sourced from that socket and the adapter associated with that source IP is used as the source interface. <u>The route table is searched but **only for routes that can be reached from that source interface**</u>. When OpenVPN starts, it will attempt to override the default gateway by adding routing table entries that will mask the original default gateway. ``VPN_gateway_hide.bat`` adds routing table entries that mask the entries added by OpenVPN. So the default gateway remains in effect. <u>When a program is bound to the VPN IP address, the routing table entries added by ``VPN_gateway_hide.bat`` will be ignored, and the VPN will be used</u>. The routing table entries added by ``VPN_gateway_hide.bat`` are temporary, and will be gone after a Windows restart.
+The script ``VPN_gateway_hide.bat`` below works because of <u>the way Windows handles source address routing</u>. If the program is bound to a source IP address, that IP address is used as the source IP address for connections sourced from that socket and the adapter associated with that source IP is used as the source interface. <u>The route table is searched but **only for routes that can be reached from that source interface**</u>. There is some discussion of this here:
+
+https://learn.microsoft.com/en-us/previous-versions/technet-magazine/cc137807(v=msdn.10)
+
+When OpenVPN starts, it will attempt to override the default gateway by adding routing table entries that will mask the original default gateway. ``VPN_gateway_hide.bat`` adds routing table entries that mask the entries added by OpenVPN. So the default gateway remains in effect. <u>When a program is bound to the VPN IP address, the routing table entries added by ``VPN_gateway_hide.bat`` will be ignored, and the VPN will be used</u>. The routing table entries added by ``VPN_gateway_hide.bat`` are temporary, and will be gone after a Windows restart.
 
 <u>For torrenting you will want a VPN provider that forwards incoming ports</u>. Most do not. But there are several that do this very well. Note that some VPN providers assign forwarded ports dynamically. So you have to change the client program's configuration repeatedly. You may want to avoid these.
 
