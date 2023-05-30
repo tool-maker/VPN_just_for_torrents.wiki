@@ -309,7 +309,7 @@ ip -6 route
 
 ***
 
-The ``vpn_gateway_squid`` script will run the SQUID HTTP proxy bound to the VPN, so that you use it to browse (e.g. with Firefox) over the VPN without making the VPN the default gateway. Again see the discussion in the AirVPN forum.
+The ``vpn_gateway_squid`` script will run the SQUID HTTP proxy bound to the VPN, so that you can use it to browse (e.g. with Firefox) over the VPN without making the VPN the default gateway. Again see the discussion in the AirVPN forum.
 
 ===> ``vpn_gateway_squid``:
 ```
