@@ -8,7 +8,7 @@ https://airvpn.org/forums/topic/55876-split-tunnel/?do=findComment&comment=22160
 
 For now that conversation my provide enough explanation.
 
-These scripts would go in your ``~/bin`` folder and made executable. "``~``" expands to the name of your "home" folder (see for example https://www.linux.com/training-tutorials/linux-directory-structure-home-and-root-folders/). The scripts go in "``~/bin``" because that directory is searched first for executable files. The file attributes for the script need to be set so that the scripts are executable.
+These scripts would go in your ``~/bin`` folder and be made executable. "``~``" expands to the name of your "home" folder (see for example https://www.linux.com/training-tutorials/linux-directory-structure-home-and-root-folders/). The scripts go in "``~/bin``" because that directory is searched first for executable files. The file attributes for the script need to be set so that the scripts are executable.
 
 To create an initial empty version of the ``vpn_gateway_hide`` script for example, copy the commands below and paste them into your SSH connection window:
 
