@@ -2,6 +2,12 @@ These scripts provide an alternative to the approach described in "[Running Open
 
 To a great extent these scripts adapt to Linux the approach used in "[Running OpenVPN on Windows without VPN as Default Gateway](https://github.com/tool-maker/VPN_just_for_torrents/wiki/Running-OpenVPN-on-Windows-without-VPN-as-Default-Gateway)". And many of the comments there apply here as well.
 
+I will try to add more explanation later. These scripts grew out of a conversation in the AirVPN forum with someone who wanted to use Eddie in Linux in a manner similar to what they had previously done in Windows.
+
+https://airvpn.org/forums/topic/55876-split-tunnel/?do=findComment&comment=221607
+
+For now that conversation my provide enough explanation.
+
 ===> ``vpn_gateway_hide``:
 ```
 #!/bin/sh
