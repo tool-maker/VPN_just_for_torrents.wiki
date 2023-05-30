@@ -421,9 +421,9 @@ echo === ... squid has stopped
 
 ```
 
-This is an alternative to the ``vpn_gateway_route``. It uses NFT to set up aliases for addresses assigned by the VPN. This way these addresses effectively remain unchanged when you connect to a different server or switch between OpenVPN and Wireguard.
-
 ***
+
+This is an alternative to the ``vpn_gateway_route``. It uses NFT to set up aliases for addresses assigned by the VPN. This way these addresses effectively remain unchanged when you connect to a different server or switch between OpenVPN and Wireguard.
 
 ===> ``vpn_gateway_route_alias``:
 ```
