@@ -136,6 +136,8 @@ ip -6 route
 
 ```
 
+***
+
 Run ``vpn_gateway_route`` after the VPN has come up to set up source address routing.
 
 ===> ``vpn_gateway_route``:
@@ -267,6 +269,8 @@ ip -6 route show table $IP_TABLE
 
 ```
 
+***
+
 Run ``vpn_gateway_show`` when you want to let the VPN be the default gateway for a while. When done, run ``vpn_gateway_hide`` again.
 
 ===> ``vpn_gateway_show``:
@@ -302,6 +306,8 @@ echo === IPv6 routing table after ...
 ip -6 route
 
 ```
+
+***
 
 The ``vpn_gateway_squid`` script will run the SQUID HTTP proxy bound to the VPN, so that you use it to browse (e.g. with Firefox) over the VPN without making the VPN the default gateway. Again see the discussion in the AirVPN forum.
 
@@ -416,6 +422,8 @@ echo === ... squid has stopped
 ```
 
 This is an alternative to the ``vpn_gateway_route``. It uses NFT to set up aliases for addresses assigned by the VPN. This way these addresses effectively remain unchanged when you connect to a different server or switch between OpenVPN and Wireguard.
+
+***
 
 ===> ``vpn_gateway_route_alias``:
 ```
