@@ -1,4 +1,6 @@
 Note that although this page was originally written for [OpenVPN](https://openvpn.net/community/), there are scripts for using [Wireguard](https://www.wireguard.com/) instead, after the discussion of OpenVPN.
+
+If you want to use a custom VPN wrapper program such as Eddie from AirVPN, see "[Running Non Specific VPN on Linux without VPN as Default Gateway](https://github.com/tool-maker/VPN_just_for_torrents/wiki/Running-Non-Specific-VPN-on-Linux-without-VPN-as-Default-Gateway)".
 ***
 You may not want to have a VPN as the default gateway. You may wish to use only certain programs over the VPN. In order to do this you need to suppress the VPN from becoming the default gateway and set up routing to allow "**source address routing**". Then **the client programs meant to use the VPN must be bound to the VPN interface IP address**. The client program has to provide this capabilty.
 
