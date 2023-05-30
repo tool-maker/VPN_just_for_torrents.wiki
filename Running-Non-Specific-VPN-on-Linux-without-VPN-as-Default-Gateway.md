@@ -8,6 +8,23 @@ https://airvpn.org/forums/topic/55876-split-tunnel/?do=findComment&comment=22160
 
 For now that conversation my provide enough explanation.
 
+These scripts would go in your ``~/bin`` folder and made executable. "``~``" expands to the name of your "home" folder (see for example https://www.linux.com/training-tutorials/linux-directory-structure-home-and-root-folders/). The scripts go in "``~/bin``" because that directory is searched first for executable files. The file attributes for the script need to be set so that the scripts are executable.
+
+To create an initial empty version of the ``vpn_gateway_hide`` script for example, copy the commands below and paste them into your SSH connection window:
+
+```
+mkdir -p ~/bin
+touch ~/bin/vpn_gateway_hide
+chmod uog+x ~/bin/vpn_gateway_hide
+ls -l  ~/bin
+
+```
+There is a man page for each of the commands above at https://linux.die.net/man/1/.
+
+The scripts is a "shell" (https://man7.org/linux/man-pages/man1/bash.1.html) script. The scripts use the "``ip``" command (https://www.man7.org/linux/man-pages/man8/ip.8.html) to set up routing tables and routing policy rules. One script uses the "``nft``" command (https://manpages.debian.org/stable/nftables/nft.8.en.html) to set up firewall rules.
+
+Run ``vpn_gateway_hide`` before startin the VPN in order to prevent the VPN from becoming the default gateway.
+
 ===> ``vpn_gateway_hide``:
 ```
 #!/bin/sh
@@ -116,6 +133,8 @@ echo === IPv6 routing table after ...
 ip -6 route
 
 ```
+
+Run ``vpn_gateway_route`` after the VPN has come up to set up source address routing.
 
 ===> ``vpn_gateway_route``:
 ```
@@ -246,6 +265,8 @@ ip -6 route show table $IP_TABLE
 
 ```
 
+Run ``vpn_gateway_show`` when you want to let the VPN be the default gateway for a while. When done, run ``vpn_gateway_hide`` again.
+
 ===> ``vpn_gateway_show``:
 ```
 #!/bin/sh
@@ -279,6 +300,8 @@ echo === IPv6 routing table after ...
 ip -6 route
 
 ```
+
+The ``vpn_gateway_squid`` script will run the SQUID HTTP proxy bound to the VPN, so that you use it to browse (e.g. with Firefox) over the VPN without making the VPN the default gateway. Again see the discussion in the AirVPN forum.
 
 ===> ``vpn_gateway_squid``:
 ```
@@ -390,7 +413,7 @@ echo === ... squid has stopped
 
 ```
 
-This is an alternative to the ``vpn_gateway_route``. It uses NFT to set up address aliases.
+This is an alternative to the ``vpn_gateway_route``. It uses NFT to set up aliases for addresses assigned by the VPN. This way these addresses effectively remain unchanged when you connect to a different server or switch between OpenVPN and Wireguard.
 
 ===> ``vpn_gateway_route_alias``:
 ```
