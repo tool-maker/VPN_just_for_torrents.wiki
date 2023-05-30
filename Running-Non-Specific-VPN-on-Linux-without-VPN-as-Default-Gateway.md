@@ -21,9 +21,11 @@ ls -l  ~/bin
 ```
 There is a man page for each of the commands above at https://linux.die.net/man/1/.
 
-The scripts is a "shell" (https://man7.org/linux/man-pages/man1/bash.1.html) script. The scripts use the "``ip``" command (https://www.man7.org/linux/man-pages/man8/ip.8.html) to set up routing tables and routing policy rules. One script uses the "``nft``" command (https://manpages.debian.org/stable/nftables/nft.8.en.html) to set up firewall rules.
+The scripts are "shell" (https://man7.org/linux/man-pages/man1/bash.1.html) scripts. The scripts use the "``ip``" command (https://www.man7.org/linux/man-pages/man8/ip.8.html) to set up routing tables and routing policy rules. One script uses the "``nft``" command (https://manpages.debian.org/stable/nftables/nft.8.en.html) to set up firewall rules.
 
-Run ``vpn_gateway_hide`` before startin the VPN in order to prevent the VPN from becoming the default gateway.
+***
+
+Run ``vpn_gateway_hide`` before starting the VPN in order to prevent the VPN from becoming the default gateway.
 
 ===> ``vpn_gateway_hide``:
 ```
