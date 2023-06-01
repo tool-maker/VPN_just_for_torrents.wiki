@@ -16,7 +16,7 @@ Run ``vpn_gateway_show`` when you want to let the VPN be the default gateway for
 
 The ``vpn_gateway_squid`` script will run the SQUID HTTP proxy bound to the VPN, so that you can use it to browse (e.g. with Firefox) over the VPN without making the VPN the default gateway. Again see the discussion in the AirVPN forum.
 
-The ``vpn_gateway_route_alias`` script extends the function of ``vpn_gateway_route``. It uses NFT to set up aliases for addresses assigned by the VPN. These alias addresses remain unchanged when you connect to a different server or switch between OpenVPN and Wireguard. You can bind a program to the aliase address rather than the VPN address.
+The ``vpn_gateway_route_alias`` script extends the function of ``vpn_gateway_route``. It uses NFT to set up aliases for addresses assigned by the VPN. These alias addresses remain unchanged when you connect to a different server or switch between OpenVPN and Wireguard. You can bind a program to the alias address rather than the VPN address.
 
 I put these scripts in the ``~/bin`` folder. "``~``" expands to the name of your "home" folder (see for example https://www.linux.com/training-tutorials/linux-directory-structure-home-and-root-folders/). The scripts go in "``~/bin``" because that directory is searched first for executable files. The file attributes for the script need to be set so that the scripts are executable.
 
@@ -435,7 +435,7 @@ echo === ... squid has stopped
 
 ***
 
-The ``vpn_gateway_route_alias`` script extends the function of ``vpn_gateway_route``. It uses NFT to set up aliases for addresses assigned by the VPN. These alias addresses remain unchanged when you connect to a different server or switch between OpenVPN and Wireguard. You can bind a program to the aliase address rather than the VPN address.
+The ``vpn_gateway_route_alias`` script extends the function of ``vpn_gateway_route``. It uses NFT to set up aliases for addresses assigned by the VPN. These alias addresses remain unchanged when you connect to a different server or switch between OpenVPN and Wireguard. You can bind a program to the alias address rather than the VPN address.
 
 ===> ``vpn_gateway_route_alias``:
 ```
