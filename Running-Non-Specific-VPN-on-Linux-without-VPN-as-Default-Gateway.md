@@ -6,9 +6,21 @@ I will try to add more explanation later. These scripts grew out of a conversati
 
 https://airvpn.org/forums/topic/55876-split-tunnel/?do=findComment&comment=221607
 
-For now that conversation my provide enough explanation.
+That conversation may provide useful explanation.
 
-These scripts would go in your ``~/bin`` folder and be made executable. "``~``" expands to the name of your "home" folder (see for example https://www.linux.com/training-tutorials/linux-directory-structure-home-and-root-folders/). The scripts go in "``~/bin``" because that directory is searched first for executable files. The file attributes for the script need to be set so that the scripts are executable.
+Run ``vpn_gateway_hide`` before starting the VPN in order to prevent the VPN from becoming the default gateway.
+
+Run ``vpn_gateway_route`` after the VPN has come up to set up source address routing.
+
+Run ``vpn_gateway_show`` when you want to let the VPN be the default gateway for a while. When done, run ``vpn_gateway_hide`` again.
+
+The ``vpn_gateway_squid`` script will run the SQUID HTTP proxy bound to the VPN, so that you can use it to browse (e.g. with Firefox) over the VPN without making the VPN the default gateway. Again see the discussion in the AirVPN forum.
+
+The ``vpn_gateway_route_alias`` script extends the function of ``vpn_gateway_route``. It uses NFT to set up aliases for addresses assigned by the VPN. These alias addresses remain unchanged when you connect to a different server or switch between OpenVPN and Wireguard. You can bind a program to the aliase address rather than the VPN address.
+
+I put these scripts in the ``~/bin`` folder. "``~``" expands to the name of your "home" folder (see for example https://www.linux.com/training-tutorials/linux-directory-structure-home-and-root-folders/). The scripts go in "``~/bin``" because that directory is searched first for executable files. The file attributes for the script need to be set so that the scripts are executable.
+
+The scripts provided below expects "sudo" (https://linux.die.net/man/8/sudo) to be set up to elevate without a password. Ubuntu did this by default the last time I used it. For Debian some additional set up is needed. Other wise ``sudo`` the scripts so you only getr prompted once.
 
 To create an initial empty version of the ``vpn_gateway_hide`` script for example, copy the commands below and paste them into your SSH connection window:
 
@@ -423,7 +435,7 @@ echo === ... squid has stopped
 
 ***
 
-This is an alternative to the ``vpn_gateway_route``. It uses NFT to set up aliases for addresses assigned by the VPN. This way these addresses effectively remain unchanged when you connect to a different server or switch between OpenVPN and Wireguard.
+The ``vpn_gateway_route_alias`` script extends the function of ``vpn_gateway_route``. It uses NFT to set up aliases for addresses assigned by the VPN. These alias addresses remain unchanged when you connect to a different server or switch between OpenVPN and Wireguard. You can bind a program to the aliase address rather than the VPN address.
 
 ===> ``vpn_gateway_route_alias``:
 ```
