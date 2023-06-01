@@ -20,7 +20,7 @@ The ``vpn_gateway_route_alias`` script extends the function of ``vpn_gateway_rou
 
 I put these scripts in the ``~/bin`` folder. "``~``" expands to the name of your "home" folder (see for example https://www.linux.com/training-tutorials/linux-directory-structure-home-and-root-folders/). The scripts go in "``~/bin``" because that directory is searched first for executable files. The file attributes for the script need to be set so that the scripts are executable.
 
-The scripts provided below expects "sudo" (https://linux.die.net/man/8/sudo) to be set up to elevate without a password. Ubuntu did this by default the last time I used it. For Debian some additional set up is needed. Other wise ``sudo`` the scripts so you only get prompted once.
+The scripts provided below expects "sudo" (https://linux.die.net/man/8/sudo) to be set up to elevate without a password. Ubuntu did this by default the last time I used it. For Debian some additional set up is needed. Otherwise ``sudo`` the scripts so you only get prompted once.
 
 To create an initial empty version of the ``vpn_gateway_hide`` script for example, copy the commands below and paste them into your SSH connection window:
 
