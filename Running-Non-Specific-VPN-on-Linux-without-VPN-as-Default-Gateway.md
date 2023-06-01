@@ -1,6 +1,6 @@
 These scripts provide an alternative to the approach described in "[Running OpenVPN on Linux without VPN as Default Gateway](https://github.com/tool-maker/VPN_just_for_torrents/wiki/Running-OpenVPN-on-Linux-without-VPN-as-Default-Gateway)". The scripts do not actually run OpenVPN of Wireguard. They allow you to use a custom VPN wrapper program such as Eddie from AirVPN.
 
-To a great extent these scripts adapt to Linux the approach used in "[Running OpenVPN on Windows without VPN as Default Gateway](https://github.com/tool-maker/VPN_just_for_torrents/wiki/Running-OpenVPN-on-Windows-without-VPN-as-Default-Gateway)". And many of the comments there apply here as well.
+These scripts adapt to Linux the approach used in "[Running OpenVPN on Windows without VPN as Default Gateway](https://github.com/tool-maker/VPN_just_for_torrents/wiki/Running-OpenVPN-on-Windows-without-VPN-as-Default-Gateway)". And many of the comments there apply here as well.
 
 These scripts grew out of a conversation in the AirVPN forum with someone who wanted to use Eddie in Linux in a manner similar to what they had previously done in Windows.
 
