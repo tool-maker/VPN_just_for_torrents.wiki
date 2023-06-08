@@ -3,7 +3,10 @@ Note that although this page was originally written for [OpenVPN](https://openvp
 There is a more explanatory (but dated) guide about this here:
 
 https://github.com/tool-maker/VPN_just_for_torrents/wiki/Guide-to-Setting-Up-VPN-Just-for-Torrenting-on-Windows
+***
+There is an adaptation of this approach for Linux described here:
 
+https://github.com/tool-maker/VPN_just_for_torrents/wiki/Running-Non-Specific-VPN-on-Linux-without-VPN-as-Default-Gateway
 ***
 
 You may not want to have a VPN as the default gateway. You may wish to use only certain programs over the VPN. In order to do this you need to suppress the VPN from becoming the default gateway and set up routing to allow "**source address routing**". **<u>Below there is a script to set this up</u>** (``VPN_gateway_hide.bat``), and another to remove this again (``VPN_gateway_show.bat``).
