@@ -17,7 +17,7 @@ Torrent clients like uTorrent, qBittorrent, transmission, deluge and Vuze provid
 
 NOTE:
 
-The ``VPN_gateway_hide.bat`` script determines what the default gateway addresses for IPv4 and IPv6 are. If you feel this makes it too complicated, you could instead just set up your own script with commands for hard-coded gateway addresses. The IPv6 one may keep changing though unless you switch to "stateful"/DHCP for IPv6 address assignment in your router.
+The ``VPN_gateway_hide.bat`` script determines what the default gateway addresses for IPv4 and IPv6 are. If you feel this makes it too complicated, <u>you could instead use your own script with commands for hard-coded gateway addresses</u>. However the IPv6 one may keep changing unless you switch to "stateful"/DHCP for IPv6 address assignment in your router.
 
 ***
 
