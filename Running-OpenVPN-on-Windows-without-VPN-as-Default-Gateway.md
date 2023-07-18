@@ -1,5 +1,15 @@
 Note that although this page was originally written for [OpenVPN](https://openvpn.net/community/), the techniques described also work with [Wireguard](https://www.wireguard.com/).
 ***
+TL;DR
+
+1) Add routing table entries pointing to the original default gateway, so that the VPN is bypassed by default.
+
+2) Bind qBittorrent (or other torrent client) to the VPN interface (or address). A Windows process bound to a network interface will ignore routing table entries that are not for that interface. So qBittorrent will use the VPN.
+
+3) Optionally use Windows firewall to block any traffic from qBittorrent originating from the real network interface.
+
+There is more information and ".bat" scripts to add and remove the needed routing table entries below.
+***
 There is a more explanatory (but dated) guide about this here:
 
 https://github.com/tool-maker/VPN_just_for_torrents/wiki/Guide-to-Setting-Up-VPN-Just-for-Torrenting-on-Windows
