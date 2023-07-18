@@ -18,6 +18,10 @@ The ``vpn_gateway_squid`` script will run the SQUID HTTP proxy bound to the VPN,
 
 The ``vpn_gateway_route_alias`` script extends the function of ``vpn_gateway_route``. It uses NFT to set up aliases for addresses assigned by the VPN. These alias addresses remain unchanged when you connect to a different server or switch between OpenVPN and Wireguard. You can bind a program to the alias address rather than the VPN address.
 
+EDIT: The ``vpn_gateway_route_alias`` script to create the illusion of a fixed IP address may no longer be of much use. Instead you could look at using "pasta" to wrap the torrent program:
+
+https://passt.top/builds/latest/web/passt.1.html
+
 I put these scripts in the ``~/bin`` folder. "``~``" expands to the name of your "home" folder (see for example https://www.linux.com/training-tutorials/linux-directory-structure-home-and-root-folders/). The scripts go in "``~/bin``" because that directory is searched first for executable files. The file attributes for the script need to be set so that the scripts are executable.
 
 The scripts provided below expects "sudo" (https://linux.die.net/man/8/sudo) to be set up to elevate without a password. Ubuntu did this by default the last time I used it. For Debian some additional set up is needed. Otherwise ``sudo`` the scripts so you only get prompted once.
@@ -436,6 +440,10 @@ echo === ... squid has stopped
 ***
 
 The ``vpn_gateway_route_alias`` script extends the function of ``vpn_gateway_route``. It uses NFT to set up aliases for addresses assigned by the VPN. These alias addresses remain unchanged when you connect to a different server or switch between OpenVPN and Wireguard. You can bind a program to the alias address rather than the VPN address.
+
+EDIT: This script may no longer be of much use. Instead you could look at using "pasta" to wrap the torrent program:
+
+https://passt.top/builds/latest/web/passt.1.html
 
 ===> ``vpn_gateway_route_alias``:
 ```
