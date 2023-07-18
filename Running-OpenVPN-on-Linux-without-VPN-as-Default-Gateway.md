@@ -8,9 +8,9 @@ Torrent clients like transmission, rtorrent, qbittorrent-nox and deluge provide 
 
 The SQUID HTTP proxy also provides this ability to bind to the VPN interface. Browsers can then use SQUID as an HTTP proxy. There is a sample script for running SQUID this way at the end of this article.
 
-If you want to run a program that does not allow you to specify an address to bind to, or you are not sure a program is fully respecting an instruction to bind to an address, there is an "LD_PRELOAD shim" for Linux to intercept networking API calls and bind sockets to a specified source address here:
+If you want to run a program that does not allow you to specify an address to bind to, or you are not sure a program is fully respecting an instruction to bind to an address, you could look at using "pasta" to wrap the program:
 
-https://github.com/tool-maker/forceIP
+https://passt.top/builds/latest/web/passt.1.html
 
 ***
 
@@ -30,6 +30,10 @@ The script provided below expects "sudo" (https://linux.die.net/man/8/sudo) to b
 The script below uses the OpenVPN client program (https://build.openvpn.net/man/openvpn-2.5/openvpn.8.html) `--route-noexec` option to suppress the VPN from becoming the default gateway. As an alternative to running `openvpn` yourself with the `--route-noexec` option, you could maintain the real interface as the default gateway by providing routing table entries similar to those added in my Windows example. This way you could use a wrapper client from your VPN provider. You would then have to configure source address routing once the VPN was running.
 
 A nuisance with this is that the IP address of the VPN interface will normally change when you change OpenVPN servers. Or may even be randomly assigned each time you connect. So you have to change the client's configuration for each connection. The script below uses **nftables to create the illusion of a fixed IP address** for the VPN interface so that you can do the client program's configuration once. I will leave you to read through the script for the commands needed to do that.
+
+EDIT: The mechanism to create the illusion of a fixed IP address may no longer be of much use. Instead you could look at using "pasta" to wrap the torrent program:
+
+https://passt.top/builds/latest/web/passt.1.html
 
 For torrenting you will want a VPN provider that forwards incoming ports. Most do not. But there are several that do this very well. Note that some VPN providers assign forwarded ports dynamically. So again you have to change the client program's configuration. You may want to avoid these.
 
