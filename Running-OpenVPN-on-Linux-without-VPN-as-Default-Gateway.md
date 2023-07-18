@@ -8,7 +8,11 @@ Torrent clients like transmission, rtorrent, qbittorrent-nox and deluge provide 
 
 The SQUID HTTP proxy also provides this ability to bind to the VPN interface. Browsers can then use SQUID as an HTTP proxy. There is a sample script for running SQUID this way at the end of this article.
 
-If you want to run a program that does not allow you to specify an address to bind to, or you are not sure a program is fully respecting an instruction to bind to an address, you could look at using "pasta" to wrap the program:
+If you want to run a program that does not allow you to specify an address to bind to, or you are not sure a program is fully respecting an instruction to bind to an address, there is an "LD_PRELOAD shim" for Linux to intercept networking API calls and bind sockets to a specified source address here:
+
+https://github.com/tool-maker/forceIP
+
+EDIT: The shim above may no longer be the best way to go. Instead you could look at using "pasta" to wrap the program:
 
 https://passt.top/builds/latest/web/passt.1.html
 
