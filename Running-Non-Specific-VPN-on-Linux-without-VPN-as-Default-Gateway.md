@@ -2,7 +2,7 @@ TL;DR
 
 1) Add routing table entries pointing to the original default gateway, so that the VPN is bypassed by default.
 
-2) Set up source address routing using commands like "sudo ip -4/-6 rule add from ...".
+2) Set up source address routing using commands like "ip -4/-6 rule add from ...".
 
 3) Bind torrent client to the VPN interface or address.
 
