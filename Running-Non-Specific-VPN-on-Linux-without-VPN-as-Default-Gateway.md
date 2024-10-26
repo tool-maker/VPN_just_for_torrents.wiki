@@ -8,7 +8,7 @@ TL;DR
 
 There is more information and scripts to add and remove the needed routing table entries below.
 ***
-These scripts provide an alternative to the approach described in "[Running OpenVPN on Linux without VPN as Default Gateway](https://github.com/tool-maker/VPN_just_for_torrents/wiki/Running-OpenVPN-on-Linux-without-VPN-as-Default-Gateway)". The scripts do not actually run OpenVPN of Wireguard. They allow you to use a custom VPN wrapper program such as Eddie from AirVPN.
+These scripts provide an alternative to the approach described in "[Running OpenVPN on Linux without VPN as Default Gateway](https://github.com/tool-maker/VPN_just_for_torrents/wiki/Running-OpenVPN-on-Linux-without-VPN-as-Default-Gateway)". The scripts do not actually run OpenVPN or Wireguard. They allow you to use a custom VPN wrapper program such as Eddie from AirVPN.
 
 These scripts adapt to Linux the approach used in "[Running OpenVPN on Windows without VPN as Default Gateway](https://github.com/tool-maker/VPN_just_for_torrents/wiki/Running-OpenVPN-on-Windows-without-VPN-as-Default-Gateway)". And many of the comments there apply here as well.
 
